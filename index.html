@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vermar — ¿Cómo está la playa ahora? Costa Tropical</title>
+<meta name="description" content="Estado del mar y de las playas de la Costa Tropical: La Herradura, Almuñécar, Salobreña, Motril y Nerja. Oleaje, viento y temperatura del agua en tiempo real.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="wave">🌊</span><div><h1>Vermar</h1><p id="tagline">¿Cómo está la playa ahora?</p></div></div>
+  <nav class="langs" aria-label="Idioma">
+    <button data-lang="es" class="on">ES</button><button data-lang="en">EN</button><button data-lang="de">DE</button>
+  </nav>
+</header>
+
+<p class="pilot" id="pilot">📷 Cámaras en instalación · Piloto en La Herradura. De momento, estado del mar con datos reales, sin directo falso.</p>
+
+<main id="grid" aria-live="polite"><p class="loading" id="loading">Mirando el mar…</p></main>
+
+<aside class="sponsor">
+  <span class="demo" id="demoTag">Patrocinador demo</span>
+  <strong id="sponsorTitle">Tu chiringuito aquí</strong>
+  <p id="sponsorText">La gente mira Vermar antes de bajar a la playa. Ese es el momento de aparecer.</p>
+</aside>
+
+<footer>
+  <p id="source">Datos: Open-Meteo Marine y Weather, actualizados cada hora. El semáforo es orientativo, no sustituye la bandera del socorrista.</p>
+  <p><a href="https://gnpt-solutions.onrender.com" target="_blank" rel="noopener">Un proyecto de GNPT Solutions</a></p>
+</footer>
+
+<div id="detail" hidden role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button id="close" aria-label="Cerrar">✕</button>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

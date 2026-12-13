@@ -1,0 +1,15 @@
+const assert = require("assert");
+const fs = require("fs");
+const { light, BEACHES } = require("./app.js");
+assert.strictEqual(light(0.2, 8), "green");
+assert.strictEqual(light(0.7, 10), "yellow");
+assert.strictEqual(light(0.2, 28), "yellow");
+assert.strictEqual(light(1.4, 10), "red");
+assert.strictEqual(light(0.2, 50), "red");
+assert.strictEqual(BEACHES.length, 6);
+const html = fs.readFileSync("index.html", "utf8") + fs.readFileSync("app.js", "utf8");
+assert.ok(!html.includes("jfKfPfyJRdk"), "no lo-fi fake live");
+assert.ok(html.includes("sin directo falso"));
+assert.ok(html.includes("gnpt-solutions.onrender.com"));
+assert.ok(html.includes("wa.me"));
+console.log("vermar tests OK");
