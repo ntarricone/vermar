@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, alertWhatsAppUrl, loadAlertPref, saveAlertPref, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -363,6 +363,29 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   assert.strictEqual(loaded.data.rota, undefined, "entradas inválidas fuera");
   store.v = "{no-json";
   assert.strictEqual(loadCache(store), null);
+
+  // Alertas náuticas: captación honesta, sin simular push.
+  assert.deepStrictEqual(ALERT_SPORTS, ["windsurf", "kitesurf", "surf", "sup", "buceo"]);
+  for (const code of ["es", "en", "de"]) {
+    assert.ok(T[code].alertSoon.length > 20, "aviso próximamente " + code);
+    assert.ok(T[code].alertTitle(T[code].sports.windsurf).includes(T[code].sports.windsurf));
+  }
+  assert.ok(T.es.alertText.includes("cuando el mar esté brutal lo sabrás primero"));
+  assert.ok(T.es.alertSoon.includes("aún no enviamos notificaciones"));
+  const waitUrl = alertWhatsAppUrl("windsurf", "La Herradura", "es");
+  assert.ok(waitUrl.startsWith("https://wa.me/34652238918?text="), waitUrl);
+  assert.ok(decodeURIComponent(waitUrl.split("?text=")[1]).includes("lista de espera de alertas Vermar para windsurf en La Herradura"));
+  const alertStore = { v: null, getItem() { return this.v; }, setItem(k, v) { this.v = v; } };
+  saveAlertPref(alertStore, { sport: "kitesurf", beachId: "playa-granada", saved: true, dismissed: false });
+  assert.deepStrictEqual(loadAlertPref(alertStore), { sport: "kitesurf", beachId: "playa-granada", dismissed: false, saved: true });
+  alertStore.v = JSON.stringify({ sport: "inventado" });
+  assert.strictEqual(loadAlertPref(alertStore), null, "deporte inválido fuera");
+  const appSrc = fs.readFileSync("app.js", "utf8");
+  assert.ok(appSrc.includes('activeTags.has("nautica") ? alertBlock(t, null)'), "alerta solo con filtro náutico en home");
+  assert.ok(appSrc.includes("${alertBlock(t, b)}"), "alerta dentro de Para deportistas");
+  assert.ok(!appSrc.includes("Notification.requestPermission"), "sin pedir permiso push todavía");
+  assert.ok(fs.readFileSync("index.html", "utf8").includes('id="alertBox"'));
+  assert.ok(fs.existsSync("ALERTAS.md"), "ALERTAS.md existe");
 
   console.log("vermar tests OK");
 })().catch(e => { console.error(e); process.exit(1); });
