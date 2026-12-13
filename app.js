@@ -316,7 +316,7 @@ const T = {
     forAthletes: "🌊 Para deportistas", windNow: "Viento ahora", trend: "Próximas horas", rising: "sube", falling: "baja", steady: "estable",
     bestWindow: "Mejor ventana de viento", today: "hoy", tomorrow: "mañana", avg: "media", swell: "Oleaje y periodo", period: "periodo",
     swellDir: "dirección", wetsuit: "Neopreno orientativo", spotOrientation: "Orientación del spot",
-    nextDays: "Próximos días", forecastNote: "Máximos del día según el modelo Open-Meteo. Orientativo: el semáforo de hoy manda.",
+    nextDays: "Próximos días", forecastTap: "Toca un día para ver su mejor momento", forecastBest: "Mejor", forecastWindMax: "Viento máx.", forecastNote: "Máximos del día según el modelo Open-Meteo. Orientativo: el semáforo de hoy manda.",
     modelNote: "Modelo Open-Meteo, no medición local en la playa. Comprueba el parte y las condiciones antes de entrar.",
     suit: { none:"sin neopreno o lycra", shorty:"shorty 2 mm", s32:"3/2 mm", s43:"4/3 mm y botas", s54:"5/4 mm, botas y capucha según frío", s65:"6/5 mm, botas, guantes y capucha" },
     alertTitle: "No te pierdas cuando el mar esté brutal",
@@ -367,7 +367,7 @@ const T = {
     forAthletes: "🌊 For water sports", windNow: "Wind now", trend: "Next hours", rising: "rising", falling: "falling", steady: "steady",
     bestWindow: "Best wind window", today: "today", tomorrow: "tomorrow", avg: "average", swell: "Waves and period", period: "period",
     swellDir: "direction", wetsuit: "Indicative wetsuit", spotOrientation: "Spot orientation",
-    nextDays: "Next days", forecastNote: "Daily maximums from the Open-Meteo model. Guidance only: today’s traffic light comes first.",
+    nextDays: "Next days", forecastTap: "Tap a day to see its best moment", forecastBest: "Best", forecastWindMax: "Wind max.", forecastNote: "Daily maximums from the Open-Meteo model. Guidance only: today’s traffic light comes first.",
     modelNote: "Open-Meteo model, not a local measurement at the beach. Check the forecast and conditions before going in.",
     suit: { none:"no wetsuit or a lycra top", shorty:"2 mm shorty", s32:"3/2 mm", s43:"4/3 mm and boots", s54:"5/4 mm, boots and hood if cold", s65:"6/5 mm, boots, gloves and hood" },
     alertTitle: "Don’t miss it when the sea is epic",
@@ -418,7 +418,7 @@ const T = {
     forAthletes: "🌊 Für Wassersportler", windNow: "Wind jetzt", trend: "Nächste Stunden", rising: "steigt", falling: "fällt", steady: "stabil",
     bestWindow: "Bestes Windfenster", today: "heute", tomorrow: "morgen", avg: "im Mittel", swell: "Wellen und Periode", period: "Periode",
     swellDir: "Richtung", wetsuit: "Neopren als Orientierung", spotOrientation: "Spot-Ausrichtung",
-    nextDays: "Nächste Tage", forecastNote: "Tagesmaxima aus dem Open-Meteo-Modell. Nur Orientierung: Die Ampel von heute zählt.",
+    nextDays: "Nächste Tage", forecastTap: "Tag antippen für den besten Moment", forecastBest: "Beste Zeit", forecastWindMax: "Wind max.", forecastNote: "Tagesmaxima aus dem Open-Meteo-Modell. Nur Orientierung: Die Ampel von heute zählt.",
     modelNote: "Open-Meteo-Modell, keine lokale Messung am Strand. Vor dem Reingehen Vorhersage und Bedingungen prüfen.",
     suit: { none:"kein Neopren oder Lycra", shorty:"2-mm-Shorty", s32:"3/2 mm", s43:"4/3 mm und Schuhe", s54:"5/4 mm, Schuhe und Haube bei Kälte", s65:"6/5 mm, Schuhe, Handschuhe und Haube" },
     alertTitle: "Nicht verpassen, wenn das Meer brutal ist",
@@ -504,9 +504,30 @@ function wetsuitFor(waterC) {
   if (waterC >= 12) return "s54"; return "s65";
 }
 
+// Mejor momento de un día futuro: la ventana diurna de 3 h con menos viento
+// según el horario de Open-Meteo. Una sola línea al tocar el día, sin abrir
+// el detalle horario completo.
+function calmWindow(hourly, date) {
+  if (!Array.isArray(hourly)) return null;
+  let best = null;
+  for (let i = 0; i + 2 < hourly.length; i++) {
+    const pts = hourly.slice(i, i + 3), first = pts[0];
+    if (!first.time || first.time.slice(0, 10) !== date) continue;
+    const hh = Number(first.time.slice(11, 13));
+    if (hh < 8 || hh > 17) continue; // ventana entre 08:00 y 20:00
+    if (!pts.every(h => h.time.slice(0, 10) === date && Number.isFinite(h.wind))) continue;
+    const avg = pts.reduce((a, h) => a + h.wind, 0) / 3;
+    if (!best || avg < best.wind)
+      best = { start: first.time.slice(11, 16),
+        end: String(hh + 3).padStart(2, "0") + ":00", wind: avg,
+        dir: pts[1].dir, gust: Math.max(...pts.map(h => h.gust || 0)) || null };
+  }
+  return best;
+}
+
 // Pronóstico próximos días: máximos diarios de Open-Meteo, sin hoy (hoy manda
 // en el detalle) y con el mismo semáforo que el momento actual.
-function buildForecast(marineDaily, weatherDaily, todayIso) {
+function buildForecast(marineDaily, weatherDaily, todayIso, hourlyWind) {
   const dates = weatherDaily?.time || marineDaily?.time || [];
   const today = (todayIso || dates[0] || "").slice(0, 10);
   const out = [];
@@ -520,6 +541,7 @@ function buildForecast(marineDaily, weatherDaily, todayIso) {
       dir: weatherDaily?.wind_direction_10m_dominant?.[i],
       tMax: weatherDaily?.temperature_2m_max?.[i],
       tMin: weatherDaily?.temperature_2m_min?.[i],
+      best: calmWindow(hourlyWind, date),
       light: light(wave, wind) });
   });
   return out;
@@ -649,6 +671,10 @@ async function fetchBeach(b, opts = {}) {
     fetchJson(`https://marine-api.open-meteo.com/v1/marine?latitude=${b.lat}&longitude=${b.lon}&current=wave_height,wave_direction,wave_period,sea_surface_temperature,swell_wave_height,swell_wave_direction,swell_wave_period&daily=wave_height_max&forecast_days=6&timezone=Europe%2FMadrid`, opts),
     fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${b.lat}&longitude=${b.lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&forecast_days=6&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant&timezone=Europe%2FMadrid`, opts),
   ]);
+  const hourlyAll = (weather?.hourly?.time || []).map((time, i) => ({
+      time, wind: weather.hourly.wind_speed_10m?.[i],
+      gust: weather.hourly.wind_gusts_10m?.[i], dir: weather.hourly.wind_direction_10m?.[i],
+    })).filter(h => Number.isFinite(h.wind));
   const d = {
     wave: marine?.current?.wave_height,
     period: marine?.current?.wave_period,
@@ -664,11 +690,8 @@ async function fetchBeach(b, opts = {}) {
     time: marine?.current?.time,
     sunrise: weather?.daily?.sunrise?.[0]?.slice(11, 16),
     sunset: weather?.daily?.sunset?.[0]?.slice(11, 16),
-    hourlyWind: (weather?.hourly?.time || []).map((time, i) => ({
-      time, wind: weather.hourly.wind_speed_10m?.[i],
-      gust: weather.hourly.wind_gusts_10m?.[i], dir: weather.hourly.wind_direction_10m?.[i],
-    })).filter(h => Number.isFinite(h.wind)).slice(0, 48),
-    forecast: buildForecast(marine?.daily, weather?.daily, marine?.current?.time),
+    hourlyWind: hourlyAll.slice(0, 48),
+    forecast: buildForecast(marine?.daily, weather?.daily, marine?.current?.time, hourlyAll),
   };
   // Sin oleaje/viento/hora no hay semáforo fiable: se trata como fallo y manda la caché.
   if (!Number.isFinite(d.wave) || !Number.isFinite(d.wind) || !d.time) throw new Error("datos incompletos");
@@ -697,7 +720,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
+if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -888,13 +911,17 @@ function forecastBlock(d, t) {
   const dayName = date => new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })
     .format(new Date(date + "T12:00:00Z")).replace(".", "");
   const dots = days.map(f => `<span class="fdot ${f.light}" title="${dayName(f.date)}"></span>`).join("");
-  const rows = days.map(f => `<div class="frow">
+  const line = f => f.best
+    ? `☀️ ${t.forecastBest} ${f.best.start}–${f.best.end} · ${t.wind.toLowerCase()} ${fmt(f.best.wind, 0)} km/h${compass(f.best.dir, lang) ? ` ${compass(f.best.dir, lang)}` : ""}`
+    : `💨 ${t.forecastWindMax} ${fmt(f.wind, 0)} km/h${compass(f.dir, lang) ? ` ${compass(f.dir, lang)}` : ""}${Number.isFinite(f.gust) ? ` · ${t.gusts} ${fmt(f.gust, 0)} km/h` : ""}`;
+  const rows = days.map(f => `<button type="button" class="frow" data-fdate="${f.date}" aria-pressed="false" aria-expanded="false">
       <span class="fday"><span class="fdot ${f.light}"></span>${dayName(f.date)}</span>
       <span>🌊 ${fmt(f.wave, 2)} m</span>
       <span>💨 ${fmt(f.wind, 0)} km/h${compass(f.dir, lang) ? ` ${compass(f.dir, lang)}` : ""}</span>
       <span>🌡️ ${fmt(f.tMax, 0)}°${Number.isFinite(f.tMin) ? `/${fmt(f.tMin, 0)}°` : ""}</span>
-    </div>`).join("");
+    </button><p class="fline" data-fline="${f.date}" hidden>${line(f)}</p>`).join("");
   return `<details class="more forecast"><summary><span>${t.nextDays}</span><span class="fdots" aria-hidden="true">${dots}</span></summary>
+    <p class="fhint">${t.forecastTap}</p>
     <div class="frows">${rows}</div><p class="infosrc">${t.forecastNote}</p></details>`;
 }
 
@@ -987,6 +1014,20 @@ function openDetail(id, keepScroll = false) {
     <a class="share" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">${t.share}</a>
     <a class="detail-sponsor" href="patrocinio.html">${t.detailSponsor(b.name)}</a>
     </div>`;
+  // Énfasis ligero: tocar un día lo destaca y muestra una sola línea con su
+  // mejor momento; tocarlo otra vez lo apaga. Nada de detalle horario.
+  document.querySelectorAll("#detailBody [data-fdate]").forEach(row => row.onclick = () => {
+    const wasOn = row.classList.contains("on");
+    document.querySelectorAll("#detailBody [data-fdate]").forEach(r => {
+      r.classList.remove("on"); r.setAttribute("aria-pressed", "false"); r.setAttribute("aria-expanded", "false");
+    });
+    document.querySelectorAll("#detailBody [data-fline]").forEach(l => l.hidden = true);
+    if (!wasOn) {
+      row.classList.add("on"); row.setAttribute("aria-pressed", "true"); row.setAttribute("aria-expanded", "true");
+      const lineEl = document.querySelector(`#detailBody [data-fline="${row.dataset.fdate}"]`);
+      if (lineEl) lineEl.hidden = false;
+    }
+  });
   const athletes = document.querySelector("#detailBody .athletes");
   if (athletes) athletes.addEventListener("toggle", () => { if (athletes.open) maybeShowAlertPopup(b); });
   document.getElementById("detail").hidden = false;

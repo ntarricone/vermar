@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -317,6 +317,31 @@ for (const txt of ["wave_height_max", "wind_speed_10m_max", "temperature_2m_max"
   assert.ok(html.includes(txt), "pronóstico incluye " + txt);
 assert.ok(html.indexOf("${forecastBlock(d, t)}") > html.indexOf('class="bigmetrics"'), "pronóstico tras lo de hoy");
 assert.ok(html.indexOf("${forecastBlock(d, t)}") < html.indexOf("${athleteBlock(b, d, t)}"), "pronóstico antes que deportistas");
+
+// Énfasis ligero al tocar un día: ventana diurna más calmada y una sola línea.
+const hourlyFc = [];
+for (let h = 0; h < 24; h++)
+  hourlyFc.push({ time: `2026-12-14T${String(h).padStart(2, "0")}:00`,
+    wind: h >= 10 && h <= 12 ? 4 : 18, gust: 25, dir: 45 });
+const cw = calmWindow(hourlyFc, "2026-12-14");
+assert.strictEqual(cw.start, "10:00"); assert.strictEqual(cw.end, "13:00");
+assert.strictEqual(Math.round(cw.wind), 4);
+assert.strictEqual(calmWindow(hourlyFc, "2026-12-15"), null, "sin horas de ese día, sin ventana");
+assert.strictEqual(calmWindow(null, "2026-12-14"), null);
+const fcBest = buildForecast(
+  { time: ["2026-12-13", "2026-12-14"], wave_height_max: [0.5, 0.1] },
+  { time: ["2026-12-13", "2026-12-14"], wind_speed_10m_max: [8, 20],
+    temperature_2m_max: [18, 18], temperature_2m_min: [12, 12],
+    wind_direction_10m_dominant: [47, 45] },
+  "2026-12-13T18:22", hourlyFc);
+assert.strictEqual(fcBest[0].best.start, "10:00", "mejor momento pegado al día");
+for (const [l, txt] of [["es", "Toca un día"], ["en", "Tap a day"], ["de", "Tag antippen"]])
+  assert.ok(T[l].forecastTap.includes(txt), "hint " + l);
+for (const txt of ["data-fdate", "data-fline", "aria-pressed", "forecastTap", "calmWindow", "forecastBest"])
+  assert.ok(html.includes(txt), "énfasis día incluye " + txt);
+const cssFc = fs.readFileSync("styles.css", "utf8");
+for (const txt of [".frow.on{", ".fline{", ".fline[hidden]{display:none}"])
+  assert.ok(cssFc.includes(txt), "css énfasis incluye " + txt);
 
 
 // Detalle móvil: cabecera siempre visible con volver, marca, idioma y patrocinador.
