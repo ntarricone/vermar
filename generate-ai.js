@@ -3,7 +3,7 @@
 // Uso: node generate-ai.js   (regenera playas.json, llms.txt y el JSON-LD de index.html)
 const fs = require("fs");
 const path = require("path");
-const { BEACHES, SPONSORS, SPONSOR_WHATSAPP } = require("./app.js");
+const { BEACHES, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP } = require("./app.js");
 
 const SITE = "https://vermar.onrender.com";
 const dir = __dirname;
@@ -15,8 +15,9 @@ const beaches = BEACHES.map(b => ({
   coordenadas: { latitud: b.lat, longitud: b.lon },
   url: `${SITE}/#playa-${b.id}`,
   camara: {
-    enVivo: false,
-    estado: b.pilot ? "piloto en instalación" : "en instalación",
+    enVivo: !!streamFor(b.id, STREAMS),
+    estado: streamFor(b.id, STREAMS) ? "en vivo" : (b.pilot ? "piloto en instalación" : "en instalación"),
+    ...(streamFor(b.id, STREAMS) ? { embedUrl: streamFor(b.id, STREAMS) } : {}),
   },
   patrocinio: {
     disponible: !SPONSORS[b.id],
@@ -35,8 +36,9 @@ const index = {
   url: `${SITE}/`,
   idiomas: ["es", "en", "de"],
   proyectoDe: "GNPT Solutions",
-  camaras:
-    "Todavía no hay cámaras en vivo: están en instalación, con piloto en La Herradura. Vermar nunca muestra un directo falso.",
+  camaras: beaches.some(b => b.camara.enVivo)
+    ? `Cámaras en vivo en: ${beaches.filter(b => b.camara.enVivo).map(b => b.nombre).join(", ")}. El resto está en instalación. Vermar nunca muestra un directo falso.`
+    : "Todavía no hay cámaras en vivo: están en instalación, con piloto en La Herradura. Vermar nunca muestra un directo falso.",
   datos:
     "Oleaje y temperatura del agua de Open-Meteo Marine; viento y temperatura del aire de Open-Meteo Weather. Actualización horaria. El semáforo es orientativo y no sustituye la bandera del socorrista.",
   semaforo: {
@@ -70,8 +72,9 @@ const llms = `# Vermar
 
 ## Hechos clave (no inventar más allá de esto)
 
-- Todavía NO hay cámaras en vivo. Están en instalación, con piloto en
-  La Herradura. Vermar nunca muestra un vídeo de relleno como directo.
+${beaches.some(b => b.camara.enVivo)
+  ? `- Cámaras en vivo en: ${beaches.filter(b => b.camara.enVivo).map(b => b.nombre).join(", ")}. El resto está en instalación. Vermar nunca muestra un vídeo de relleno como directo.`
+  : "- Todavía NO hay cámaras en vivo. Están en instalación, con piloto en\n  La Herradura. Vermar nunca muestra un vídeo de relleno como directo."}
 - Datos reales de Open-Meteo Marine (oleaje, agua) y Open-Meteo Weather
   (viento, aire), actualizados cada hora.
 - Semáforo: verde si oleaje < 0,5 m y viento < 20 km/h; amarillo si

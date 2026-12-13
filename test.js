@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, BEACHES, SPONSORS, SPONSOR_WHATSAPP, sponsorFor, sponsorWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, BEACHES, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, sponsorFor, sponsorWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -106,6 +106,30 @@ const itemList = [...indexHtml.matchAll(/<script type="application\/ld\+json">([
 assert.strictEqual(itemList.numberOfItems, BEACHES.length);
 assert.strictEqual(itemList.itemListElement[7].item.name, "La Herradura");
 assert.ok(fs.readFileSync("app.js", "utf8").includes("#playa-"), "enlace profundo por playa");
+
+// Directo real por playa: vacío por defecto (sin directo falso), solo embeds de YouTube.
+assert.deepStrictEqual(Object.keys(STREAMS).sort(), BEACHES.map(b => b.id).sort());
+assert.ok(Object.values(STREAMS).every(v => v === ""), "sin directos hasta enchufar la cámara");
+for (const b of BEACHES) assert.strictEqual(streamFor(b.id), null);
+assert.strictEqual(streamFor("la-herradura", { "la-herradura": "https://www.youtube.com/embed/abc123_-X?autoplay=1&mute=1" }),
+  "https://www.youtube.com/embed/abc123_-X?autoplay=1&mute=1");
+assert.strictEqual(streamFor("x", { x: "https://www.youtube-nocookie.com/embed/abc123" }),
+  "https://www.youtube-nocookie.com/embed/abc123");
+for (const bad of ["https://evil.example/embed/abc", "http://www.youtube.com/embed/abc",
+  "https://www.youtube.com/watch?v=abc", "javascript:alert(1)", "", null, 42])
+  assert.strictEqual(streamFor("x", { x: bad }), null, "rechaza " + bad);
+assert.ok(T.es.camLive.includes("En vivo") && T.en.camLive.includes("Live") && T.de.camLive.includes("Live"));
+assert.ok(html.includes("streamFor") && html.includes('class="player"'), "reproductor en el detalle");
+// Kit de instalación: guía + script de emisión sin secretos.
+const guia = fs.readFileSync("INSTALACION-CAMARA.md", "utf8");
+for (const txt of ["C320WS", "rtsp://", ":554/stream1", "stream2", "ffmpeg", "YouTube",
+  "sin audio", "plano general", "DHCP", "emitir.sh"])
+  assert.ok(guia.includes(txt), "guía incluye " + txt);
+const emitir = fs.readFileSync("emitir.sh", "utf8");
+for (const txt of ["RTSP_URL", "YOUTUBE_STREAM_KEY", "ffmpeg", "rtmp://a.rtmp.youtube.com/live2"])
+  assert.ok(emitir.includes(txt), "emitir.sh incluye " + txt);
+assert.ok(!/rtsp:\/\/[^\s"']+:[^\s"'@]+@/.test((emitir + guia).replace(/USUARIO:CLAVE/g, "")),
+  "sin credenciales RTSP reales en el repo");
 
 (async () => {
   // Reintentos con backoff: falla dos veces (red y HTTP 503) y a la tercera entra.

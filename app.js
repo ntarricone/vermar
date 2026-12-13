@@ -30,11 +30,30 @@ const BEACHES = [
 const SPONSORS = Object.fromEntries(BEACHES.map(b => [b.id, null]));
 const SPONSOR_WHATSAPP = "34652238918";
 
+// Directo real por playa, por slug. Vacío = sin cámara en vivo (nunca directo falso).
+// Para activar una playa, descomentar su línea con la URL de embed de YouTube:
+// Solo se aceptan embeds de youtube.com / youtube-nocookie.com (ver streamFor).
+const STREAMS = Object.fromEntries(BEACHES.map(b => [b.id, ""]));
+// STREAMS["la-herradura"] = "https://www.youtube.com/embed/VIDEO_ID?autoplay=1&mute=1&playsinline=1&rel=0";
+
+// Devuelve la URL de embed si es un embed de YouTube válido; si no, null.
+function streamFor(id, streams = STREAMS) {
+  const url = streams && streams[id];
+  if (!url || typeof url !== "string") return null;
+  try {
+    const u = new URL(url);
+    if (u.protocol !== "https:") return null;
+    if (!["www.youtube.com", "youtube.com", "www.youtube-nocookie.com", "youtube-nocookie.com"].includes(u.hostname)) return null;
+    if (!/^\/embed\/[\w-]+$/.test(u.pathname)) return null;
+    return url;
+  } catch { return null; }
+}
+
 const T = {
   es: {
     tagline: "¿Cómo está la playa ahora?",
     pilot: "📷 Cámaras en instalación · Piloto en La Herradura. De momento, estado del mar con datos reales, sin directo falso.",
-    loading: "Mirando el mar…", camSoon: "Cámara en instalación", camPilot: "Piloto cámara",
+    loading: "Mirando el mar…", camSoon: "Cámara en instalación", camPilot: "Piloto cámara", camLive: "🔴 En vivo",
     green: "Para bañarse", yellow: "Con cuidado", red: "Mejor no",
     wave: "Oleaje", wind: "Viento", water: "Agua", air: "Aire",
     updated: "Actualizado", demoTag: "Patrocinador demo", sponsorTitle: "Tu chiringuito aquí",
@@ -56,7 +75,7 @@ const T = {
   en: {
     tagline: "How is the beach right now?",
     pilot: "📷 Cameras being installed · Pilot in La Herradura. For now, real sea conditions, no fake live feed.",
-    loading: "Checking the sea…", camSoon: "Camera coming", camPilot: "Camera pilot",
+    loading: "Checking the sea…", camSoon: "Camera coming", camPilot: "Camera pilot", camLive: "🔴 Live",
     green: "Good for a swim", yellow: "Take care", red: "Better not",
     wave: "Waves", wind: "Wind", water: "Water", air: "Air",
     updated: "Updated", demoTag: "Demo sponsor", sponsorTitle: "Your beach bar here",
@@ -78,7 +97,7 @@ const T = {
   de: {
     tagline: "Wie ist der Strand gerade?",
     pilot: "📷 Kameras in Installation · Pilot in La Herradura. Vorerst echte Meeresdaten, kein falscher Livestream.",
-    loading: "Wir schauen aufs Meer…", camSoon: "Kamera kommt", camPilot: "Kamera-Pilot",
+    loading: "Wir schauen aufs Meer…", camSoon: "Kamera kommt", camPilot: "Kamera-Pilot", camLive: "🔴 Live",
     green: "Gut zum Baden", yellow: "Vorsicht", red: "Lieber nicht",
     wave: "Wellen", wind: "Wind", water: "Wasser", air: "Luft",
     updated: "Aktualisiert", demoTag: "Demo-Sponsor", sponsorTitle: "Ihre Strandbar hier",
@@ -196,7 +215,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, BEACHES, SPONSORS, SPONSOR_WHATSAPP, sponsorFor, sponsorWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
+if (typeof module !== "undefined") module.exports = { light, BEACHES, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, sponsorFor, sponsorWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -213,7 +232,7 @@ function render() {
     const d = data[b.id]; if (!d) return "";
     const l = light(d.wave, d.wind);
     return `<button class="card" data-id="${b.id}" aria-label="${b.name}">
-      <div class="scene"><span class="cam">📷 ${b.pilot ? t.camPilot : t.camSoon}</span></div>
+      <div class="scene"><span class="cam${streamFor(b.id) ? " live" : ""}">${streamFor(b.id) ? t.camLive : `📷 ${b.pilot ? t.camPilot : t.camSoon}`}</span></div>
       <div class="body">
         <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town}</p></div>
         <span class="light ${l}"><span class="dot"></span>${t[l]}</span></div>
@@ -254,8 +273,16 @@ function openDetail(id) {
       <p>${t.sponsorBeachText(b.name)}</p>
       <a class="sponsor-cta" href="${sponsorWhatsAppUrl(b)}" target="_blank" rel="noopener">${t.sponsorCta}</a>
     </section>`;
+  const stream = streamFor(b.id);
+  const player = stream ? `
+    <div class="player"><span class="cam live">${t.camLive}</span>
+      <iframe src="${esc(stream)}" title="${esc(b.name)} — Vermar" loading="lazy"
+        allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>` : `
+    <div class="scene"><span class="cam">📷 ${b.pilot ? t.camPilot : t.camSoon}</span></div>`;
   document.getElementById("detailBody").innerHTML = `
-    <div class="scene"><span class="cam">📷 ${b.pilot ? t.camPilot : t.camSoon}</span></div>
+    ${player}
     <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town} · ${staleIds.has(b.id) ? `${t.cached} · ` : ""}${t.updated} ${d.time.slice(11, 16)}</p></div>
     <span class="light ${l}"><span class="dot"></span>${t[l]}</span></div>
     <p class="verdict">${t.verdict[l]}</p>

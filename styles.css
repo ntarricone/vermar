@@ -68,3 +68,9 @@ footer a{color:var(--sea);font-weight:700}
 
 .sponsorlink{display:inline-block;margin-top:10px;color:var(--sea);font-weight:800}
 .detail-sponsor{display:block;text-align:center;margin-top:12px;color:var(--sea);font-weight:800;text-decoration:none;font-size:15px}
+
+/* Directo real (YouTube embed) en el detalle de la playa */
+.player{position:relative;border-radius:16px;overflow:hidden;margin-bottom:14px;background:#000;aspect-ratio:16/9}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .cam{position:absolute;left:12px;top:12px;z-index:1;background:#0008;color:#fff;font-size:12px;padding:5px 10px;border-radius:999px;pointer-events:none}
+.cam.live{background:#d93a2bee;font-weight:800}
