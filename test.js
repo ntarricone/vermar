@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, alertWhatsAppUrl, loadAlertPref, saveAlertPref, shouldShowAlertPopup, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, alertWhatsAppUrl, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -385,9 +385,21 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   assert.strictEqual(shouldShowAlertPopup(loadAlertPref(alertStore)), false, "descarte sin deporte también se recuerda");
   alertStore.v = JSON.stringify({ sport: "inventado" });
   assert.strictEqual(loadAlertPref(alertStore), null, "deporte inválido fuera");
+  // ?alertas=1 fuerza el popup sin borrar la preferencia guardada.
+  assert.strictEqual(alertPopupForced("?alertas=1"), true);
+  assert.strictEqual(alertPopupForced("?utm_source=x&alertas=1"), true);
+  assert.strictEqual(alertPopupForced("?alertas=0"), false);
+  assert.strictEqual(alertPopupForced(""), false);
+  assert.strictEqual(alertPopupForced(null), false);
+  saveAlertPref(alertStore, { sport: "surf", beachId: null, dismissed: true, saved: false });
+  const prefBefore = alertStore.v;
+  assert.strictEqual(shouldShowAlertPopup(loadAlertPref(alertStore), alertPopupForced("?alertas=1")), true, "forzado: se ve aunque descartado");
+  assert.strictEqual(alertStore.v, prefBefore, "forzar no toca la preferencia guardada");
   const appSrc = fs.readFileSync("app.js", "utf8");
   assert.ok(appSrc.includes('if (activatingNautical) maybeShowAlertPopup(null)'), "popup al activar filtro náutico");
   assert.ok(appSrc.includes('athletes.addEventListener("toggle"'), "popup al abrir Para deportistas");
+  assert.ok(appSrc.includes("if (alertPopupForced(location.search)) maybeShowAlertPopup(null, true)"), "?alertas=1 muestra el popup al cargar");
+  assert.ok(appSrc.includes("closeAlertPopup(forced ? null :"), "cerrar el popup forzado no toca la preferencia");
   assert.ok(appSrc.includes('id="alertPopupTitle"'), "popup con titular grande");
   assert.ok(!appSrc.includes("alertBlock") && !appSrc.includes("alertBox"), "sin bloque inline duplicado");
   assert.ok(!appSrc.includes("Notification.requestPermission"), "sin pedir permiso push todavía");

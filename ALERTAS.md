@@ -7,6 +7,9 @@ sola vez un popup claro, sin bloques inline duplicados. Cerrar con ✕,
 «Ahora no», el fondo o Escape se recuerda en el navegador y no se repite;
 apuntarse por WhatsApp guarda deporte y playa/zona y tampoco vuelve a
 salir. No se pide permiso de notificaciones ni se simula ningún envío.
+Para volver a verlo (probar o compartir): `https://vermar.onrender.com/?alertas=1`
+lo muestra aunque esté descartado en ese navegador, sin borrar la
+preferencia guardada; cerrarlo en ese modo tampoco la toca.
 
 Mensaje: titular grande «No te pierdas cuando el mar esté brutal» y una
 línea, «Windsurf, surf o algo de eso: apúntate y te avisamos primero.

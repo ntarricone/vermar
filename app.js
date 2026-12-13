@@ -505,7 +505,13 @@ function loadAlertPref(storage) {
     return { sport: ALERT_SPORTS.includes(p.sport) ? p.sport : null, beachId: p.beachId || null, dismissed: !!p.dismissed, saved: !!p.saved };
   } catch { return null; }
 }
-const shouldShowAlertPopup = pref => !pref || (!pref.dismissed && !pref.saved);
+// ?alertas=1 fuerza el popup para probar/compartir, aunque esté descartado
+// en este navegador, sin borrar ni tocar la preferencia guardada.
+const alertPopupForced = search => {
+  try { return new URLSearchParams(search || "").get("alertas") === "1"; } catch { return false; }
+};
+const shouldShowAlertPopup = (pref, forced = false) =>
+  forced || !pref || (!pref.dismissed && !pref.saved);
 function saveAlertPref(storage, pref) {
   try { if (storage) storage.setItem(ALERT_KEY, JSON.stringify(pref)); } catch { /* sin almacenamiento: la web sigue */ }
 }
@@ -599,7 +605,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, ALERT_KEY, alertWhatsAppUrl, loadAlertPref, saveAlertPref, shouldShowAlertPopup, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
+if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, ALERT_KEY, alertWhatsAppUrl, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -693,12 +699,12 @@ function closeAlertPopup(pref) {
   if (root) { root.hidden = true; root.innerHTML = ""; }
   document.body.classList.remove("alert-open");
 }
-function maybeShowAlertPopup(beach) {
+function maybeShowAlertPopup(beach, forced = false) {
   const root = document.getElementById("alertPopup");
-  if (!root || !root.hidden || !shouldShowAlertPopup(loadAlertPref(localStorage))) return;
+  if (!root || !root.hidden || !shouldShowAlertPopup(loadAlertPref(localStorage), forced)) return;
   clearTimeout(alertPopupTimer);
   alertPopupTimer = setTimeout(() => {
-    if (!root.hidden || !shouldShowAlertPopup(loadAlertPref(localStorage))) return;
+    if (!root.hidden || !shouldShowAlertPopup(loadAlertPref(localStorage), forced)) return;
     const t = T[lang];
     const pref = loadAlertPref(localStorage);
     let sport = (pref && pref.sport) || (beach && (nauticalFor(beach.id)?.activities || [])[0]) || "windsurf";
@@ -716,7 +722,8 @@ function maybeShowAlertPopup(beach) {
     </div>`;
     root.hidden = false;
     document.body.classList.add("alert-open");
-    const dismiss = () => closeAlertPopup({ sport, beachId, dismissed: true, saved: false });
+    // Forzado con ?alertas=1: cerrar no toca la preferencia guardada.
+    const dismiss = () => closeAlertPopup(forced ? null : { sport, beachId, dismissed: true, saved: false });
     alertPopupDismiss = dismiss;
     root.querySelectorAll("[data-alert-close]").forEach(c => c.onclick = dismiss);
     root.onclick = e => { if (e.target === root) dismiss(); };
@@ -729,7 +736,7 @@ function maybeShowAlertPopup(beach) {
       root.querySelector("[data-alert-wait]").href = alertWhatsAppUrl(sport, whereName);
     });
     root.querySelector("[data-alert-wait]").onclick = () =>
-      closeAlertPopup({ sport, beachId, dismissed: false, saved: true });
+      closeAlertPopup(forced ? null : { sport, beachId, dismissed: false, saved: true });
     root.querySelector(".alert-card").focus({ preventScroll: true });
   }, 350);
 }
@@ -870,6 +877,8 @@ if (typeof document !== "undefined") {
   if (cached) { data = cached.data; for (const id of Object.keys(data)) staleIds.add(id); }
   render();
   hashBeach();
+  // ?alertas=1: volver a ver el popup aunque esté descartado, sin tocar la preferencia.
+  if (alertPopupForced(location.search)) maybeShowAlertPopup(null, true);
   // 2) Refrescar playa a playa: un fallo no tumba al resto ni borra la caché de esa playa.
   let fresh = 0;
   Promise.all(BEACHES.map(async b => {
