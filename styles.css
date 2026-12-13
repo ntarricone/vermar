@@ -185,16 +185,18 @@ header{padding:12px 16px 4px}
 header{gap:10px}.brand{min-width:0}.brand>div{min-width:0}header .langs{flex:none}#tagline{overflow:hidden;text-overflow:ellipsis}
 @media(max-width:430px){#tagline{font-size:12.5px}}
 
-/* Captación de alertas náuticas (push próximamente, sin simular) */
-.alertbox{position:relative;background:#eef8fc;border:1.5px solid #bfe0ee;border-radius:16px;padding:14px 16px;margin:0 0 12px}
-.alertbox strong{color:var(--deep);font-size:16px}
-.alertbox p{color:var(--ink);font-size:14px;line-height:1.45;margin-top:6px}
-.alertbox .alertsoon{color:var(--mut);font-size:12.5px}
-.alertlabel{display:block;font-weight:800;font-size:12px;color:var(--sea);text-transform:uppercase;letter-spacing:.4px;margin:10px 0 6px}
-.alertchips{margin-bottom:2px}
-.alertselect{width:100%;min-height:44px;border:1.5px solid #cfe3ea;border-radius:12px;padding:8px 10px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
-.alertactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
-.alertcta{background:var(--sea);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:11px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-.alertghost{background:none;border:0;color:var(--sea);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;min-height:44px;padding:8px 6px}
-.alertx{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--mut);font-size:15px;cursor:pointer;min-width:40px;min-height:40px}
-.more .alertbox{margin:12px 0 2px;background:#fff}
+/* Popup único de alertas náuticas: claro, una sola vez y sin ruido inline */
+body.alert-open{overflow:hidden}
+#alertPopup{position:fixed;inset:0;z-index:80;background:#03222e99;display:flex;align-items:flex-end;justify-content:center;padding:14px}
+#alertPopup[hidden]{display:none!important}
+.alert-card{position:relative;width:100%;max-width:430px;background:#fff;border-radius:24px;padding:26px 22px 18px;text-align:center;box-shadow:0 18px 50px #03222e55;animation:alert-in .22s ease-out;outline:none}
+@keyframes alert-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.alert-icon{font-size:38px;line-height:1;margin-bottom:10px}
+.alert-card h2{font-size:28px;line-height:1.12;letter-spacing:-.6px;color:var(--deep);max-width:340px;margin:0 auto}
+.alert-card p{color:var(--mut);font-size:15.5px;line-height:1.45;margin:12px auto 0;max-width:350px}
+.alertchips{justify-content:center;margin:18px 0 16px}
+.alertchips .chip{min-height:42px;padding:9px 14px}
+.alertcta{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;background:#25d366;color:#fff;text-decoration:none;font-weight:900;font-size:16px;padding:14px 18px;border-radius:999px}
+.alertghost{display:block;margin:4px auto 0;background:none;border:0;color:var(--mut);font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:44px;padding:9px 14px}
+.alertx{position:absolute;top:8px;right:8px;background:#f2f9fb;border:0;color:var(--deep);font-size:15px;cursor:pointer;width:42px;height:42px;border-radius:50%}
+@media(min-width:640px){#alertPopup{align-items:center}.alert-card{padding:30px 28px 20px}.alert-card h2{font-size:32px}}

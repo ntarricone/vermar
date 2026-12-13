@@ -36,11 +36,12 @@
   La Herradura windsurf/SUP/buceo, Playa Granada kitesurf/windsurf/SUP,
   Velilla windsurf, Burriana y Maro SUP, Cantarriján, Calahonda (Motril)
   y Castell de Ferro buceo. Sin spots inventados.
-- Alertas náuticas: captación en lista de espera, SIN push todavía. Con el
-  filtro náutico o en «Para deportistas» se ofrece apuntarse por WhatsApp
-  eligiendo deporte y playa/zona (preferencia guardada en el navegador);
-  aún no se envía ninguna notificación. Diseño y umbrales en ALERTAS.md
-  del repositorio.
+- Alertas náuticas: captación en lista de espera, SIN push todavía. Al
+  mostrar intención náutica (filtro de deportes o abrir «Para deportistas»)
+  aparece una sola vez un popup «No te pierdas cuando el mar esté brutal»
+  para elegir deporte y apuntarse por WhatsApp; cerrarlo o apuntarse se
+  recuerda en el navegador y no se repite. Aún no se envía ninguna
+  notificación. Diseño y umbrales en ALERTAS.md del repositorio.
 
 ## Datos estructurados
 

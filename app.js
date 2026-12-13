@@ -318,13 +318,10 @@ const T = {
     swellDir: "dirección", wetsuit: "Neopreno orientativo", spotOrientation: "Orientación del spot",
     modelNote: "Modelo Open-Meteo, no medición local en la playa. Comprueba el parte y las condiciones antes de entrar.",
     suit: { none:"sin neopreno o lycra", shorty:"shorty 2 mm", s32:"3/2 mm", s43:"4/3 mm y botas", s54:"5/4 mm, botas y capucha según frío", s65:"6/5 mm, botas, guantes y capucha" },
-    alertTitle: "¿Windsurf, surf o algo de eso?",
-    alertText: "Activa alertas y cuando el mar esté brutal lo sabrás primero.",
-    alertSoon: "Alertas push próximamente: aún no enviamos notificaciones. Apúntate a la lista de espera y te avisamos en cuanto estén activas.",
-    alertSport: "Tu deporte", alertWhere: "Playa o zona", alertZone: "Toda la Costa Tropical",
-    alertSave: "Guardar en este navegador", alertWait: "Lista de espera por WhatsApp",
-    alertDismiss: "Ahora no", alertChange: "Cambiar",
-    alertSaved: (sport, where) => `Guardado en este navegador: ${sport} en ${where}. Aún no enviamos notificaciones; te avisaremos al lanzar las alertas si estás en la lista de espera.`,
+    alertTitle: "No te pierdas cuando el mar esté brutal",
+    alertText: "Windsurf, surf o algo de eso: apúntate y te avisamos primero. Alertas próximamente.",
+    alertZone: "Toda la Costa Tropical", alertWait: "Apuntarme por WhatsApp",
+    alertDismiss: "Ahora no",
     alertMsg: (sport, where) => `Hola, quiero apuntarme a la lista de espera de alertas Vermar para ${sport} en ${where}. Avisadme cuando estén activas.`,
     sports: { windsurf:"windsurf", kitesurf:"kitesurf", surf:"surf", sup:"SUP", buceo:"buceo" },
   },
@@ -362,13 +359,10 @@ const T = {
     swellDir: "direction", wetsuit: "Indicative wetsuit", spotOrientation: "Spot orientation",
     modelNote: "Open-Meteo model, not a local measurement at the beach. Check the forecast and conditions before going in.",
     suit: { none:"no wetsuit or a lycra top", shorty:"2 mm shorty", s32:"3/2 mm", s43:"4/3 mm and boots", s54:"5/4 mm, boots and hood if cold", s65:"6/5 mm, boots, gloves and hood" },
-    alertTitle: "Windsurfing, surfing or something like that?",
-    alertText: "Turn on alerts and when the sea is epic, you will know first.",
-    alertSoon: "Push alerts coming soon: we do not send notifications yet. Join the waitlist and we will tell you as soon as they go live.",
-    alertSport: "Your sport", alertWhere: "Beach or area", alertZone: "All of Costa Tropical",
-    alertSave: "Save in this browser", alertWait: "WhatsApp waitlist",
-    alertDismiss: "Not now", alertChange: "Change",
-    alertSaved: (sport, where) => `Saved in this browser: ${sport} at ${where}. We do not send notifications yet; join the waitlist and we will tell you when alerts launch.`,
+    alertTitle: "Don’t miss it when the sea is epic",
+    alertText: "Windsurfing, surfing or something like that: join the waitlist and we’ll tell you first. Alerts coming soon.",
+    alertZone: "All of Costa Tropical", alertWait: "Join on WhatsApp",
+    alertDismiss: "Not now",
     alertMsg: (sport, where) => `Hello, I want to join the Vermar alerts waitlist for ${sport} at ${where}. Please tell me when they go live.`,
     sports: { windsurf:"windsurfing", kitesurf:"kitesurfing", surf:"surfing", sup:"SUP", buceo:"diving" },
   },
@@ -406,13 +400,10 @@ const T = {
     swellDir: "Richtung", wetsuit: "Neopren als Orientierung", spotOrientation: "Spot-Ausrichtung",
     modelNote: "Open-Meteo-Modell, keine lokale Messung am Strand. Vor dem Reingehen Vorhersage und Bedingungen prüfen.",
     suit: { none:"kein Neopren oder Lycra", shorty:"2-mm-Shorty", s32:"3/2 mm", s43:"4/3 mm und Schuhe", s54:"5/4 mm, Schuhe und Haube bei Kälte", s65:"6/5 mm, Schuhe, Handschuhe und Haube" },
-    alertTitle: "Windsurfen, Surfen oder so etwas?",
-    alertText: "Alerts aktivieren: Wenn das Meer brutal ist, wissen Sie es zuerst.",
-    alertSoon: "Push-Alerts kommen bald: Wir senden noch keine Benachrichtigungen. Auf die Warteliste setzen, wir melden uns zum Start.",
-    alertSport: "Ihr Sport", alertWhere: "Strand oder Zone", alertZone: "Gesamte Costa Tropical",
-    alertSave: "In diesem Browser speichern", alertWait: "WhatsApp-Warteliste",
-    alertDismiss: "Nicht jetzt", alertChange: "Ändern",
-    alertSaved: (sport, where) => `In diesem Browser gespeichert: ${sport} in ${where}. Wir senden noch keine Benachrichtigungen; über die Warteliste melden wir uns zum Start.`,
+    alertTitle: "Nicht verpassen, wenn das Meer brutal ist",
+    alertText: "Windsurfen, Surfen oder so etwas: auf die Warteliste, wir melden uns zuerst. Alerts kommen bald.",
+    alertZone: "Gesamte Costa Tropical", alertWait: "Per WhatsApp anmelden",
+    alertDismiss: "Nicht jetzt",
     alertMsg: (sport, where) => `Hallo, ich möchte auf die Warteliste für Vermar-Alerts für ${sport} in ${where}. Bitte melden Sie sich zum Start.`,
     sports: { windsurf:"Windsurfen", kitesurf:"Kitesurfen", surf:"Surfen", sup:"SUP", buceo:"Tauchen" },
   },
@@ -509,10 +500,12 @@ function loadAlertPref(storage) {
     const raw = storage && storage.getItem(ALERT_KEY);
     if (!raw) return null;
     const p = JSON.parse(raw);
-    if (!p || !ALERT_SPORTS.includes(p.sport)) return null;
-    return { sport: p.sport, beachId: p.beachId || null, dismissed: !!p.dismissed, saved: !!p.saved };
+    if (!p || typeof p !== "object") return null;
+    if (!p.dismissed && !p.saved && !ALERT_SPORTS.includes(p.sport)) return null;
+    return { sport: ALERT_SPORTS.includes(p.sport) ? p.sport : null, beachId: p.beachId || null, dismissed: !!p.dismissed, saved: !!p.saved };
   } catch { return null; }
 }
+const shouldShowAlertPopup = pref => !pref || (!pref.dismissed && !pref.saved);
 function saveAlertPref(storage, pref) {
   try { if (storage) storage.setItem(ALERT_KEY, JSON.stringify(pref)); } catch { /* sin almacenamiento: la web sigue */ }
 }
@@ -606,7 +599,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, ALERT_KEY, alertWhatsAppUrl, loadAlertPref, saveAlertPref, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
+if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, ALERT_KEY, alertWhatsAppUrl, loadAlertPref, saveAlertPref, shouldShowAlertPopup, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -645,17 +638,18 @@ function render() {
   tagRow.innerHTML = Object.keys(t.tags)
     .map(tag => `<button class="chip small${activeTags.has(tag) ? " on" : ""}" data-tag="${tag}">${t.tags[tag]}</button>`).join("");
   document.querySelectorAll("[data-tag]").forEach(c => c.onclick = () => {
-    activeTags.has(c.dataset.tag) ? activeTags.delete(c.dataset.tag) : activeTags.add(c.dataset.tag); render();
+    const activatingNautical = c.dataset.tag === "nautica" && !activeTags.has("nautica");
+    activeTags.has(c.dataset.tag) ? activeTags.delete(c.dataset.tag) : activeTags.add(c.dataset.tag);
+    render();
+    if (activatingNautical) maybeShowAlertPopup(null);
   });
 
   const grid = document.getElementById("grid");
   if (stretch !== "costa-tropical") {
     document.getElementById("bestBox").innerHTML = "";
-    document.getElementById("alertBox").innerHTML = "";
     grid.innerHTML = `<p class="loading">${t.comingSoon}</p>`; return;
   }
   if (!Object.keys(data).length) { grid.innerHTML = `<p class="loading">${t.loading}</p>`; return; }
-  renderAlertBox(t);
   const visible = filterBeaches(BEACHES, { query, stretch, tags: [...activeTags] });
   const best = bestToday(visible, data);
   document.getElementById("bestBox").innerHTML = best.length ? `
@@ -688,90 +682,56 @@ function render() {
   grid.querySelectorAll(".card").forEach(c => c.onclick = () => openDetail(c.dataset.id));
 }
 
-// Bloque discreto de alertas: solo aparece con intención náutica
-// (filtro activo en home o sección «Para deportistas» en el detalle).
-function alertBlock(t, beach) {
-  const pref = loadAlertPref(localStorage);
-  if (pref && pref.dismissed && !beach) return "";
-  const sport = (pref && pref.sport) || (beach && (nauticalFor(beach.id)?.activities || [])[0]) || "windsurf";
-  const whereId = beach ? beach.id : ((pref && pref.beachId) || "");
-  const whereName = whereId ? (BEACHES.find(b => b.id === whereId)?.name || t.alertZone) : t.alertZone;
-  const ctx = beach ? `detail-${beach.id}` : "home";
-  if (pref && !pref.dismissed && pref.saved) {
-    return `<section class="alertbox saved" data-alert="${ctx}">
-      <p>🔔 ${esc(t.alertSaved(t.sports[pref.sport] || pref.sport, whereName))}</p>
-      <div class="alertactions">
-        <a class="alertcta" href="${alertWhatsAppUrl(pref.sport, whereName)}" target="_blank" rel="noopener">${t.alertWait}</a>
-        <button class="alertghost" data-alert-change="${ctx}">${t.alertChange}</button>
-      </div></section>`;
-  }
-  const sportChips = ALERT_SPORTS.map(sp =>
-    `<button class="chip small${sp === sport ? " on" : ""}" data-alert-sport="${sp}" data-alert-ctx="${ctx}">${esc(t.sports[sp])}</button>`).join("");
-  const beachOpts = [`<option value=""${!whereId ? " selected" : ""}>${esc(t.alertZone)}</option>`]
-    .concat(BEACHES.map(b => `<option value="${b.id}"${b.id === whereId ? " selected" : ""}>${esc(b.name)}</option>`)).join("");
-  return `<section class="alertbox" data-alert="${ctx}">
-    <button class="alertx" data-alert-dismiss="${ctx}" aria-label="${esc(t.alertDismiss)}">✕</button>
-    <strong>🔔 ${esc(t.alertTitle)}</strong>
-    <p>${esc(t.alertText)}</p>
-    <p class="alertsoon">${esc(t.alertSoon)}</p>
-    <p class="alertlabel">${esc(t.alertSport)}</p>
-    <div class="chiprow alertchips">${sportChips}</div>
-    <label class="alertlabel" for="alertWhere-${ctx}">${esc(t.alertWhere)}</label>
-    <select id="alertWhere-${ctx}" class="alertselect" data-alert-where="${ctx}">${beachOpts}</select>
-    <div class="alertactions">
-      <a class="alertcta" data-alert-wait="${ctx}" href="${alertWhatsAppUrl(sport, whereName)}" target="_blank" rel="noopener">${t.alertWait}</a>
-      <button class="alertghost" data-alert-save="${ctx}">${t.alertSave}</button>
-      <button class="alertghost" data-alert-dismiss="${ctx}">${t.alertDismiss}</button>
-    </div></section>`;
+// Popup único de alertas: solo con intención náutica y nunca repetido.
+// Cerrar, «Ahora no», fondo o Escape lo descartan en este navegador;
+// apuntarse por WhatsApp guarda la preferencia y tampoco vuelve a salir.
+let alertPopupTimer = null, alertPopupDismiss = null;
+function closeAlertPopup(pref) {
+  alertPopupDismiss = null;
+  if (pref) saveAlertPref(localStorage, pref);
+  const root = document.getElementById("alertPopup");
+  if (root) { root.hidden = true; root.innerHTML = ""; }
+  document.body.classList.remove("alert-open");
 }
-
-function wireAlertBox(root, beach) {
-  if (!root) return;
-  const t = T[lang];
-  const ctx = beach ? `detail-${beach.id}` : "home";
-  const box = root.querySelector(`[data-alert="${ctx}"]`);
-  if (!box) return;
-  const current = () => {
-    const sportBtn = box.querySelector("[data-alert-sport].on");
-    const sel = box.querySelector("[data-alert-where]");
-    const beachId = sel ? (sel.value || null) : (beach ? beach.id : null);
-    return { sport: sportBtn ? sportBtn.dataset.alertSport : "windsurf", beachId };
-  };
-  const refreshWait = () => {
-    const { sport, beachId } = current();
-    const whereName = beachId ? (BEACHES.find(b => b.id === beachId)?.name || t.alertZone) : t.alertZone;
-    const a = box.querySelector("[data-alert-wait]");
-    if (a) a.href = alertWhatsAppUrl(sport, whereName);
-  };
-  box.querySelectorAll("[data-alert-sport]").forEach(c => c.onclick = () => {
-    box.querySelectorAll("[data-alert-sport]").forEach(x => x.classList.toggle("on", x === c));
-    refreshWait();
-  });
-  const sel = box.querySelector("[data-alert-where]");
-  if (sel) sel.onchange = refreshWait;
-  const save = box.querySelector("[data-alert-save]");
-  if (save) save.onclick = () => {
-    saveAlertPref(localStorage, { ...current(), saved: true, dismissed: false });
-    if (beach) openDetail(beach.id, true); else render();
-  };
-  box.querySelectorAll("[data-alert-dismiss]").forEach(c => c.onclick = () => {
-    const pref = loadAlertPref(localStorage) || {};
-    saveAlertPref(localStorage, { sport: pref.sport || current().sport, beachId: pref.beachId || current().beachId, dismissed: true });
-    if (beach) { box.remove(); } else render();
-  });
-  const change = box.querySelector("[data-alert-change]");
-  if (change) change.onclick = () => {
-    const pref = loadAlertPref(localStorage) || {};
-    saveAlertPref(localStorage, { sport: pref.sport || "windsurf", beachId: pref.beachId || null, dismissed: false });
-    if (beach) openDetail(beach.id, true); else render();
-  };
-}
-
-function renderAlertBox(t) {
-  const box = document.getElementById("alertBox");
-  if (!box) return;
-  box.innerHTML = activeTags.has("nautica") ? alertBlock(t, null) : "";
-  if (activeTags.has("nautica")) wireAlertBox(box, null);
+function maybeShowAlertPopup(beach) {
+  const root = document.getElementById("alertPopup");
+  if (!root || !root.hidden || !shouldShowAlertPopup(loadAlertPref(localStorage))) return;
+  clearTimeout(alertPopupTimer);
+  alertPopupTimer = setTimeout(() => {
+    if (!root.hidden || !shouldShowAlertPopup(loadAlertPref(localStorage))) return;
+    const t = T[lang];
+    const pref = loadAlertPref(localStorage);
+    let sport = (pref && pref.sport) || (beach && (nauticalFor(beach.id)?.activities || [])[0]) || "windsurf";
+    const whereName = beach ? beach.name : t.alertZone;
+    const beachId = beach ? beach.id : null;
+    root.innerHTML = `<div class="alert-card" role="dialog" aria-modal="true" aria-labelledby="alertPopupTitle" tabindex="-1">
+      <button class="alertx" data-alert-close aria-label="${esc(t.alertDismiss)}">✕</button>
+      <div class="alert-icon" aria-hidden="true">🌊</div>
+      <h2 id="alertPopupTitle">${esc(t.alertTitle)}</h2>
+      <p>${esc(t.alertText)}</p>
+      <div class="chiprow alertchips">${ALERT_SPORTS.map(sp =>
+        `<button class="chip${sp === sport ? " on" : ""}" data-alert-sport="${sp}" aria-pressed="${sp === sport}">${esc(t.sports[sp])}</button>`).join("")}</div>
+      <a class="alertcta" data-alert-wait href="${alertWhatsAppUrl(sport, whereName)}" target="_blank" rel="noopener">${esc(t.alertWait)}</a>
+      <button class="alertghost" data-alert-close>${esc(t.alertDismiss)}</button>
+    </div>`;
+    root.hidden = false;
+    document.body.classList.add("alert-open");
+    const dismiss = () => closeAlertPopup({ sport, beachId, dismissed: true, saved: false });
+    alertPopupDismiss = dismiss;
+    root.querySelectorAll("[data-alert-close]").forEach(c => c.onclick = dismiss);
+    root.onclick = e => { if (e.target === root) dismiss(); };
+    root.querySelectorAll("[data-alert-sport]").forEach(c => c.onclick = () => {
+      sport = c.dataset.alertSport;
+      root.querySelectorAll("[data-alert-sport]").forEach(x => {
+        x.classList.toggle("on", x === c);
+        x.setAttribute("aria-pressed", String(x === c));
+      });
+      root.querySelector("[data-alert-wait]").href = alertWhatsAppUrl(sport, whereName);
+    });
+    root.querySelector("[data-alert-wait]").onclick = () =>
+      closeAlertPopup({ sport, beachId, dismissed: false, saved: true });
+    root.querySelector(".alert-card").focus({ preventScroll: true });
+  }, 350);
 }
 
 function athleteCardLine(d, t) {
@@ -795,7 +755,7 @@ function athleteBlock(b, d, t) {
     suit ? `<div><dt>${t.wetsuit}</dt><dd>${fmt(d.water)}°C · ${t.suit[suit]}</dd></div>` : "",
     naut?.orientation ? `<div><dt>${t.spotOrientation}</dt><dd>${esc(naut.orientation[lang] || naut.orientation.es)} · <a href="${esc(naut.orientationSource)}" target="_blank" rel="noopener">${t.sourceInfo}</a></dd></div>` : "",
   ].join("");
-  return `<details class="more athletes"><summary>${t.forAthletes}</summary><dl>${rows}</dl><p class="infosrc">${t.modelNote}</p>${alertBlock(t, b)}</details>`;
+  return `<details class="more athletes"><summary>${t.forAthletes}</summary><dl>${rows}</dl><p class="infosrc">${t.modelNote}</p></details>`;
 }
 
 function moreBlock(b, t) {
@@ -871,7 +831,8 @@ function openDetail(id, keepScroll = false) {
     <a class="share" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">${t.share}</a>
     <a class="detail-sponsor" href="patrocinio.html">${t.detailSponsor(b.name)}</a>
     </div>`;
-  wireAlertBox(document.getElementById("detailBody"), b);
+  const athletes = document.querySelector("#detailBody .athletes");
+  if (athletes) athletes.addEventListener("toggle", () => { if (athletes.open) maybeShowAlertPopup(b); });
   document.getElementById("detail").hidden = false;
   document.body.classList.add("detail-open");
   if (!keepScroll) document.querySelector(".detail-scroll").scrollTop = 0;
@@ -891,7 +852,11 @@ if (typeof document !== "undefined") {
   });
   document.getElementById("search").addEventListener("input", e => { query = e.target.value; render(); });
   document.getElementById("close").onclick = closeDetail;
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && openDetailId) closeDetail(); });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (alertPopupDismiss) alertPopupDismiss();
+    else if (openDetailId) closeDetail();
+  });
   // Enlace profundo /#playa-<slug>: abrir el detalle en cuanto haya datos de esa playa.
   const hashBeach = () => {
     const m = location.hash.match(/^#playa-(.+)$/);

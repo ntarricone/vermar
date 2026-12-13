@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, alertWhatsAppUrl, loadAlertPref, saveAlertPref, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, alertWhatsAppUrl, loadAlertPref, saveAlertPref, shouldShowAlertPopup, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -364,30 +364,36 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   store.v = "{no-json";
   assert.strictEqual(loadCache(store), null);
 
-  // Alertas náuticas: captación honesta, sin simular push.
+  // Alertas náuticas: popup único y claro, sin simular push ni ruido inline.
   assert.deepStrictEqual(ALERT_SPORTS, ["windsurf", "kitesurf", "surf", "sup", "buceo"]);
-  for (const code of ["es", "en", "de"]) {
-    assert.ok(T[code].alertSoon.length > 20, "aviso próximamente " + code);
-  }
-  // Titular genérico: no asume un deporte; la elección viene después.
-  assert.strictEqual(T.es.alertTitle, "¿Windsurf, surf o algo de eso?");
-  assert.strictEqual(T.en.alertTitle, "Windsurfing, surfing or something like that?");
-  assert.strictEqual(T.de.alertTitle, "Windsurfen, Surfen oder so etwas?");
-  assert.ok(T.es.alertText.includes("cuando el mar esté brutal lo sabrás primero"));
-  assert.ok(T.es.alertSoon.includes("aún no enviamos notificaciones"));
+  assert.strictEqual(T.es.alertTitle, "No te pierdas cuando el mar esté brutal");
+  assert.strictEqual(T.en.alertTitle, "Don’t miss it when the sea is epic");
+  assert.strictEqual(T.de.alertTitle, "Nicht verpassen, wenn das Meer brutal ist");
+  assert.ok(T.es.alertText.includes("Windsurf, surf o algo de eso"));
+  assert.ok(T.es.alertText.includes("Alertas próximamente"));
   const waitUrl = alertWhatsAppUrl("windsurf", "La Herradura", "es");
   assert.ok(waitUrl.startsWith("https://wa.me/34652238918?text="), waitUrl);
   assert.ok(decodeURIComponent(waitUrl.split("?text=")[1]).includes("lista de espera de alertas Vermar para windsurf en La Herradura"));
   const alertStore = { v: null, getItem() { return this.v; }, setItem(k, v) { this.v = v; } };
+  assert.strictEqual(shouldShowAlertPopup(loadAlertPref(alertStore)), true, "primera intención náutica: popup");
   saveAlertPref(alertStore, { sport: "kitesurf", beachId: "playa-granada", saved: true, dismissed: false });
   assert.deepStrictEqual(loadAlertPref(alertStore), { sport: "kitesurf", beachId: "playa-granada", dismissed: false, saved: true });
+  assert.strictEqual(shouldShowAlertPopup(loadAlertPref(alertStore)), false, "apuntado: no repetir");
+  saveAlertPref(alertStore, { sport: "surf", beachId: null, dismissed: true, saved: false });
+  assert.strictEqual(shouldShowAlertPopup(loadAlertPref(alertStore)), false, "descartado: no repetir");
+  alertStore.v = JSON.stringify({ dismissed: true });
+  assert.strictEqual(shouldShowAlertPopup(loadAlertPref(alertStore)), false, "descarte sin deporte también se recuerda");
   alertStore.v = JSON.stringify({ sport: "inventado" });
   assert.strictEqual(loadAlertPref(alertStore), null, "deporte inválido fuera");
   const appSrc = fs.readFileSync("app.js", "utf8");
-  assert.ok(appSrc.includes('activeTags.has("nautica") ? alertBlock(t, null)'), "alerta solo con filtro náutico en home");
-  assert.ok(appSrc.includes("${alertBlock(t, b)}"), "alerta dentro de Para deportistas");
+  assert.ok(appSrc.includes('if (activatingNautical) maybeShowAlertPopup(null)'), "popup al activar filtro náutico");
+  assert.ok(appSrc.includes('athletes.addEventListener("toggle"'), "popup al abrir Para deportistas");
+  assert.ok(appSrc.includes('id="alertPopupTitle"'), "popup con titular grande");
+  assert.ok(!appSrc.includes("alertBlock") && !appSrc.includes("alertBox"), "sin bloque inline duplicado");
   assert.ok(!appSrc.includes("Notification.requestPermission"), "sin pedir permiso push todavía");
-  assert.ok(fs.readFileSync("index.html", "utf8").includes('id="alertBox"'));
+  const indexSrc = fs.readFileSync("index.html", "utf8");
+  assert.ok(indexSrc.includes('id="alertPopup"'), "raíz del popup");
+  assert.ok(!indexSrc.includes('id="alertBox"'), "sin contenedor inline");
   assert.ok(fs.existsSync("ALERTAS.md"), "ALERTAS.md existe");
 
   console.log("vermar tests OK");

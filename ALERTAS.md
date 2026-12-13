@@ -1,15 +1,17 @@
 # Alertas náuticas Vermar — diseño
 
-Estado: **captación en lista de espera, sin push todavía.** La web muestra el
-bloque solo cuando hay intención náutica (filtro «para deportes náuticos» en
-la home o sección «Para deportistas» en el detalle de una playa), guarda la
-preferencia (deporte + playa/zona) en el navegador y ofrece lista de espera
-por WhatsApp. No se pide permiso de notificaciones ni se simula ningún envío.
+Estado: **captación en lista de espera, sin push todavía.** Cuando hay
+intención náutica (activar el filtro «para deportes náuticos» en la home o
+abrir «Para deportistas» en el detalle de una playa), la web muestra una
+sola vez un popup claro, sin bloques inline duplicados. Cerrar con ✕,
+«Ahora no», el fondo o Escape se recuerda en el navegador y no se repite;
+apuntarse por WhatsApp guarda deporte y playa/zona y tampoco vuelve a
+salir. No se pide permiso de notificaciones ni se simula ningún envío.
 
-Mensaje: «¿Windsurf, surf o algo de eso? Activa alertas y cuando el mar
-esté brutal lo sabrás primero» — titular genérico, sin asumir deporte; la
-elección de deporte viene después. Con aviso honesto de que las alertas push
-están próximamente y aún no se envía nada.
+Mensaje: titular grande «No te pierdas cuando el mar esté brutal» y una
+línea, «Windsurf, surf o algo de eso: apúntate y te avisamos primero.
+Alertas próximamente.» Después, chips de deporte y botón de lista de
+espera por WhatsApp.
 
 ## Umbrales propuestos por deporte (solo condiciones excepcionales)
 
