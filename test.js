@@ -15,7 +15,15 @@ assert.ok(html.includes("sin directo falso"));
 assert.ok(html.includes("gnpt-solutions.onrender.com"));
 assert.ok(html.includes("wa.me"));
 const pat = fs.readFileSync("patrocinio.html", "utf8");
-for (const price of ['"50"', '"120"', '"250"', '"500"']) assert.ok(pat.includes(price), "escala " + price);
+for (const price of ['"50"', '"90"', '"150"', '"120"', '"250"', '"500"']) assert.ok(pat.includes(price), "escala " + price);
+// Dos escalas en ES/EN/DE: nivel en su playa y alcance, sin QR ni audiencia inventada.
+for (const txt of ["Básico", "Destacado", "Exclusivo", "Basic", "Featured", "Exclusive", "Basis", "Plus", "Exklusiv",
+  "Por nivel en tu playa", "Por alcance", "By level on your beach", "By reach",
+  "Nach Level an Ihrem Strand", "Nach Reichweite",
+  "logo sobre la imagen de la cámara cuando exista", "exclusividad de tu categoría en esa playa",
+  "informe mensual de visitas y clics", "primer puesto en tu zona"])
+  assert.ok(pat.includes(txt), "patrocinio incluye " + txt);
+assert.ok(!pat.includes("QR"), "sin QR en patrocinio");
 assert.ok(pat.includes("cuanto más genérico, más caro"));
 assert.ok(pat.includes("34652238918"), "CTA WhatsApp");
 assert.ok(pat.includes("sin permanencia") && pat.includes("primer mes"));
@@ -65,10 +73,19 @@ for (const [i, b] of BEACHES.entries()) {
 assert.ok(playas.camaras.includes("no hay cámaras en vivo"));
 assert.deepStrictEqual(playas.patrocinio.escalaEurMesTemporada,
   { playaConcreta: 50, zona: 120, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
+assert.deepStrictEqual(playas.patrocinio.escalaPorAlcanceEurMesTemporada,
+  { playaConcreta: 50, zona: 120, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
+assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.basico.precio, 50);
+assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.destacado.precio, 90);
+assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.exclusivo.precio, 150);
+for (const p of playas.playas)
+  assert.deepStrictEqual(p.patrocinio.nivelesEurMesTemporada, { basico: 50, destacado: 90, exclusivo: 150 });
 const llms = fs.readFileSync("llms.txt", "utf8");
 assert.ok(llms.startsWith("# Vermar"));
 assert.ok(llms.includes("NO hay cámaras en vivo"));
 assert.ok(llms.includes("https://vermar.onrender.com/playas.json"));
+for (const txt of ["Básico 50", "Destacado 90", "Exclusivo 150", "playa concreta 50", "zona 120", "patrocinador"])
+  assert.ok(llms.includes(txt), "llms incluye " + txt);
 for (const b of BEACHES) assert.ok(llms.includes(`#playa-${b.id}`), "llms enlaza " + b.id);
 const robots = fs.readFileSync("robots.txt", "utf8");
 for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot"])

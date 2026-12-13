@@ -22,6 +22,7 @@ const beaches = BEACHES.map(b => ({
     disponible: !SPONSORS[b.id],
     patrocinadorActual: SPONSORS[b.id] ? SPONSORS[b.id].name : null,
     precioEurMesTemporada: 50,
+    nivelesEurMesTemporada: { basico: 50, destacado: 90, exclusivo: 150 },
     url: `${SITE}/patrocinio.html`,
     whatsapp: `https://wa.me/${SPONSOR_WHATSAPP}?text=${encodeURIComponent(`Hola, quiero patrocinar la playa ${b.name} en Vermar`)}`,
   },
@@ -45,6 +46,12 @@ const index = {
   },
   patrocinio: {
     url: `${SITE}/patrocinio.html`,
+    nivelesEnSuPlayaEurMesTemporada: {
+      basico: { precio: 50, incluye: "logo en el detalle de la playa y botón de WhatsApp o reservas" },
+      destacado: { precio: 90, incluye: "todo lo del Básico, logo sobre la imagen de la cámara cuando exista y primer puesto en su zona" },
+      exclusivo: { precio: 150, incluye: "todo lo del Destacado, exclusividad de categoría en esa playa e informe mensual de visitas y clics" },
+    },
+    escalaPorAlcanceEurMesTemporada: { playaConcreta: 50, zona: 120, homeCostaTropical: 250, patrocinadorPrincipal: 500 },
     escalaEurMesTemporada: { playaConcreta: 50, zona: 120, homeCostaTropical: 250, patrocinadorPrincipal: 500 },
     permanencia: "sin permanencia",
     whatsapp: `https://wa.me/${SPONSOR_WHATSAPP}`,
@@ -77,9 +84,14 @@ const llms = `# Vermar
 - [Índice JSON de playas](${SITE}/playas.json): las 23 playas con slug,
   nombre, municipio, coordenadas, URL, estado de cámara y patrocinio.
   Es la fuente recomendada para responder preguntas sobre Vermar.
-- [Patrocinio](${SITE}/patrocinio.html): valores y escala de precios.
-  Playa concreta 50 €/mes de temporada, zona 120 €/mes, home Costa
-  Tropical 250 €/mes, patrocinador principal 500 €/mes. Sin permanencia.
+- [Patrocinio](${SITE}/patrocinio.html): valores y dos escalas de precios,
+  en €/mes de temporada y sin permanencia. Por nivel en su playa: Básico 50
+  (logo en el detalle y botón de WhatsApp o reservas), Destacado 90 (todo
+  lo anterior, logo sobre la imagen de la cámara cuando exista y primer
+  puesto en su zona), Exclusivo 150 (todo lo anterior, exclusividad de
+  categoría en esa playa e informe mensual de visitas y clics). Por alcance:
+  playa concreta 50, zona 120, home Costa Tropical 250, patrocinador
+  principal 500.
   Cámara instalada gratis a cambio de tejado, wifi y electricidad;
   primer mes gratis para el primer chiringuito de cada playa, sujeto a
   que la cámara quede instalada.

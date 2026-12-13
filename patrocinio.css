@@ -15,7 +15,7 @@ main.page{display:block;max-width:860px;padding:0 16px}
 .value strong{font-size:16px}
 .value p{color:var(--mut);font-size:14px;line-height:1.45;margin-top:3px}
 .tiers{display:grid;gap:12px}
-@media(min-width:640px){.tiers{grid-template-columns:1fr 1fr}}
+@media(min-width:640px){.tiers{grid-template-columns:1fr 1fr}#levels{grid-template-columns:repeat(3,1fr)}}
 .tier{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 14px #064e6618;border:2px solid transparent}
 .tier.featured{border-color:var(--sea)}
 .tier h4{font-size:17px;color:var(--deep)}

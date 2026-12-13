@@ -21,9 +21,14 @@
 - [Índice JSON de playas](https://vermar.onrender.com/playas.json): las 23 playas con slug,
   nombre, municipio, coordenadas, URL, estado de cámara y patrocinio.
   Es la fuente recomendada para responder preguntas sobre Vermar.
-- [Patrocinio](https://vermar.onrender.com/patrocinio.html): valores y escala de precios.
-  Playa concreta 50 €/mes de temporada, zona 120 €/mes, home Costa
-  Tropical 250 €/mes, patrocinador principal 500 €/mes. Sin permanencia.
+- [Patrocinio](https://vermar.onrender.com/patrocinio.html): valores y dos escalas de precios,
+  en €/mes de temporada y sin permanencia. Por nivel en su playa: Básico 50
+  (logo en el detalle y botón de WhatsApp o reservas), Destacado 90 (todo
+  lo anterior, logo sobre la imagen de la cámara cuando exista y primer
+  puesto en su zona), Exclusivo 150 (todo lo anterior, exclusividad de
+  categoría en esa playa e informe mensual de visitas y clics). Por alcance:
+  playa concreta 50, zona 120, home Costa Tropical 250, patrocinador
+  principal 500.
   Cámara instalada gratis a cambio de tejado, wifi y electricidad;
   primer mes gratis para el primer chiringuito de cada playa, sujeto a
   que la cámara quede instalada.
