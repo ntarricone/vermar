@@ -307,7 +307,7 @@ const T = {
     sponsorLink: "Patrocina tu playa: desde 50 €/mes →",
     affiliateLink: "¿Conoces tu zona? Sé afiliado Vermar: 30% de lo cobrado →",
     detailSponsor: b => `Patrocina ${b} desde 50 €/mes →`,
-    whereAreYou: "¿Dónde estás?", searchPh: "Buscar playa o pueblo…", bestToday: "Mejores hoy en tu tramo",
+    whereAreYou: "¿Dónde estás?", back: "Volver", searchPh: "Buscar playa o pueblo…", bestToday: "Mejores hoy en tu tramo",
     bestNote: "Según el semáforo de ahora mismo, sin ranking inventado.", comingSoon: "Este tramo aún no tiene playas en Vermar. Estamos empezando por la Costa Tropical.",
     noResults: "Ninguna playa encaja con ese filtro.", moreAbout: "Más sobre esta playa", parking: "Aparcamiento",
     access: "Accesibilidad", services: "Servicios", bestMoment: "Mejor momento", toConfirm: "por confirmar",
@@ -342,7 +342,7 @@ const T = {
     sponsorLink: "Sponsor your beach: from €50/month →",
     affiliateLink: "Know your area? Be a Vermar affiliate: 30% of what is collected →",
     detailSponsor: b => `Sponsor ${b} from €50/month →`,
-    whereAreYou: "Where are you?", searchPh: "Search beach or town…", bestToday: "Best today in your stretch",
+    whereAreYou: "Where are you?", back: "Back", searchPh: "Search beach or town…", bestToday: "Best today in your stretch",
     bestNote: "By the current traffic light, no invented ranking.", comingSoon: "This stretch has no beaches on Vermar yet. We are starting with the Costa Tropical.",
     noResults: "No beach matches that filter.", moreAbout: "More about this beach", parking: "Parking",
     access: "Accessibility", services: "Services", bestMoment: "Best moment", toConfirm: "to confirm",
@@ -377,7 +377,7 @@ const T = {
     sponsorLink: "Sponsern Sie Ihren Strand: ab 50 €/Monat →",
     affiliateLink: "Kennen Sie Ihre Zone? Vermar-Partner werden: 30 % vom Eingezogenen →",
     detailSponsor: b => `${b} sponsern ab 50 €/Monat →`,
-    whereAreYou: "Wo sind Sie?", searchPh: "Strand oder Ort suchen…", bestToday: "Heute am besten in Ihrem Abschnitt",
+    whereAreYou: "Wo sind Sie?", back: "Zurück", searchPh: "Strand oder Ort suchen…", bestToday: "Heute am besten in Ihrem Abschnitt",
     bestNote: "Nach der aktuellen Ampel, kein erfundenes Ranking.", comingSoon: "Dieser Abschnitt hat noch keine Strände auf Vermar. Wir starten mit der Costa Tropical.",
     noResults: "Kein Strand passt zu diesem Filter.", moreAbout: "Mehr über diesen Strand", parking: "Parken",
     access: "Barrierefreiheit", services: "Service", bestMoment: "Bester Moment", toConfirm: "zu bestätigen",
@@ -394,6 +394,7 @@ const T = {
 let stretch = (typeof localStorage !== "undefined" && localStorage.getItem("vermar-stretch")) || "costa-tropical";
 let query = ""; const activeTags = new Set();
 let lang = (typeof localStorage !== "undefined" && localStorage.getItem("vermar-lang")) || "es";
+let openDetailId = null;
 let data = {};
 const staleIds = new Set(); // playas que se ven desde caché, aún sin refrescar
 const CACHE_KEY = "vermar-cache-v1";
@@ -563,6 +564,8 @@ function render() {
   for (const [id, key] of [["tagline","tagline"],["pilot","pilot"],["demoTag","demoTag"],["sponsorTitle","sponsorTitle"],["sponsorText","sponsorText"],["source","source"],["sponsorLink","sponsorLink"],["affiliateLink","affiliateLink"]])
     document.getElementById(id).textContent = t[key];
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  const backLabel = document.getElementById("backLabel");
+  if (backLabel) { backLabel.textContent = t.back; document.getElementById("close").setAttribute("aria-label", t.back); }
 
   // Selector de tramo explícito y humano, recuerda la elección. Sin geolocalización.
   const stretchName = st => (st.name && (st.name[lang] || st.name.es)) || st.id;
@@ -658,7 +661,7 @@ function moreBlock(b, t) {
   </details>`;
 }
 
-function openDetail(id) {
+function openDetail(id, keepScroll = false) {
   const t = T[lang], b = BEACHES.find(x => x.id === id), d = data[id];
   if (!b || !d) return;
   // URL estable por playa (la que publica playas.json): /#playa-<slug>
@@ -688,6 +691,12 @@ function openDetail(id) {
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>` : `
     <div class="scene"><span class="cam">📷 ${b.pilot ? t.camPilot : t.camSoon}</span></div>`;
+  openDetailId = id;
+  document.getElementById("detailSponsorBanner").innerHTML = sponsor
+    ? (sponsor.url
+      ? `<a class="detail-banner real" href="${esc(sponsor.url)}" target="_blank" rel="noopener">${sponsor.logo ? `<img src="${esc(sponsor.logo)}" alt="">` : ""}<span>${t.sponsoredBy} <strong>${esc(sponsor.name)}</strong></span></a>`
+      : `<div class="detail-banner real">${sponsor.logo ? `<img src="${esc(sponsor.logo)}" alt="">` : ""}<span>${t.sponsoredBy} <strong>${esc(sponsor.name)}</strong></span></div>`)
+    : `<a class="detail-banner" href="patrocinio.html">📣 ${t.detailSponsor(b.name)}</a>`;
   document.getElementById("detailBody").innerHTML = `
     ${player}
     <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town} · ${staleIds.has(b.id) ? `${t.cached} · ` : ""}${t.updated} ${d.time.slice(11, 16)}</p></div>
@@ -707,24 +716,32 @@ function openDetail(id) {
     <a class="share" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">${t.share}</a>
     <a class="detail-sponsor" href="patrocinio.html">${t.detailSponsor(b.name)}</a>`;
   document.getElementById("detail").hidden = false;
+  document.body.classList.add("detail-open");
+  if (!keepScroll) document.querySelector(".detail-scroll").scrollTop = 0;
+}
+
+function closeDetail() {
+  openDetailId = null;
+  document.getElementById("detail").hidden = true;
+  document.body.classList.remove("detail-open");
+  history.replaceState(null, "", location.pathname);
 }
 
 if (typeof document !== "undefined") {
   document.querySelectorAll(".langs button").forEach(b => b.onclick = () => {
     lang = b.dataset.lang; localStorage.setItem("vermar-lang", lang); render();
+    if (openDetailId) openDetail(openDetailId, true);
   });
   document.getElementById("search").addEventListener("input", e => { query = e.target.value; render(); });
-  document.getElementById("close").onclick = () => {
-    document.getElementById("detail").hidden = true;
-    history.replaceState(null, "", location.pathname);
-  };
+  document.getElementById("close").onclick = closeDetail;
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && openDetailId) closeDetail(); });
   // Enlace profundo /#playa-<slug>: abrir el detalle en cuanto haya datos de esa playa.
   const hashBeach = () => {
     const m = location.hash.match(/^#playa-(.+)$/);
     if (m && data[m[1]]) openDetail(m[1]);
   };
   document.getElementById("detail").addEventListener("click", e => {
-    if (e.target.id === "detail") e.target.hidden = true;
+    if (e.target.id === "detail") closeDetail();
   });
   // 1) Pintar ya con la última lectura buena si existe: semáforo visible sin esperar a la red.
   const cached = loadCache(localStorage);

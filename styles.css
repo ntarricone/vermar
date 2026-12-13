@@ -105,3 +105,36 @@ footer a{color:var(--sea);font-weight:700}
 
 .athleteline{margin-top:9px;color:var(--deep);font-size:12.5px;font-weight:700;line-height:1.45}
 .more.athletes{background:#eef8fc}
+
+/* Detalle de playa: cabecera siempre visible (volver, marca, idioma, patrocinador).
+   En móvil ocupa toda la pantalla y solo hace scroll el contenido, nunca la cabecera. */
+body.detail-open{overflow:hidden}
+#detail{z-index:50}
+.sheet{display:flex;flex-direction:column;padding:0;width:100%;height:100dvh;max-height:100dvh;border-radius:0;overflow:hidden}
+@media(min-width:640px){.sheet{width:min(560px,calc(100vw - 32px));height:auto;max-height:92dvh;border-radius:24px}}
+.detail-head{flex:none;background:#fff;border-bottom:1px solid #dcebf0;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;box-shadow:0 2px 10px #064e6614}
+.detail-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.back-btn{flex:none;min-height:44px;padding:10px 14px;border:1.5px solid #cfe3ea;background:#f2f9fb;color:var(--deep);border-radius:999px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer}
+.back-btn:active{background:#e2f0f5}
+.detail-brand{font-weight:900;font-size:20px;letter-spacing:-.4px;color:var(--deep);white-space:nowrap}
+.detail-langs{flex:none}
+.langs button{min-height:40px;min-width:42px}
+.detail-banner{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;margin-top:10px;padding:9px 12px;background:#fff8e6;border:1.5px dashed #e8c96a;border-radius:12px;color:var(--deep);font-weight:800;font-size:14px;text-decoration:none;text-align:center}
+.detail-banner.real{background:#f2f9fb;border:1px solid #cfe3ea;font-weight:600}
+.detail-banner img{max-height:30px;max-width:90px;object-fit:contain}
+.detail-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 16px calc(26px + env(safe-area-inset-bottom))}
+.detail-scroll .scene{height:160px}
+@media(min-width:640px){.detail-scroll .scene{height:190px}}
+.bigmetrics b{overflow-wrap:anywhere}
+.more summary{min-height:44px;display:flex;align-items:center}
+.chip{min-height:40px}
+@media(max-width:380px){
+  .detail-head{padding-left:10px;padding-right:10px}
+  .detail-nav{gap:7px}
+  .back-btn{padding:10px 11px;font-size:13.5px}
+  .detail-brand{font-size:17px}
+  .langs button{min-width:38px;padding:8px 9px;font-size:13px}
+  .detail-scroll{padding-left:12px;padding-right:12px}
+  .bigmetrics{gap:9px}
+  .bigmetrics b{font-size:19px}
+}

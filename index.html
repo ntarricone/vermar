@@ -486,10 +486,19 @@
   <p><a href="https://gnpt-solutions.onrender.com" target="_blank" rel="noopener">Un proyecto de GNPT Solutions</a></p>
 </footer>
 
-<div id="detail" hidden role="dialog" aria-modal="true">
+<div id="detail" hidden role="dialog" aria-modal="true" aria-label="Vermar">
   <div class="sheet">
-    <button id="close" aria-label="Cerrar">✕</button>
-    <div id="detailBody"></div>
+    <div class="detail-head">
+      <div class="detail-nav">
+        <button id="close" class="back-btn" aria-label="Volver">← <span id="backLabel">Volver</span></button>
+        <div class="detail-brand"><span aria-hidden="true">🌊</span> Vermar</div>
+        <nav class="langs detail-langs" aria-label="Idioma">
+          <button data-lang="es" class="on">ES</button><button data-lang="en">EN</button><button data-lang="de">DE</button>
+        </nav>
+      </div>
+      <div id="detailSponsorBanner"></div>
+    </div>
+    <div class="detail-scroll"><div id="detailBody"></div></div>
   </div>
 </div>
 

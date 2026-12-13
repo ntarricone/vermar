@@ -297,6 +297,20 @@ for (const txt of ["Para deportes náuticos", "For water sports", "Für Wassersp
   assert.ok(html.includes(txt), "náutica incluye " + txt);
 assert.ok(llms.includes("deportes náuticos") && llms.includes("nudos"));
 
+// Detalle móvil: cabecera siempre visible con volver, marca, idioma y patrocinador.
+const idx = fs.readFileSync("index.html", "utf8"), css = fs.readFileSync("styles.css", "utf8");
+for (const txt of ['class="detail-head"', 'id="backLabel"', 'class="detail-brand"', "Vermar",
+  'class="langs detail-langs"', 'id="detailSponsorBanner"', 'class="detail-scroll"'])
+  assert.ok(idx.includes(txt), "cabecera detalle incluye " + txt);
+assert.ok(idx.indexOf("detail-head") < idx.indexOf("detail-scroll"), "cabecera fuera del scroll");
+for (const txt of [".detail-head{flex:none", "height:100dvh", ".detail-scroll{flex:1;overflow-y:auto",
+  "body.detail-open{overflow:hidden}", ".back-btn{flex:none;min-height:44px", ".detail-banner{"])
+  assert.ok(css.includes(txt), "css detalle incluye " + txt);
+for (const [l, back] of [["es","Volver"],["en","Back"],["de","Zurück"]])
+  assert.strictEqual(T[l].back, back);
+assert.ok(html.includes("detail-banner") && html.includes("closeDetail") && html.includes("openDetailId"),
+  "banner patrocinador y cierre del detalle cableados");
+
 (async () => {
   // Reintentos con backoff: falla dos veces (red y HTTP 503) y a la tercera entra.
   let calls = 0; const delays = [];
