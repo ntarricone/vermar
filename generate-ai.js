@@ -48,7 +48,7 @@ const index = {
     url: `${SITE}/patrocinio.html`,
     nivelesEnSuPlayaEurMesTemporada: {
       basico: { precio: 50, incluye: "logo en el detalle de la playa y botón de WhatsApp o reservas" },
-      destacado: { precio: 90, incluye: "todo lo del Básico, logo sobre la imagen de la cámara cuando exista y primer puesto en su zona" },
+      destacado: { precio: 90, incluye: "todo lo del Básico, logo sobre la imagen de la cámara cuando exista, y su foto y texto destacado en el detalle de la playa" },
       exclusivo: { precio: 150, incluye: "todo lo del Destacado, exclusividad de categoría en esa playa e informe mensual de visitas y clics" },
     },
     escalaPorAlcanceEurMesTemporada: { playaConcreta: 50, zona: 120, homeCostaTropical: 250, patrocinadorPrincipal: 500 },
@@ -87,8 +87,8 @@ const llms = `# Vermar
 - [Patrocinio](${SITE}/patrocinio.html): valores y dos escalas de precios,
   en €/mes de temporada y sin permanencia. Por nivel en su playa: Básico 50
   (logo en el detalle y botón de WhatsApp o reservas), Destacado 90 (todo
-  lo anterior, logo sobre la imagen de la cámara cuando exista y primer
-  puesto en su zona), Exclusivo 150 (todo lo anterior, exclusividad de
+  lo anterior, logo sobre la imagen de la cámara cuando exista, y su foto
+  y texto destacado en el detalle de la playa), Exclusivo 150 (todo lo anterior, exclusividad de
   categoría en esa playa e informe mensual de visitas y clics). Por alcance:
   playa concreta 50, zona 120, home Costa Tropical 250, patrocinador
   principal 500.

@@ -21,7 +21,7 @@ for (const txt of ["Básico", "Destacado", "Exclusivo", "Basic", "Featured", "Ex
   "Por nivel en tu playa", "Por alcance", "By level on your beach", "By reach",
   "Nach Level an Ihrem Strand", "Nach Reichweite",
   "logo sobre la imagen de la cámara cuando exista", "exclusividad de tu categoría en esa playa",
-  "informe mensual de visitas y clics", "primer puesto en tu zona"])
+  "informe mensual de visitas y clics", "tu foto y texto destacado en el detalle de tu playa"])
   assert.ok(pat.includes(txt), "patrocinio incluye " + txt);
 assert.ok(!pat.includes("QR"), "sin QR en patrocinio");
 assert.ok(pat.includes("cuanto más genérico, más caro"));
