@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vermar — Valores y patrocinio · Costa Tropical</title>
+<meta name="description" content="Patrocina una playa, una zona o toda la Costa Tropical en Vermar. Precios claros, sin permanencia, cámara instalada gratis a cambio de tejado, wifi y electricidad.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="patrocinio.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+</head>
+<body>
+<header>
+  <a class="brand brandlink" href="index.html"><span class="wave">🌊</span><div><h1>Vermar</h1><p data-i="tagline">¿Cómo está la playa ahora?</p></div></a>
+  <nav class="langs" aria-label="Idioma">
+    <button data-lang="es" class="on">ES</button><button data-lang="en">EN</button><button data-lang="de">DE</button>
+  </nav>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <h2 data-i="heroTitle">Patrocina la playa que tu cliente mira antes de bajar</h2>
+    <p data-i="heroText">Vermar responde una sola pregunta: ¿cómo está la playa ahora? Quien abre el detalle de tu playa está decidiendo bajar hoy. No hay público más específico que ese.</p>
+    <a class="cta" id="ctaTop" target="_blank" rel="noopener" data-i="cta">Hablar por WhatsApp</a>
+    <p class="small" data-i="honest">Sin cifras de audiencia inventadas: estamos en piloto en La Herradura y cada patrocinador recibe su informe mensual de visitas.</p>
+  </section>
+
+  <section>
+    <h3 data-i="valuesTitle">Nuestros valores, claros</h3>
+    <div class="values" id="values"></div>
+  </section>
+
+  <section>
+    <h3 data-i="scaleTitle">Escala de patrocinio: cuanto más genérico, más caro</h3>
+    <p class="intro" data-i="scaleIntro">Precios orientativos de temporada, sin permanencia. Eliges el tamaño de tu escaparate: una playa, una zona, toda la costa o Vermar entera.</p>
+    <div class="tiers" id="tiers"></div>
+    <p class="small" data-i="exclusivity">Exclusividad por categoría negociable: si eres el chiringuito patrocinador de tu playa, no entra otro chiringuito en ese detalle.</p>
+  </section>
+
+  <section class="box">
+    <h3 data-i="buyTitle">Qué compra un patrocinador por playa</h3>
+    <ul id="buyList"></ul>
+  </section>
+
+  <section class="box pilotbox">
+    <h3 data-i="pilotTitle">Piloto: cámara gratis, primer mes gratis</h3>
+    <p data-i="pilotText">Instalamos la cámara sin coste a cambio de tejado, wifi y electricidad, con un acuerdo de una página. El primer chiringuito de cada playa tiene el primer mes de patrocinio gratis, sujeto a que la cámara quede instalada. Sin permanencia: si no te trae clientes, te vas.</p>
+    <a class="cta" id="ctaBottom" target="_blank" rel="noopener" data-i="cta">Hablar por WhatsApp</a>
+  </section>
+
+  <p class="back"><a href="index.html" data-i="back">← Ver cómo está la playa ahora</a></p>
+</main>
+
+<footer>
+  <p data-i="source">Datos: Open-Meteo Marine y Weather, actualizados cada hora. El semáforo es orientativo, no sustituye la bandera del socorrista.</p>
+  <p><a href="https://gnpt-solutions.onrender.com" target="_blank" rel="noopener">Un proyecto de GNPT Solutions</a></p>
+</footer>
+
+<script>
+const WA = "34652238918";
+const T = {
+  es: {
+    tagline: "¿Cómo está la playa ahora?",
+    heroTitle: "Patrocina la playa que tu cliente mira antes de bajar",
+    heroText: "Vermar responde una sola pregunta: ¿cómo está la playa ahora? Quien abre el detalle de tu playa está decidiendo bajar hoy. No hay público más específico que ese.",
+    cta: "Hablar por WhatsApp",
+    waText: "Hola, quiero patrocinar en Vermar. Mi negocio está en: ",
+    honest: "Sin cifras de audiencia inventadas: estamos en piloto en La Herradura y cada patrocinador recibe su informe mensual de visitas.",
+    valuesTitle: "Nuestros valores, claros",
+    values: [
+      ["📷", "Directo real, nunca falso", "Si no hay cámara, lo decimos. Jamás un vídeo de relleno etiquetado como en vivo."],
+      ["🕐", "Datos reales con hora", "Oleaje, viento y agua con la hora de actualización visible. Si el dato es de caché, se etiqueta."],
+      ["🏖️", "La playa primero, sin muro", "Sin registro para mirar, sin 10 segundos de prueba. Entrar, ver la playa, decidir."],
+      ["🤝", "Negocio local primero", "Chiringuitos, escuelas náuticas y alojamientos de aquí antes que publicidad genérica de fuera."],
+      ["🔒", "Privacidad", "Planos generales de la playa, sin zoom a personas y sin audio. Cartel en el local que acoge la cámara."],
+    ],
+    scaleTitle: "Escala de patrocinio: cuanto más genérico, más caro",
+    scaleIntro: "Precios orientativos de temporada, sin permanencia. Eliges el tamaño de tu escaparate: una playa, una zona, toda la costa o Vermar entera.",
+    perMonth: "€/mes", season: "temporada",
+    tiers: [
+      ["Playa concreta", "50", "El detalle exclusivo de una playa: tu chiringuito frente a La Herradura, San Cristóbal, Salobreña… El público más específico que existe."],
+      ["Zona", "120", "Varias playas de tu zona, por ejemplo Almuñécar–La Herradura. Para negocios que reciben clientes de toda el área."],
+      ["Home Costa Tropical", "250", "La portada de Vermar: apareces ante quien mira cualquier playa de la costa, de Nerja a Motril."],
+      ["Patrocinador principal", "500", "Toda Vermar: logo en la cabecera y presencia en todas las playas. Una sola marca manda en la costa."],
+    ],
+    exclusivity: "Exclusividad por categoría negociable: si eres el chiringuito patrocinador de tu playa, no entra otro chiringuito en ese detalle.",
+    buyTitle: "Qué compra un patrocinador por playa",
+    buy: [
+      "Detalle exclusivo de tu playa, sin competidores de tu categoría.",
+      "Tu logo en la imagen de la cámara cuando esté instalada.",
+      "Botón directo a tu WhatsApp o a tus reservas.",
+      "Informe mensual de visitas a tu playa, con números reales.",
+    ],
+    pilotTitle: "Piloto: cámara gratis, primer mes gratis",
+    pilotText: "Instalamos la cámara sin coste a cambio de tejado, wifi y electricidad, con un acuerdo de una página. El primer chiringuito de cada playa tiene el primer mes de patrocinio gratis, sujeto a que la cámara quede instalada. Sin permanencia: si no te trae clientes, te vas.",
+    back: "← Ver cómo está la playa ahora",
+    source: "Datos: Open-Meteo Marine y Weather, actualizados cada hora. El semáforo es orientativo, no sustituye la bandera del socorrista.",
+  },
+  en: {
+    tagline: "How is the beach right now?",
+    heroTitle: "Sponsor the beach your customer checks before going down",
+    heroText: "Vermar answers one question: how is the beach right now? Whoever opens your beach detail is deciding to go today. There is no more specific audience than that.",
+    cta: "Chat on WhatsApp",
+    waText: "Hi, I want to sponsor on Vermar. My business is in: ",
+    honest: "No invented audience figures: we are piloting in La Herradura and every sponsor gets a monthly visits report.",
+    valuesTitle: "Our values, plain and clear",
+    values: [
+      ["📷", "Real live feed, never fake", "If there is no camera yet, we say so. Never a filler video labelled as live."],
+      ["🕐", "Real data with a timestamp", "Waves, wind and water with the update time visible. Cached data is labelled as cached."],
+      ["🏖️", "Beach first, no paywall", "No sign-up to look, no 10-second trial. Open, see the beach, decide."],
+      ["🤝", "Local business first", "Beach bars, water sports schools and local stays before generic outside advertising."],
+      ["🔒", "Privacy", "Wide shots of the beach, no zoom on people, no audio. A sign at the venue hosting the camera."],
+    ],
+    scaleTitle: "Sponsorship scale: the broader it gets, the more it costs",
+    scaleIntro: "Indicative season prices, no lock-in. Choose your shop window size: one beach, one area, the whole coast or all of Vermar.",
+    perMonth: "€/month", season: "season",
+    tiers: [
+      ["One beach", "50", "The exclusive detail page of one beach: your beach bar facing La Herradura, San Cristóbal, Salobreña… The most specific audience there is."],
+      ["Area", "120", "Several beaches in your area, for example Almuñécar–La Herradura. For businesses drawing customers from the whole area."],
+      ["Costa Tropical home", "250", "The Vermar home page: you show up for everyone checking any beach on the coast, from Nerja to Motril."],
+      ["Main sponsor", "500", "All of Vermar: logo in the header and presence on every beach. One brand owns the coast."],
+    ],
+    exclusivity: "Category exclusivity negotiable: if you are the sponsoring beach bar of your beach, no other beach bar enters that detail page.",
+    buyTitle: "What a per-beach sponsor gets",
+    buy: [
+      "Exclusive detail page for your beach, no competitors in your category.",
+      "Your logo on the camera image once it is installed.",
+      "Direct button to your WhatsApp or your bookings.",
+      "Monthly report of visits to your beach, with real numbers.",
+    ],
+    pilotTitle: "Pilot: free camera, first month free",
+    pilotText: "We install the camera at no cost in exchange for roof, wifi and electricity, with a one-page agreement. The first beach bar on each beach gets the first month of sponsorship free, subject to the camera being installed. No lock-in: if it brings you no customers, you leave.",
+    back: "← See how the beach looks right now",
+    source: "Data: Open-Meteo Marine and Weather, updated hourly. The traffic light is guidance only, it does not replace the lifeguard flag.",
+  },
+  de: {
+    tagline: "Wie ist der Strand gerade?",
+    heroTitle: "Sponsern Sie den Strand, den Ihre Kunden vor dem Runtergehen prüfen",
+    heroText: "Vermar beantwortet eine Frage: Wie ist der Strand gerade? Wer die Detailseite Ihres Strandes öffnet, entscheidet sich heute. Spezifischer geht Publikum nicht.",
+    cta: "Per WhatsApp schreiben",
+    waText: "Hallo, ich möchte auf Vermar sponsern. Mein Geschäft ist in: ",
+    honest: "Keine erfundenen Reichweiten: Wir pilotieren in La Herradura und jeder Sponsor erhält einen monatlichen Besuchsbericht.",
+    valuesTitle: "Unsere Werte, klar und deutlich",
+    values: [
+      ["📷", "Echter Livestream, nie falsch", "Wenn es noch keine Kamera gibt, sagen wir es. Niemals ein Füllvideo als live etikettiert."],
+      ["🕐", "Echte Daten mit Uhrzeit", "Wellen, Wind und Wasser mit sichtbarer Aktualisierungszeit. Cache-Daten werden als solche markiert."],
+      ["🏖️", "Strand zuerst, keine Mauer", "Keine Anmeldung zum Schauen, keine 10-Sekunden-Probe. Öffnen, Strand sehen, entscheiden."],
+      ["🤝", "Lokale Geschäfte zuerst", "Strandbars, Wassersportschulen und Unterkünfte von hier vor generischer Werbung von außen."],
+      ["🔒", "Privatsphäre", "Weite Strandbilder, kein Zoom auf Personen, kein Ton. Hinweisschild im Betrieb mit der Kamera."],
+    ],
+    scaleTitle: "Sponsoring-Skala: Je allgemeiner, desto teurer",
+    scaleIntro: "Orientative Saisonpreise, ohne Bindung. Wählen Sie Ihr Schaufenster: ein Strand, eine Zone, die ganze Küste oder ganz Vermar.",
+    perMonth: "€/Monat", season: "Saison",
+    tiers: [
+      ["Ein Strand", "50", "Die exklusive Detailseite eines Strandes: Ihre Strandbar vor La Herradura, San Cristóbal, Salobreña… Das spezifischste Publikum überhaupt."],
+      ["Zone", "120", "Mehrere Strände Ihrer Zone, zum Beispiel Almuñécar–La Herradura. Für Geschäfte mit Kunden aus der ganzen Umgebung."],
+      ["Startseite Costa Tropical", "250", "Die Vermar-Startseite: Sie erscheinen bei allen, die irgendeinen Strand der Küste prüfen, von Nerja bis Motril."],
+      ["Hauptsponsor", "500", "Ganz Vermar: Logo im Kopfbereich und Präsenz an allen Stränden. Eine Marke besitzt die Küste."],
+    ],
+    exclusivity: "Kategorie-Exklusivität verhandelbar: Sind Sie die sponsernde Strandbar Ihres Strandes, kommt keine andere Strandbar auf diese Detailseite.",
+    buyTitle: "Was ein Sponsor pro Strand bekommt",
+    buy: [
+      "Exklusive Detailseite Ihres Strandes, keine Wettbewerber Ihrer Kategorie.",
+      "Ihr Logo im Kamerabild, sobald die Kamera installiert ist.",
+      "Direkter Button zu Ihrem WhatsApp oder Ihren Reservierungen.",
+      "Monatlicher Bericht der Besuche Ihres Strandes, mit echten Zahlen.",
+    ],
+    pilotTitle: "Pilot: Kamera gratis, erster Monat gratis",
+    pilotText: "Wir installieren die Kamera kostenlos gegen Dach, WLAN und Strom, mit einer einseitigen Vereinbarung. Die erste Strandbar an jedem Strand erhält den ersten Sponsoring-Monat gratis, sofern die Kamera installiert wird. Keine Bindung: Bringt es keine Kunden, gehen Sie.",
+    back: "← Sehen, wie der Strand gerade ist",
+    source: "Daten: Open-Meteo Marine und Weather, stündlich aktualisiert. Die Ampel ist nur eine Orientierung und ersetzt nicht die Flagge der Rettungsschwimmer.",
+  },
+};
+
+let lang = localStorage.getItem("vermar-lang") || "es";
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t[el.dataset.i]);
+  document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(t.waText)}`;
+  document.getElementById("ctaTop").href = wa;
+  document.getElementById("ctaBottom").href = wa;
+  document.getElementById("values").innerHTML = t.values.map(([icon, title, text]) =>
+    `<article class="value"><span>${icon}</span><div><strong>${title}</strong><p>${text}</p></div></article>`).join("");
+  document.getElementById("tiers").innerHTML = t.tiers.map(([name, price, text], i) =>
+    `<article class="tier${i === 0 ? " featured" : ""}"><h4>${name}</h4><p class="price">${price} <small>${t.perMonth} · ${t.season}</small></p><p>${text}</p></article>`).join("");
+  document.getElementById("buyList").innerHTML = t.buy.map(x => `<li>${x}</li>`).join("");
+}
+document.querySelectorAll(".langs button").forEach(b => b.onclick = () => {
+  lang = b.dataset.lang; localStorage.setItem("vermar-lang", lang); render();
+});
+render();
+</script>
+</body>
+</html>

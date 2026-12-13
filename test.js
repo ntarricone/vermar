@@ -12,6 +12,14 @@ assert.ok(!html.includes("jfKfPfyJRdk"), "no lo-fi fake live");
 assert.ok(html.includes("sin directo falso"));
 assert.ok(html.includes("gnpt-solutions.onrender.com"));
 assert.ok(html.includes("wa.me"));
+const pat = fs.readFileSync("patrocinio.html", "utf8");
+for (const price of ['"50"', '"120"', '"250"', '"500"']) assert.ok(pat.includes(price), "escala " + price);
+assert.ok(pat.includes("cuanto más genérico, más caro"));
+assert.ok(pat.includes("34652238918"), "CTA WhatsApp");
+assert.ok(pat.includes("sin permanencia") && pat.includes("primer mes"));
+assert.ok(pat.includes("Directo real, nunca falso"));
+assert.ok(html.includes("patrocinio.html"), "enlazada desde home y detalle");
+
 
 // Patrocinio por playa: un hueco por slug, sin negocios inventados (todos null).
 assert.deepStrictEqual(Object.keys(SPONSORS).sort(), BEACHES.map(b => b.id).sort());

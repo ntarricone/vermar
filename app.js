@@ -40,6 +40,8 @@ const T = {
     shareText: (b, s) => `🌊 ${b}: ${s}. Mira cómo está la playa ahora en Vermar`,
     error: "No pudimos mirar el mar ahora. Prueba en unos minutos.",
     cached: "Última lectura guardada",
+    sponsorLink: "Valores y patrocinio: desde 50 €/mes por playa →",
+    detailSponsor: b => `Patrocina ${b} desde 50 €/mes →`,
   },
   en: {
     tagline: "How is the beach right now?",
@@ -60,6 +62,8 @@ const T = {
     shareText: (b, s) => `🌊 ${b}: ${s}. See how the beach looks right now on Vermar`,
     error: "We could not check the sea right now. Try again in a few minutes.",
     cached: "Last saved reading",
+    sponsorLink: "Values and sponsorship: from €50/month per beach →",
+    detailSponsor: b => `Sponsor ${b} from €50/month →`,
   },
   de: {
     tagline: "Wie ist der Strand gerade?",
@@ -80,6 +84,8 @@ const T = {
     shareText: (b, s) => `🌊 ${b}: ${s}. Schau dir an, wie der Strand gerade ist, auf Vermar`,
     error: "Wir konnten das Meer gerade nicht prüfen. Bitte in ein paar Minuten erneut versuchen.",
     cached: "Letzte gespeicherte Messung",
+    sponsorLink: "Werte und Sponsoring: ab 50 €/Monat pro Strand →",
+    detailSponsor: b => `${b} sponsern ab 50 €/Monat →`,
   },
 };
 
@@ -187,7 +193,7 @@ const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang ===
 function render() {
   const t = T[lang];
   document.documentElement.lang = lang;
-  for (const [id, key] of [["tagline","tagline"],["pilot","pilot"],["demoTag","demoTag"],["sponsorTitle","sponsorTitle"],["sponsorText","sponsorText"],["source","source"]])
+  for (const [id, key] of [["tagline","tagline"],["pilot","pilot"],["demoTag","demoTag"],["sponsorTitle","sponsorTitle"],["sponsorText","sponsorText"],["source","source"],["sponsorLink","sponsorLink"]])
     document.getElementById(id).textContent = t[key];
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
 
@@ -249,7 +255,8 @@ function openDetail(id) {
       <div><b>${d.sunset}</b><span>🌇 ${t.sunset}</span></div>
     </div>
     ${sponsorBlock}
-    <a class="share" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">${t.share}</a>`;
+    <a class="share" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">${t.share}</a>
+    <a class="detail-sponsor" href="patrocinio.html">${t.detailSponsor(b.name)}</a>`;
   document.getElementById("detail").hidden = false;
 }
 

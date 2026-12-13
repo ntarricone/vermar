@@ -1,0 +1,34 @@
+.brandlink{text-decoration:none;color:inherit}
+main.page{display:block;max-width:860px;padding:0 16px}
+.page section{margin:22px 0}
+.hero{text-align:center;padding:10px 0 4px}
+.hero h2{font-size:30px;line-height:1.15;color:var(--deep)}
+.hero p{color:var(--mut);font-size:16px;margin:12px auto;max-width:620px;line-height:1.5}
+.cta{display:inline-block;background:#25d366;color:#fff;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:14px;font-size:16px;margin-top:6px}
+.small{color:var(--mut);font-size:13px;margin-top:12px;line-height:1.5}
+.page h3{font-size:22px;color:var(--deep);margin-bottom:12px}
+.intro{color:var(--mut);font-size:15px;line-height:1.5;margin-bottom:14px}
+.values{display:grid;gap:10px}
+@media(min-width:640px){.values{grid-template-columns:1fr 1fr}}
+.value{display:flex;gap:12px;background:#fff;border-radius:16px;padding:15px;box-shadow:0 3px 14px #064e6618}
+.value span{font-size:26px}
+.value strong{font-size:16px}
+.value p{color:var(--mut);font-size:14px;line-height:1.45;margin-top:3px}
+.tiers{display:grid;gap:12px}
+@media(min-width:640px){.tiers{grid-template-columns:1fr 1fr}}
+.tier{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 14px #064e6618;border:2px solid transparent}
+.tier.featured{border-color:var(--sea)}
+.tier h4{font-size:17px;color:var(--deep)}
+.price{font-size:34px;font-weight:800;color:var(--sea);margin:6px 0}
+.price small{font-size:13px;color:var(--mut);font-weight:600}
+.tier p:last-child{color:var(--mut);font-size:14.5px;line-height:1.5}
+.box{background:#fff;border-radius:18px;padding:20px;box-shadow:0 3px 14px #064e6618}
+.box ul{list-style:none;display:grid;gap:10px}
+.box li{font-size:15.5px;line-height:1.45;padding-left:26px;position:relative}
+.box li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.pilotbox{background:#fff8e6;border:2px dashed #e8c96a;text-align:center}
+.pilotbox p{color:var(--ink);font-size:15.5px;line-height:1.55;max-width:640px;margin:0 auto 8px}
+.back{text-align:center;margin:26px 0 6px}
+.back a{color:var(--sea);font-weight:800;text-decoration:none;font-size:16px}
+.sponsorlink{display:inline-block;margin-top:10px;color:var(--sea);font-weight:800}
+.detail-sponsor{display:block;text-align:center;margin-top:12px;color:var(--sea);font-weight:800;text-decoration:none;font-size:15px}
