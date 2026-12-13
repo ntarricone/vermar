@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -296,6 +296,28 @@ for (const txt of ["Para deportes náuticos", "For water sports", "Für Wassersp
   "wind_gusts_10m", "wind_direction_10m", "hourly=wind_speed_10m", "swell_wave_period", "rachas", "gusts", "Böen", "windhero", "athleteBlock", "Para deportistas"])
   assert.ok(html.includes(txt), "náutica incluye " + txt);
 assert.ok(llms.includes("deportes náuticos") && llms.includes("nudos"));
+
+// Pronóstico próximos días: sutil y expandible en el detalle, sin hoy y sin home.
+const fc = buildForecast(
+  { time: ["2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19"],
+    wave_height_max: [0.54, 0.10, 0.16, 0.14, 0.98, 1.32, 0.2] },
+  { time: ["2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19"],
+    wind_speed_10m_max: [8, 7.8, 8, 8.3, 19.4, 33.2, 9],
+    temperature_2m_max: [18.1, 17.8, 17.2, 17.3, 18, 18, 19],
+    temperature_2m_min: [11.8, 11.6, 12, 11, 12.6, 11.8, 12],
+    wind_direction_10m_dominant: [47, 32, 11, 312, 275, 294, 90] },
+  "2026-12-13T18:22");
+assert.strictEqual(fc.length, 5, "cinco próximos días, sin hoy");
+assert.strictEqual(fc[0].date, "2026-12-14");
+assert.strictEqual(fc[0].light, "green"); assert.strictEqual(fc[4].light, "red");
+assert.deepStrictEqual(buildForecast(null, null, "2026-12-13"), []);
+for (const [l, txt] of [["es","Próximos días"],["en","Next days"],["de","Nächste Tage"]])
+  assert.strictEqual(T[l].nextDays, txt);
+for (const txt of ["wave_height_max", "wind_speed_10m_max", "temperature_2m_max", "forecast_days=6", "forecastBlock", "Próximos días"])
+  assert.ok(html.includes(txt), "pronóstico incluye " + txt);
+assert.ok(html.indexOf("${forecastBlock(d, t)}") > html.indexOf('class="bigmetrics"'), "pronóstico tras lo de hoy");
+assert.ok(html.indexOf("${forecastBlock(d, t)}") < html.indexOf("${athleteBlock(b, d, t)}"), "pronóstico antes que deportistas");
+
 
 // Detalle móvil: cabecera siempre visible con volver, marca, idioma y patrocinador.
 const idx = fs.readFileSync("index.html", "utf8"), css = fs.readFileSync("styles.css", "utf8");
