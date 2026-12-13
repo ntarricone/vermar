@@ -7,6 +7,19 @@ const BEACHES = [
   { id: "burriana", name: "Burriana", town: "Nerja", lat: 36.744, lon: -3.868 },
 ];
 
+// Patrocinador específico por playa, por slug. null = hueco libre (se muestra el demo).
+// Para cargar uno real: { name: "Nombre", text: { es: "...", en: "...", de: "..." },
+//   url: "https://...", logo: "https://..." }  (logo opcional, text puede ser string)
+const SPONSORS = {
+  "la-herradura": null,
+  "san-cristobal": null,
+  "puerta-del-mar": null,
+  "salobrena": null,
+  "playa-granada": null,
+  "burriana": null,
+};
+const SPONSOR_WHATSAPP = "34652238918";
+
 const T = {
   es: {
     tagline: "¿Cómo está la playa ahora?",
@@ -16,6 +29,11 @@ const T = {
     wave: "Oleaje", wind: "Viento", water: "Agua", air: "Aire",
     updated: "Actualizado", demoTag: "Patrocinador demo", sponsorTitle: "Tu chiringuito aquí",
     sponsorText: "La gente mira Vermar antes de bajar a la playa. Ese es el momento de aparecer.",
+    sponsorBeachTitle: b => `Tu chiringuito frente a ${b} aquí`,
+    sponsorBeachText: b => `La gente mira cómo está ${b} antes de bajar. Tu negocio, justo en ese momento.`,
+    sponsorCta: "Quiero patrocinar esta playa", sponsorCard: "Patrocina esta playa",
+    sponsorMsg: b => `Hola, quiero patrocinar la playa ${b} en Vermar`,
+    sponsoredBy: "Patrocinado por", sponsorVisit: "Ver negocio",
     source: "Datos: Open-Meteo Marine y Weather, actualizados cada hora. El semáforo es orientativo, no sustituye la bandera del socorrista.",
     sunrise: "Amanecer", sunset: "Atardecer", share: "Compartir por WhatsApp",
     verdict: { green: "Mar tranquilo. Buen momento para bajar.", yellow: "Hay algo de mar o viento. Baño con cuidado.", red: "Mar movido. Hoy mejor paseo y chiringuito." },
@@ -31,6 +49,11 @@ const T = {
     wave: "Waves", wind: "Wind", water: "Water", air: "Air",
     updated: "Updated", demoTag: "Demo sponsor", sponsorTitle: "Your beach bar here",
     sponsorText: "People check Vermar before heading to the beach. That is the moment to show up.",
+    sponsorBeachTitle: b => `Your beach bar by ${b} here`,
+    sponsorBeachText: b => `People check how ${b} looks before heading down. Your business, right at that moment.`,
+    sponsorCta: "I want to sponsor this beach", sponsorCard: "Sponsor this beach",
+    sponsorMsg: b => `Hello, I want to sponsor ${b} beach on Vermar`,
+    sponsoredBy: "Sponsored by", sponsorVisit: "Visit business",
     source: "Data: Open-Meteo Marine and Weather, updated hourly. The traffic light is guidance only, it does not replace the lifeguard flag.",
     sunrise: "Sunrise", sunset: "Sunset", share: "Share on WhatsApp",
     verdict: { green: "Calm sea. Good time to go down.", yellow: "Some waves or wind. Swim with care.", red: "Rough sea. Today: a walk and the beach bar." },
@@ -46,6 +69,11 @@ const T = {
     wave: "Wellen", wind: "Wind", water: "Wasser", air: "Luft",
     updated: "Aktualisiert", demoTag: "Demo-Sponsor", sponsorTitle: "Ihre Strandbar hier",
     sponsorText: "Die Leute schauen auf Vermar, bevor sie an den Strand gehen. Genau dann müssen Sie sichtbar sein.",
+    sponsorBeachTitle: b => `Ihre Strandbar bei ${b} hier`,
+    sponsorBeachText: b => `Die Leute schauen, wie es in ${b} aussieht, bevor sie runtergehen. Ihr Geschäft, genau in diesem Moment.`,
+    sponsorCta: "Ich möchte diesen Strand sponsern", sponsorCard: "Diesen Strand sponsern",
+    sponsorMsg: b => `Hallo, ich möchte den Strand ${b} auf Vermar sponsern`,
+    sponsoredBy: "Gesponsert von", sponsorVisit: "Geschäft ansehen",
     source: "Daten: Open-Meteo Marine und Weather, stündlich aktualisiert. Die Ampel ist nur eine Orientierung und ersetzt nicht die Flagge der Rettungsschwimmer.",
     sunrise: "Sonnenaufgang", sunset: "Sonnenuntergang", share: "Per WhatsApp teilen",
     verdict: { green: "Ruhiges Meer. Gute Zeit, um runterzugehen.", yellow: "Etwas Wellengang oder Wind. Vorsichtig baden.", red: "Bewegtes Meer. Heute lieber Spaziergang und Strandbar." },
@@ -65,6 +93,22 @@ function light(wave, wind) {
   if (wave < 1.0 && wind < 35) return "yellow";
   return "red";
 }
+
+const sponsorFor = (id, sponsors = SPONSORS) => sponsors[id] || null;
+
+function sponsorWhatsAppUrl(beach, langCode = lang) {
+  const t = T[langCode] || T.es;
+  return `https://wa.me/${SPONSOR_WHATSAPP}?text=${encodeURIComponent(t.sponsorMsg(beach.name))}`;
+}
+
+function sponsorTextFor(sponsor, langCode = lang) {
+  if (!sponsor || !sponsor.text) return "";
+  if (typeof sponsor.text === "string") return sponsor.text;
+  return sponsor.text[langCode] || sponsor.text.es || sponsor.text.en || "";
+}
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -136,7 +180,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, BEACHES, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
+if (typeof module !== "undefined") module.exports = { light, BEACHES, SPONSORS, SPONSOR_WHATSAPP, sponsorFor, sponsorWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -164,6 +208,9 @@ function render() {
           <div><b>${fmt(d.air)}°</b><span>${t.air}</span></div>
         </div>
         <p class="updated">${staleIds.has(b.id) ? `${t.cached} · ` : ""}${t.updated} ${d.time.slice(11, 16)}</p>
+        ${sponsorFor(b.id)
+          ? `<p class="sponsor-slot real">${t.sponsoredBy} ${esc(sponsorFor(b.id).name)}</p>`
+          : `<p class="sponsor-slot">${t.sponsorCard}</p>`}
       </div></button>`;
   }).join("");
   grid.querySelectorAll(".card").forEach(c => c.onclick = () => openDetail(c.dataset.id));
@@ -173,6 +220,21 @@ function openDetail(id) {
   const t = T[lang], b = BEACHES.find(x => x.id === id), d = data[id];
   const l = light(d.wave, d.wind);
   const share = encodeURIComponent(t.shareText(b.name, t[l]) + " " + location.href);
+  const sponsor = sponsorFor(b.id);
+  const sponsorBlock = sponsor ? `
+    <section class="beach-sponsor real">
+      <span class="demo real">${t.sponsoredBy}</span>
+      ${sponsor.logo ? `<img class="sponsor-logo" src="${esc(sponsor.logo)}" alt="${esc(sponsor.name)}">` : ""}
+      <strong>${esc(sponsor.name)}</strong>
+      ${sponsorTextFor(sponsor) ? `<p>${esc(sponsorTextFor(sponsor))}</p>` : ""}
+      ${sponsor.url ? `<a class="sponsor-cta" href="${esc(sponsor.url)}" target="_blank" rel="noopener">${t.sponsorVisit}</a>` : ""}
+    </section>` : `
+    <section class="beach-sponsor">
+      <span class="demo">${t.demoTag}</span>
+      <strong>${t.sponsorBeachTitle(b.name)}</strong>
+      <p>${t.sponsorBeachText(b.name)}</p>
+      <a class="sponsor-cta" href="${sponsorWhatsAppUrl(b)}" target="_blank" rel="noopener">${t.sponsorCta}</a>
+    </section>`;
   document.getElementById("detailBody").innerHTML = `
     <div class="scene"><span class="cam">📷 ${b.pilot ? t.camPilot : t.camSoon}</span></div>
     <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town} · ${staleIds.has(b.id) ? `${t.cached} · ` : ""}${t.updated} ${d.time.slice(11, 16)}</p></div>
@@ -186,6 +248,7 @@ function openDetail(id) {
       <div><b>${d.sunrise}</b><span>🌅 ${t.sunrise}</span></div>
       <div><b>${d.sunset}</b><span>🌇 ${t.sunset}</span></div>
     </div>
+    ${sponsorBlock}
     <a class="share" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">${t.share}</a>`;
   document.getElementById("detail").hidden = false;
 }

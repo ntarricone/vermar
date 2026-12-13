@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, BEACHES, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, BEACHES, SPONSORS, SPONSOR_WHATSAPP, sponsorFor, sponsorWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -12,6 +12,31 @@ assert.ok(!html.includes("jfKfPfyJRdk"), "no lo-fi fake live");
 assert.ok(html.includes("sin directo falso"));
 assert.ok(html.includes("gnpt-solutions.onrender.com"));
 assert.ok(html.includes("wa.me"));
+
+// Patrocinio por playa: un hueco por slug, sin negocios inventados (todos null).
+assert.deepStrictEqual(Object.keys(SPONSORS).sort(), BEACHES.map(b => b.id).sort());
+assert.ok(Object.values(SPONSORS).every(s => s === null), "sin patrocinadores inventados");
+assert.strictEqual(SPONSOR_WHATSAPP, "34652238918");
+for (const b of BEACHES) {
+  assert.strictEqual(sponsorFor(b.id), null);
+  const url = sponsorWhatsAppUrl(b, "es");
+  assert.ok(url.startsWith("https://wa.me/34652238918?text="), url);
+  assert.strictEqual(decodeURIComponent(url.split("?text=")[1]),
+    `Hola, quiero patrocinar la playa ${b.name} en Vermar`);
+}
+// Textos demo específicos por playa en los tres idiomas.
+assert.strictEqual(T.es.sponsorBeachTitle("La Herradura"), "Tu chiringuito frente a La Herradura aquí");
+assert.ok(T.en.sponsorBeachTitle("Burriana").includes("Burriana"));
+assert.ok(T.de.sponsorBeachTitle("Burriana").includes("Burriana"));
+assert.strictEqual(T.es.demoTag, "Patrocinador demo");
+assert.strictEqual(T.es.sponsorCard, "Patrocina esta playa");
+assert.ok(html.includes("beach-sponsor") && html.includes("sponsor-slot"));
+// Carga de patrocinador real: nombre/texto/enlace/logo, texto por idioma con fallback.
+const real = { name: "Ejemplo", text: { es: "Hola", de: "Hallo" }, url: "https://example.com", logo: "https://example.com/logo.png" };
+assert.strictEqual(sponsorFor("la-herradura", { "la-herradura": real }), real);
+assert.strictEqual(sponsorTextFor(real, "de"), "Hallo");
+assert.strictEqual(sponsorTextFor(real, "en"), "Hola");
+assert.strictEqual(sponsorTextFor({ text: "Plano" }, "de"), "Plano");
 
 (async () => {
   // Reintentos con backoff: falla dos veces (red y HTTP 503) y a la tercera entra.
