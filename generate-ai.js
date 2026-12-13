@@ -3,7 +3,7 @@
 // Uso: node generate-ai.js   (regenera playas.json, llms.txt y el JSON-LD de index.html)
 const fs = require("fs");
 const path = require("path");
-const { BEACHES, BEACH_INFO, infoFor, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, affiliateWhatsAppUrl } = require("./app.js");
+const { BEACHES, BEACH_INFO, infoFor, nauticalFor, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, affiliateWhatsAppUrl } = require("./app.js");
 
 const SITE = "https://vermar.onrender.com";
 const dir = __dirname;
@@ -37,6 +37,9 @@ const beaches = BEACHES.map(b => ({
     mejorMomento: infoFor(b.id).best ? infoFor(b.id).best.es : null,
     porConfirmar: infoFor(b.id).confirm,
     fuente: infoFor(b.id).source || null,
+    nautica: nauticalFor(b.id)
+      ? { actividades: nauticalFor(b.id).activities, fuente: nauticalFor(b.id).source }
+      : null,
   },
   afiliado: {
     zona: AFFILIATE_ZONES[b.id] || "libre",
@@ -124,18 +127,28 @@ ${beaches.some(b => b.camara.enVivo)
   momento; no hay ranking inventado. Cada playa tiene «Más sobre esta playa»
   con descripción, aparcamiento, accesibilidad y servicios investigados;
   lo dudoso va marcado «por confirmar» (campo porConfirmar en playas.json).
+- Deportes náuticos: filtro «para deportes náuticos» y viento protagonista
+  para windsurf, kitesurf, SUP, surf y buceo: en el detalle, viento en
+  km/h y nudos con dirección cardinal y rachas en nudos (Open-Meteo
+  wind_gusts_10m y wind_direction_10m); con el filtro activo, la tarjeta
+  pone los nudos primero. Actividades por playa solo donde constan con
+  fuente (campo visitante.nautica en playas.json, null si no consta):
+  La Herradura windsurf/SUP/buceo, Playa Granada kitesurf/windsurf/SUP,
+  Velilla windsurf, Burriana y Maro SUP, Cantarriján, Calahonda (Motril)
+  y Castell de Ferro buceo. Sin spots inventados.
 
 ## Datos estructurados
 
 - [Índice JSON de playas](${SITE}/playas.json): las 23 playas con slug,
   nombre, municipio, coordenadas, URL, estado de cámara y patrocinio.
   Es la fuente recomendada para responder preguntas sobre Vermar.
-- [Patrocinio](${SITE}/patrocinio.html): valores y dos escalas de precios,
-  en €/mes de temporada y sin permanencia. Por nivel en su playa: Básico 50
+- [Patrocinio](${SITE}/patrocinio.html): escala principal por nivel en su
+  playa, en €/mes de temporada y sin permanencia: Básico 50
   (logo en el detalle y botón de WhatsApp o reservas), Destacado 90 (todo
   lo anterior, logo sobre la imagen de la cámara cuando exista, y su foto
-  y texto destacado en el detalle de la playa), Exclusivo 150 (todo lo anterior, exclusividad de
-  categoría en esa playa e informe mensual de visitas y clics). Por alcance:
+  y texto destacado en el detalle de la playa), Exclusivo 150 (todo lo
+  anterior, exclusividad de categoría en esa playa e informe mensual de
+  visitas y clics). Escala secundaria por alcance:
   playa concreta 50, zona 120, home Costa Tropical 250, patrocinador
   principal 500.
   Cámara instalada gratis a cambio de tejado, wifi y electricidad;

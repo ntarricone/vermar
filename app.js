@@ -244,6 +244,21 @@ const BEACH_INFO = {
 
 const infoFor = id => BEACH_INFO[id] || { tags: [], confirm: [] };
 
+// Deportes náuticos por playa, solo donde la actividad consta con fuente
+// (escuelas/centros en la propia playa o salidas desde ella). Sin spots
+// inventados: si no consta, la playa no lleva etiqueta náutica.
+const NAUTICAL = {
+  "burriana": { activities:["SUP"], source:"https://educare-aventura.com/" },
+  "maro": { activities:["SUP"], source:"https://educare-aventura.com/" },
+  "cantarrijan": { activities:["buceo"], source:"https://www.buceomarina.com/" },
+  "la-herradura": { activities:["windsurf","SUP","buceo"], source:"https://windsurflaherradura.com/" },
+  "velilla": { activities:["windsurf"], source:"https://www.turismocostatropical.es/actividades-nauticas/" },
+  "playa-granada": { activities:["kitesurf","windsurf","SUP"], source:"https://awa-watersports.com/granada/" },
+  "calahonda-granada": { activities:["buceo"], source:"https://www.turismocostatropical.es/actividades-nauticas/" },
+  "castell-de-ferro": { activities:["buceo"], source:"https://www.turismocostatropical.es/actividades-nauticas/" },
+};
+const nauticalFor = id => NAUTICAL[id] || null;
+
 // Puntuación de «mejores hoy» dentro de un tramo: solo semáforo real del
 // momento (verde < amarillo < rojo; a igualdad, menos oleaje y viento).
 function bestToday(beaches, beachData, limit = 3) {
@@ -261,7 +276,7 @@ function filterBeaches(beaches, { query = "", stretch = "costa-tropical", tags =
   return beaches.filter(b =>
     stretch === "costa-tropical" &&
     (!q || normTxt(`${b.name} ${b.town}`).includes(q)) &&
-    tags.every(tag => infoFor(b.id).tags.includes(tag)));
+    tags.every(tag => tag === "nautica" ? !!nauticalFor(b.id) : infoFor(b.id).tags.includes(tag)));
 }
 
 const T = {
@@ -285,14 +300,15 @@ const T = {
     shareText: (b, s) => `🌊 ${b}: ${s}. Mira cómo está la playa ahora en Vermar`,
     error: "No pudimos mirar el mar ahora. Prueba en unos minutos.",
     cached: "Última lectura guardada",
-    sponsorLink: "Valores y patrocinio: desde 50 €/mes por playa →",
+    sponsorLink: "Patrocina tu playa: desde 50 €/mes →",
     affiliateLink: "¿Conoces tu zona? Sé afiliado Vermar: 30% de lo cobrado →",
     detailSponsor: b => `Patrocina ${b} desde 50 €/mes →`,
     whereAreYou: "¿Dónde estás?", searchPh: "Buscar playa o pueblo…", bestToday: "Mejores hoy en tu tramo",
     bestNote: "Según el semáforo de ahora mismo, sin ranking inventado.", comingSoon: "Este tramo aún no tiene playas en Vermar. Estamos empezando por la Costa Tropical.",
     noResults: "Ninguna playa encaja con ese filtro.", moreAbout: "Más sobre esta playa", parking: "Aparcamiento",
     access: "Accesibilidad", services: "Servicios", bestMoment: "Mejor momento", toConfirm: "por confirmar",
-    sourceInfo: "Fuente", tags: { chiringuito: "Con chiringuito", accesible: "Accesible", aparcamiento: "Aparcamiento fácil", tranquila: "Tranquila", familiar: "Familiar", nudista: "Nudista" },
+    sourceInfo: "Fuente", tags: { nautica: "🌊 Para deportes náuticos", chiringuito: "Con chiringuito", accesible: "Accesible", aparcamiento: "Aparcamiento fácil", tranquila: "Tranquila", familiar: "Familiar", nudista: "Nudista" },
+    gusts: "rachas", nautical: "Deportes náuticos", knots: "kn",
   },
   en: {
     tagline: "How is the beach right now?",
@@ -314,14 +330,15 @@ const T = {
     shareText: (b, s) => `🌊 ${b}: ${s}. See how the beach looks right now on Vermar`,
     error: "We could not check the sea right now. Try again in a few minutes.",
     cached: "Last saved reading",
-    sponsorLink: "Values and sponsorship: from €50/month per beach →",
+    sponsorLink: "Sponsor your beach: from €50/month →",
     affiliateLink: "Know your area? Be a Vermar affiliate: 30% of what is collected →",
     detailSponsor: b => `Sponsor ${b} from €50/month →`,
     whereAreYou: "Where are you?", searchPh: "Search beach or town…", bestToday: "Best today in your stretch",
     bestNote: "By the current traffic light, no invented ranking.", comingSoon: "This stretch has no beaches on Vermar yet. We are starting with the Costa Tropical.",
     noResults: "No beach matches that filter.", moreAbout: "More about this beach", parking: "Parking",
     access: "Accessibility", services: "Services", bestMoment: "Best moment", toConfirm: "to confirm",
-    sourceInfo: "Source", tags: { chiringuito: "Beach bar", accesible: "Accessible", aparcamiento: "Easy parking", tranquila: "Quiet", familiar: "Family", nudista: "Naturist" },
+    sourceInfo: "Source", tags: { nautica: "🌊 For water sports", chiringuito: "Beach bar", accesible: "Accessible", aparcamiento: "Easy parking", tranquila: "Quiet", familiar: "Family", nudista: "Naturist" },
+    gusts: "gusts", nautical: "Water sports", knots: "kn",
   },
   de: {
     tagline: "Wie ist der Strand gerade?",
@@ -343,14 +360,15 @@ const T = {
     shareText: (b, s) => `🌊 ${b}: ${s}. Schau dir an, wie der Strand gerade ist, auf Vermar`,
     error: "Wir konnten das Meer gerade nicht prüfen. Bitte in ein paar Minuten erneut versuchen.",
     cached: "Letzte gespeicherte Messung",
-    sponsorLink: "Werte und Sponsoring: ab 50 €/Monat pro Strand →",
+    sponsorLink: "Sponsern Sie Ihren Strand: ab 50 €/Monat →",
     affiliateLink: "Kennen Sie Ihre Zone? Vermar-Partner werden: 30 % vom Eingezogenen →",
     detailSponsor: b => `${b} sponsern ab 50 €/Monat →`,
     whereAreYou: "Wo sind Sie?", searchPh: "Strand oder Ort suchen…", bestToday: "Heute am besten in Ihrem Abschnitt",
     bestNote: "Nach der aktuellen Ampel, kein erfundenes Ranking.", comingSoon: "Dieser Abschnitt hat noch keine Strände auf Vermar. Wir starten mit der Costa Tropical.",
     noResults: "Kein Strand passt zu diesem Filter.", moreAbout: "Mehr über diesen Strand", parking: "Parken",
     access: "Barrierefreiheit", services: "Service", bestMoment: "Bester Moment", toConfirm: "zu bestätigen",
-    sourceInfo: "Quelle", tags: { chiringuito: "Strandbar", accesible: "Barrierefrei", aparcamiento: "Leichtes Parken", tranquila: "Ruhig", familiar: "Familie", nudista: "FKK" },
+    sourceInfo: "Quelle", tags: { nautica: "🌊 Für Wassersport", chiringuito: "Strandbar", accesible: "Barrierefrei", aparcamiento: "Leichtes Parken", tranquila: "Ruhig", familiar: "Familie", nudista: "FKK" },
+    gusts: "Böen", nautical: "Wassersport", knots: "kn",
   },
 };
 
@@ -365,6 +383,15 @@ function light(wave, wind) {
   if (wave < 0.5 && wind < 20) return "green";
   if (wave < 1.0 && wind < 35) return "yellow";
   return "red";
+}
+
+// Viento para náutica: nudos y rumbo cardinal (dirección de donde viene).
+const knots = kmh => Number.isFinite(kmh) ? kmh / 1.852 : null;
+const COMPASS = { es:["N","NE","E","SE","S","SO","O","NO"], en:["N","NE","E","SE","S","SW","W","NW"], de:["N","NO","O","SO","S","SW","W","NW"] };
+function compass(deg, langCode = "es") {
+  if (!Number.isFinite(deg)) return null;
+  const pts = COMPASS[langCode] || COMPASS.es;
+  return pts[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
 }
 
 const sponsorFor = (id, sponsors = SPONSORS) => sponsors[id] || null;
@@ -419,7 +446,7 @@ async function fetchJson(url, opts = {}) {
 async function fetchBeach(b, opts = {}) {
   const [marine, weather] = await Promise.all([
     fetchJson(`https://marine-api.open-meteo.com/v1/marine?latitude=${b.lat}&longitude=${b.lon}&current=wave_height,wave_period,sea_surface_temperature&timezone=Europe%2FMadrid`, opts),
-    fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${b.lat}&longitude=${b.lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,weather_code&daily=sunrise,sunset&timezone=Europe%2FMadrid`, opts),
+    fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${b.lat}&longitude=${b.lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code&daily=sunrise,sunset&timezone=Europe%2FMadrid`, opts),
   ]);
   const d = {
     wave: marine?.current?.wave_height,
@@ -427,6 +454,8 @@ async function fetchBeach(b, opts = {}) {
     water: marine?.current?.sea_surface_temperature,
     air: weather?.current?.temperature_2m,
     wind: weather?.current?.wind_speed_10m,
+    gust: weather?.current?.wind_gusts_10m,
+    windDir: weather?.current?.wind_direction_10m,
     time: marine?.current?.time,
     sunrise: weather?.daily?.sunrise?.[0]?.slice(11, 16),
     sunset: weather?.daily?.sunset?.[0]?.slice(11, 16),
@@ -458,7 +487,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, BEACHES, BEACH_INFO, infoFor, bestToday, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
+if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -510,7 +539,7 @@ function render() {
         <span class="light ${l}"><span class="dot"></span>${t[l]}</span></div>
         <div class="metrics">
           <div><b>${fmt(d.wave, 2)} m</b><span>${t.wave}</span></div>
-          <div><b>${fmt(d.wind, 0)} km/h</b><span>${t.wind}</span></div>
+          <div${activeTags.has("nautica") ? ' class="windhero"' : ""}><b>${activeTags.has("nautica") ? `${fmt(knots(d.wind), 0)} ${t.knots}` : `${fmt(d.wind, 0)} km/h`}</b><span>${t.wind}${activeTags.has("nautica") && compass(d.windDir, lang) ? ` ${compass(d.windDir, lang)}` : ""}${activeTags.has("nautica") ? ` · ${fmt(d.wind, 0)} km/h` : ""}</span></div>
           <div><b>${fmt(d.water)}°</b><span>${t.water}</span></div>
           <div><b>${fmt(d.air)}°</b><span>${t.air}</span></div>
         </div>
@@ -528,10 +557,12 @@ function moreBlock(b, t) {
   if (!info.desc) return "";
   const row = (label, field) => info[field] ? `<div><dt>${label}${info.confirm.includes(field) ? ` <em>(${t.toConfirm})</em>` : ""}</dt><dd>${esc(info[field][lang] || info[field].es)}</dd></div>` : "";
   const chips = info.tags.map(tag => `<span class="minichip">${t.tags[tag] || tag}</span>`).join("");
+  const naut = nauticalFor(b.id);
+  const nautRow = naut ? `<div><dt>🌊 ${t.nautical}</dt><dd>${esc(naut.activities.join(" · "))} · <a href="${esc(naut.source)}" target="_blank" rel="noopener">${t.sourceInfo}</a></dd></div>` : "";
   return `<details class="more"><summary>${t.moreAbout}</summary>
     <p>${esc(info.desc[lang] || info.desc.es)}${info.confirm.includes("desc") ? ` <em>(${t.toConfirm})</em>` : ""}</p>
     ${chips ? `<p class="minichips">${chips}</p>` : ""}
-    <dl>${row(t.parking, "parking")}${row(t.access, "access")}${row(t.services, "services")}${row(t.bestMoment, "best")}</dl>
+    <dl>${nautRow}${row(t.parking, "parking")}${row(t.access, "access")}${row(t.services, "services")}${row(t.bestMoment, "best")}</dl>
     ${info.source ? `<p class="infosrc">${t.sourceInfo}: <a href="${esc(info.source)}" target="_blank" rel="noopener">${esc(new URL(info.source).hostname)}</a></p>` : ""}
   </details>`;
 }
@@ -573,7 +604,7 @@ function openDetail(id) {
     <p class="verdict">${t.verdict[l]}</p>
     <div class="bigmetrics">
       <div><b>${fmt(d.wave, 2)} m</b><span>${t.wave}</span></div>
-      <div><b>${fmt(d.wind, 0)} km/h</b><span>${t.wind}</span></div>
+      <div><b>${fmt(d.wind, 0)} km/h · ${fmt(knots(d.wind), 0)} ${t.knots}</b><span>${t.wind}${compass(d.windDir, lang) ? ` ${compass(d.windDir, lang)}` : ""}${Number.isFinite(d.gust) ? ` · ${t.gusts} ${fmt(knots(d.gust), 0)} ${t.knots}` : ""}</span></div>
       <div><b>${fmt(d.water)}°C</b><span>${t.water}</span></div>
       <div><b>${fmt(d.air)}°C</b><span>${t.air}</span></div>
       <div><b>${d.sunrise}</b><span>🌅 ${t.sunrise}</span></div>

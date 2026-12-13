@@ -44,3 +44,13 @@ Servicios de socorrismo, alquileres y chiringuitos suelen ser de temporada.
   En esos casos no se muestra «mejor momento».
 - Precios y horarios de parkings y lanzaderas: vienen de guías, no se publican
   cifras cerradas sin contrastar con ayuntamientos o visita de campo.
+
+## Deportes náuticos (solo donde consta actividad con fuente)
+
+- La Herradura: windsurf, SUP y buceo — https://windsurflaherradura.com/ · https://www.buceomarina.com/
+- Playa Granada: kitesurf, windsurf y SUP — https://awa-watersports.com/granada/
+- Velilla: windsurf (Windsurf Velilla) — https://www.turismocostatropical.es/actividades-nauticas/
+- Burriana y Maro: SUP (salidas desde la playa) — https://educare-aventura.com/
+- Cantarriján: buceo (punto Cuevas de Cantarriján) — https://www.buceomarina.com/
+- Calahonda (Motril) y Castell de Ferro: buceo (salidas desde la playa) — https://www.turismocostatropical.es/actividades-nauticas/
+- Resto de playas: sin actividad náutica documentada en la propia playa, sin etiqueta. No se mapea actividad de playas vecinas (p. ej. Punta del Río en Salobreña o La Rijana en Castell de Ferro) a la playa listada.

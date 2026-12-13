@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, BEACHES, BEACH_INFO, infoFor, bestToday, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -16,18 +16,21 @@ assert.ok(html.includes("gnpt-solutions.onrender.com"));
 assert.ok(html.includes("wa.me"));
 const pat = fs.readFileSync("patrocinio.html", "utf8");
 for (const price of ['"50"', '"90"', '"150"', '"120"', '"250"', '"500"']) assert.ok(pat.includes(price), "escala " + price);
-// Dos escalas en ES/EN/DE: nivel en su playa y alcance, sin QR ni audiencia inventada.
+// Una escala principal (niveles) y alcance secundario en tabla, sin QR ni audiencia inventada.
 for (const txt of ["Básico", "Destacado", "Exclusivo", "Basic", "Featured", "Exclusive", "Basis", "Plus", "Exklusiv",
-  "Por nivel en tu playa", "Por alcance", "By level on your beach", "By reach",
-  "Nach Level an Ihrem Strand", "Nach Reichweite",
+  "Patrocina tu playa", "Elige tu nivel", "¿Quieres más alcance?",
+  "Sponsor your beach", "Pick your level", "Want more reach?",
+  "Sponsern Sie Ihren Strand", "Wählen Sie Ihr Level", "Mehr Reichweite?",
   "logo sobre la imagen de la cámara cuando exista", "exclusividad de tu categoría en esa playa",
-  "informe mensual de visitas y clics", "tu foto y texto destacado en el detalle de tu playa"])
+  "informe mensual de visitas y clics", "tu foto y texto destacado en el detalle de tu playa",
+  'class="reach"'])
   assert.ok(pat.includes(txt), "patrocinio incluye " + txt);
 assert.ok(!pat.includes("QR"), "sin QR en patrocinio");
-assert.ok(pat.includes("cuanto más genérico, más caro"));
+assert.ok(pat.includes("Cuanto más genérico, más caro"));
 assert.ok(pat.includes("34652238918"), "CTA WhatsApp");
 assert.ok(pat.includes("sin permanencia") && pat.includes("primer mes"));
 assert.ok(pat.includes("Directo real, nunca falso"));
+assert.ok(!pat.includes("Nuestros valores"), "sin sección de valores duplicada");
 assert.ok(html.includes("patrocinio.html"), "enlazada desde home y detalle");
 
 
@@ -144,15 +147,16 @@ assert.ok(!/rtsp:\/\/[^\s"']+:[^\s"'@]+@/.test(
 
 // Afiliados: página pública ES/EN/DE enlazada, 30% sin promesas, contrato y kit.
 const afi = fs.readFileSync("afiliados.html", "utf8");
-for (const txt of ["30%", "27 €", "135 €", "Sin promesas de ingresos",
+for (const txt of ["30%", "27 €", "135 €", "Ejemplo, no promesa",
   "Quiero ser afiliado Vermar en [zona]", "34652238918",
-  "Exclusividad de zona, condicionada a objetivos", "60 días",
-  "instalación verificada", "un mes gratis", "50 € de descuento",
-  "No firmas acuerdos en nombre de Vermar", "la cámara es de Vermar",
-  "I want to be a Vermar affiliate in [area]", "No income promises",
-  "Ich möchte Vermar-Partner in [Zone] werden", "Keine Einkommensversprechen"])
+  "Tu zona, tu comisión", "Ganas el 30% de lo cobrado", "Elige tu zona",
+  "CONTRATO-AFILIADO.md", "AFILIADOS.md",
+  "I want to be a Vermar affiliate in [area]", "not a promise",
+  "Ich möchte Vermar-Partner in [Zone] werden", "kein Versprechen"])
   assert.ok(afi.includes(txt), "afiliados incluye " + txt);
 assert.ok(!afi.includes("QR"), "sin QR en afiliados");
+assert.ok(!afi.includes("Exclusividad de zona, condicionada"), "detalles enlazados, no en la página");
+assert.ok(!afi.includes("Cómo empezar"), "sin pasos duplicados en afiliados");
 assert.ok(indexHtml.includes("afiliados.html"), "afiliados enlazada desde home");
 assert.ok(pat.includes("afiliados.html"), "afiliados enlazada desde patrocinio");
 assert.ok(fs.readFileSync("sitemap.xml", "utf8").includes("afiliados.html"));
@@ -191,11 +195,11 @@ const genZones = JSON.parse(afi.match(/const BEACH_ZONES = (\[.*\]);/)[1]);
 assert.deepStrictEqual(genZones, zones);
 const genStretches = JSON.parse(afi.match(/const COAST_STRETCHES = (\[.*\]);/)[1]);
 assert.deepStrictEqual(genStretches, COAST_STRETCHES);
-for (const txt of ["Zonas: elige tu playa", "Areas: pick your beach", "Zonen: Wählen Sie Ihren Strand",
-  "Empezamos por La Herradura", "Busca tu playa o municipio", "Todos los tramos", "En marcha", "Próximamente",
+for (const txt of ["Elige tu zona", "Pick your area", "Wählen Sie Ihre Zone",
+  "Empezamos por La Herradura", "Busca tu playa o municipio", "Todos los tramos",
   "Zona libre", "Piloto · empezamos aquí", "Pedir esta zona",
   "Quiero ser afiliado Vermar en la zona de", "no hay playas publicadas ni acuerdos",
-  "Coming soon", "Area available", "Claim this area", "Demnächst", "Zone frei", "Diese Zone sichern",
+  "Area available", "Claim this area", "Zone frei", "Diese Zone sichern",
   'id="zoneSearch"', 'id="stretchChips"', 'id="zones"', "normalize(\"NFD\")"])
   assert.ok(afi.includes(txt), "afiliados zonas incluye " + txt);
 // playas.json y llms.txt con zonas y expansión.
@@ -254,6 +258,33 @@ for (const txt of ["¿Dónde estás?", "Where are you?", "Wo sind Sie?", "Mejore
 assert.ok(!html.includes("geolocation"), "sin geolocalización");
 assert.ok(fs.readFileSync("DATOS-PLAYAS.md", "utf8").includes("Por confirmar"));
 assert.ok(llms.includes("¿Dónde estás?") && llms.includes("por confirmar"));
+
+// Náutica: viento en nudos/rachas/dirección, filtro y actividades solo con fuente.
+assert.ok(Math.abs(knots(18.52) - 10) < 1e-9);
+assert.strictEqual(knots(null), null);
+assert.strictEqual(compass(0), "N"); assert.strictEqual(compass(45), "NE");
+assert.strictEqual(compass(225), "SO"); assert.strictEqual(compass(225, "en"), "SW");
+assert.strictEqual(compass(270, "de"), "W"); assert.strictEqual(compass(null), null);
+assert.deepStrictEqual(Object.keys(NAUTICAL).sort(),
+  ["burriana","calahonda-granada","cantarrijan","castell-de-ferro","la-herradura","maro","playa-granada","velilla"]);
+for (const [id, n] of Object.entries(NAUTICAL)) {
+  assert.ok(BEACHES.some(b => b.id === id), "playa real " + id);
+  assert.ok(n.activities.length && n.activities.every(a =>
+    ["windsurf","kitesurf","SUP","surf","buceo"].includes(a)), "actividades " + id);
+  assert.ok(/^https:\/\//.test(n.source), "fuente náutica " + id);
+  const pj = playas.playas.find(x => x.slug === id);
+  assert.deepStrictEqual(pj.visitante.nautica.actividades, n.activities);
+  assert.strictEqual(pj.visitante.nautica.fuente, n.source);
+}
+for (const b of BEACHES) if (!nauticalFor(b.id))
+  assert.strictEqual(playas.playas.find(x => x.slug === b.id).visitante.nautica, null,
+    "sin spot inventado " + b.id);
+assert.deepStrictEqual(filterBeaches(BEACHES, { tags: ["nautica"] }).map(b => b.id).sort(),
+  Object.keys(NAUTICAL).sort());
+for (const txt of ["Para deportes náuticos", "For water sports", "Für Wassersport",
+  "wind_gusts_10m", "wind_direction_10m", "rachas", "gusts", "Böen", "windhero"])
+  assert.ok(html.includes(txt), "náutica incluye " + txt);
+assert.ok(llms.includes("deportes náuticos") && llms.includes("nudos"));
 
 (async () => {
   // Reintentos con backoff: falla dos veces (red y HTTP 503) y a la tercera entra.

@@ -101,3 +101,4 @@ footer a{color:var(--sea);font-weight:700}
 .minichip{background:#fff;border:1px solid #cfe3ea;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:var(--deep)}
 .infosrc{color:var(--mut);font-size:12.5px}
 .infosrc a{color:var(--sea)}
+.metrics .windhero b{font-size:21px;color:var(--sea)}

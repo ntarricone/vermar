@@ -8,12 +8,6 @@ main.page{display:block;max-width:860px;padding:0 16px}
 .small{color:var(--mut);font-size:13px;margin-top:12px;line-height:1.5}
 .page h3{font-size:22px;color:var(--deep);margin-bottom:12px}
 .intro{color:var(--mut);font-size:15px;line-height:1.5;margin-bottom:14px}
-.values{display:grid;gap:10px}
-@media(min-width:640px){.values{grid-template-columns:1fr 1fr}}
-.value{display:flex;gap:12px;background:#fff;border-radius:16px;padding:15px;box-shadow:0 3px 14px #064e6618}
-.value span{font-size:26px}
-.value strong{font-size:16px}
-.value p{color:var(--mut);font-size:14px;line-height:1.45;margin-top:3px}
 .tiers{display:grid;gap:12px}
 @media(min-width:640px){.tiers{grid-template-columns:1fr 1fr}#levels{grid-template-columns:repeat(3,1fr)}}
 .tier{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 14px #064e6618;border:2px solid transparent}
@@ -32,3 +26,7 @@ main.page{display:block;max-width:860px;padding:0 16px}
 .back a{color:var(--sea);font-weight:800;text-decoration:none;font-size:16px}
 .sponsorlink{display:inline-block;margin-top:10px;color:var(--sea);font-weight:800}
 .detail-sponsor{display:block;text-align:center;margin-top:12px;color:var(--sea);font-weight:800;text-decoration:none;font-size:15px}
+.reach{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px #064e6618}
+.reach td{padding:13px 16px;font-size:15.5px;border-bottom:1px solid #e6f0f3}
+.reach tr:last-child td{border-bottom:0}
+.reachprice{text-align:right;font-weight:800;color:var(--sea);white-space:nowrap}

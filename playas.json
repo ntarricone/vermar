@@ -137,7 +137,8 @@
         "porConfirmar": [
           "access"
         ],
-        "fuente": "https://visita.nerja.es/descubre/playas/playa-el-playazo-p107118"
+        "fuente": "https://visita.nerja.es/descubre/playas/playa-el-playazo-p107118",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -185,7 +186,8 @@
         "servicios": "Restaurantes, duchas, aseos, hamacas y biblioplaya en temporada.",
         "mejorMomento": "En julio y agosto, antes de las 11:00 o desde las 18:00.",
         "porConfirmar": [],
-        "fuente": "https://www.malaga.es/es/laprovincia/naturaleza/lis_cd-4383/torrecilla"
+        "fuente": "https://www.malaga.es/es/laprovincia/naturaleza/lis_cd-4383/torrecilla",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -231,7 +233,8 @@
         "porConfirmar": [
           "services"
         ],
-        "fuente": "https://visita.nerja.es/descubre/playas/playa-de-calahonda-p107106"
+        "fuente": "https://visita.nerja.es/descubre/playas/playa-de-calahonda-p107106",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -279,7 +282,13 @@
         "servicios": "Chiringuitos, duchas, aseos, hamacas, zona infantil y kayak.",
         "mejorMomento": "Temprano en julio y agosto.",
         "porConfirmar": [],
-        "fuente": "https://www.malaga.es/es/laprovincia/naturaleza/lis_cd-4387/burriana"
+        "fuente": "https://www.malaga.es/es/laprovincia/naturaleza/lis_cd-4387/burriana",
+        "nautica": {
+          "actividades": [
+            "SUP"
+          ],
+          "fuente": "https://educare-aventura.com/"
+        }
       },
       "afiliado": {
         "zona": "libre",
@@ -327,7 +336,13 @@
         "porConfirmar": [
           "access"
         ],
-        "fuente": "https://visita.nerja.es/descubre/playas/playa-de-maro-p107113"
+        "fuente": "https://visita.nerja.es/descubre/playas/playa-de-maro-p107113",
+        "nautica": {
+          "actividades": [
+            "SUP"
+          ],
+          "fuente": "https://educare-aventura.com/"
+        }
       },
       "afiliado": {
         "zona": "libre",
@@ -378,7 +393,8 @@
           "access",
           "services"
         ],
-        "fuente": "https://visita.nerja.es/descubre/playas/playa-el-canuelo-p107108"
+        "fuente": "https://visita.nerja.es/descubre/playas/playa-el-canuelo-p107108",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -428,7 +444,13 @@
         "porConfirmar": [
           "access"
         ],
-        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-nudista-de-cantarrijan/"
+        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-nudista-de-cantarrijan/",
+        "nautica": {
+          "actividades": [
+            "buceo"
+          ],
+          "fuente": "https://www.buceomarina.com/"
+        }
       },
       "afiliado": {
         "zona": "libre",
@@ -477,7 +499,15 @@
         "servicios": "Chiringuitos, duchas, aseos, hamacas y alquiler náutico.",
         "mejorMomento": "Antes de las 10:00 en verano.",
         "porConfirmar": [],
-        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-la-herradura/"
+        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-la-herradura/",
+        "nautica": {
+          "actividades": [
+            "windsurf",
+            "SUP",
+            "buceo"
+          ],
+          "fuente": "https://windsurflaherradura.com/"
+        }
       },
       "afiliado": {
         "zona": "libre",
@@ -527,7 +557,8 @@
         "porConfirmar": [
           "services"
         ],
-        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-de-cotobro/"
+        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-de-cotobro/",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -575,7 +606,8 @@
         "servicios": "Chiringuitos, socorrismo, duchas, hamacas y zona infantil.",
         "mejorMomento": "Madrugar en julio y agosto.",
         "porConfirmar": [],
-        "fuente": "https://www.visitalmunecar.es/blog/playas/san-cristobal-la-china/"
+        "fuente": "https://www.visitalmunecar.es/blog/playas/san-cristobal-la-china/",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -625,7 +657,8 @@
         "porConfirmar": [
           "services"
         ],
-        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-puerta-del-mar/"
+        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-puerta-del-mar/",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -675,7 +708,13 @@
         "servicios": "Chiringuitos y bares, socorrismo, duchas y hamacas.",
         "mejorMomento": "Junio y septiembre, mejor que julio y agosto; llegar por la mañana.",
         "porConfirmar": [],
-        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-de-velilla/"
+        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-de-velilla/",
+        "nautica": {
+          "actividades": [
+            "windsurf"
+          ],
+          "fuente": "https://www.turismocostatropical.es/actividades-nauticas/"
+        }
       },
       "afiliado": {
         "zona": "libre",
@@ -726,7 +765,8 @@
           "access",
           "services"
         ],
-        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-del-tesorillo/"
+        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-del-tesorillo/",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -777,7 +817,8 @@
           "access",
           "services"
         ],
-        "fuente": "https://turismosalobrena.com/es/naturaleza-y-costa-tropical/"
+        "fuente": "https://turismosalobrena.com/es/naturaleza-y-costa-tropical/",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -827,7 +868,8 @@
         "porConfirmar": [
           "desc"
         ],
-        "fuente": "https://turismosalobrena.com/es/naturaleza-y-costa-tropical/"
+        "fuente": "https://turismosalobrena.com/es/naturaleza-y-costa-tropical/",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -876,7 +918,8 @@
         "servicios": "Chiringuitos, socorrismo, duchas, hamacas y zona infantil.",
         "mejorMomento": "Antes de las 9:30–10:00 en julio y agosto para aparcar.",
         "porConfirmar": [],
-        "fuente": "https://motrilturismo.com/es/playas/playa-poniente"
+        "fuente": "https://motrilturismo.com/es/playas/playa-poniente",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -924,7 +967,15 @@
         "servicios": "Chiringuitos en temporada, socorrismo, duchas y alquileres.",
         "mejorMomento": "Aparcar antes de las 10:00 o al atardecer en julio y agosto.",
         "porConfirmar": [],
-        "fuente": "https://motrilturismo.com/es/playas/playa-granada"
+        "fuente": "https://motrilturismo.com/es/playas/playa-granada",
+        "nautica": {
+          "actividades": [
+            "kitesurf",
+            "windsurf",
+            "SUP"
+          ],
+          "fuente": "https://awa-watersports.com/granada/"
+        }
       },
       "afiliado": {
         "zona": "libre",
@@ -973,7 +1024,8 @@
         "porConfirmar": [
           "services"
         ],
-        "fuente": "https://motrilturismo.com/es/playas/playa-carchuna"
+        "fuente": "https://motrilturismo.com/es/playas/playa-carchuna",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -1022,7 +1074,13 @@
         "porConfirmar": [
           "services"
         ],
-        "fuente": "https://motrilturismo.com/es/playas/playa-calahonda"
+        "fuente": "https://motrilturismo.com/es/playas/playa-calahonda",
+        "nautica": {
+          "actividades": [
+            "buceo"
+          ],
+          "fuente": "https://www.turismocostatropical.es/actividades-nauticas/"
+        }
       },
       "afiliado": {
         "zona": "libre",
@@ -1070,7 +1128,13 @@
         "servicios": "Chiringuitos en el paseo, socorrismo, duchas y zona infantil.",
         "mejorMomento": "Antes de las 10:00 o desde las 18:00.",
         "porConfirmar": [],
-        "fuente": "https://www.inspain.org/es/granada/gualchos/playas/castell-de-ferro/"
+        "fuente": "https://www.inspain.org/es/granada/gualchos/playas/castell-de-ferro/",
+        "nautica": {
+          "actividades": [
+            "buceo"
+          ],
+          "fuente": "https://www.turismocostatropical.es/actividades-nauticas/"
+        }
       },
       "afiliado": {
         "zona": "libre",
@@ -1121,7 +1185,8 @@
         "porConfirmar": [
           "access"
         ],
-        "fuente": "https://www.spain.info/es/playa/mamola/"
+        "fuente": "https://www.spain.info/es/playa/mamola/",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -1170,7 +1235,8 @@
         "servicios": "Chiringuito, aseos y duchas.",
         "mejorMomento": "Antes de las 10:00 o desde las 18:00.",
         "porConfirmar": [],
-        "fuente": "https://www.inspain.org/es/granada/sorvilan/playas/melicena/"
+        "fuente": "https://www.inspain.org/es/granada/sorvilan/playas/melicena/",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
@@ -1218,7 +1284,8 @@
         "servicios": "Chiringuitos, socorrismo, duchas y zona infantil/deportiva.",
         "mejorMomento": null,
         "porConfirmar": [],
-        "fuente": "https://www.inspain.org/es/granada/albunol/playas/la-rabita/"
+        "fuente": "https://www.inspain.org/es/granada/albunol/playas/la-rabita/",
+        "nautica": null
       },
       "afiliado": {
         "zona": "libre",
