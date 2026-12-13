@@ -142,6 +142,33 @@ assert.ok(!/rtsp:\/\/[^\s"']+:[^\s"'@]+@/.test(
   servidor.replace(/USUARIO:CLAVE|\$\{USUARIO\}:\$\{CLAVE\}/g, "")),
   "sin credenciales en servidor/");
 
+// Afiliados: página pública ES/EN/DE enlazada, 30% sin promesas, contrato y kit.
+const afi = fs.readFileSync("afiliados.html", "utf8");
+for (const txt of ["30%", "27 €", "135 €", "Sin promesas de ingresos",
+  "Quiero ser afiliado Vermar en [zona]", "34652238918",
+  "Exclusividad de zona, condicionada a objetivos", "60 días",
+  "instalación verificada", "un mes gratis", "50 € de descuento",
+  "No firmas acuerdos en nombre de Vermar", "la cámara es de Vermar",
+  "I want to be a Vermar affiliate in [area]", "No income promises",
+  "Ich möchte Vermar-Partner in [Zone] werden", "Keine Einkommensversprechen"])
+  assert.ok(afi.includes(txt), "afiliados incluye " + txt);
+assert.ok(!afi.includes("QR"), "sin QR en afiliados");
+assert.ok(indexHtml.includes("afiliados.html"), "afiliados enlazada desde home");
+assert.ok(pat.includes("afiliados.html"), "afiliados enlazada desde patrocinio");
+assert.ok(fs.readFileSync("sitemap.xml", "utf8").includes("afiliados.html"));
+assert.strictEqual(playas.afiliados.url, "https://vermar.onrender.com/afiliados.html");
+assert.ok(playas.afiliados.representantePorZona.includes("30%"));
+assert.ok(llms.includes("afiliados.html") && llms.includes("27 €/mes"));
+const contrato = fs.readFileSync("CONTRATO-AFILIADO.md", "utf8");
+for (const txt of ["30 %", "propiedad de Vermar", "sin audio", "No competencia",
+  "revisarla un abogado", "[ ]", "Exclusividad territorial condicionada",
+  "ninguna promesa de ingresos"])
+  assert.ok(contrato.includes(txt), "contrato incluye " + txt);
+const kit = fs.readFileSync("KIT-AFILIADO.md", "utf8");
+for (const txt of ["Guion de captación", "Checklist del primer acuerdo", "30 %",
+  "sin permanencia", "No cobrar nada"])
+  assert.ok(kit.includes(txt), "kit incluye " + txt);
+
 (async () => {
   // Reintentos con backoff: falla dos veces (red y HTTP 503) y a la tercera entra.
   let calls = 0; const delays = [];

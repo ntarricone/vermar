@@ -58,6 +58,14 @@ const index = {
     permanencia: "sin permanencia",
     whatsapp: `https://wa.me/${SPONSOR_WHATSAPP}`,
   },
+  afiliados: {
+    url: `${SITE}/afiliados.html`,
+    representantePorZona: "30% recurrente del patrocinio efectivamente cobrado de los negocios captados, mientras sigan pagando; exclusividad de zona condicionada a objetivos (prueba de 60 días)",
+    instaladores: "tarifa fija por instalación verificada, cerrada por escrito antes de la primera",
+    recomendacionEntreNegocios: "1 mes gratis o 50 € de descuento cuando el negocio recomendado firma y paga su primer mes",
+    promesasDeIngresos: "ninguna: sin cobro no hay comisión",
+    whatsapp: `https://wa.me/${SPONSOR_WHATSAPP}?text=${encodeURIComponent("Quiero ser afiliado Vermar en [zona]")}`,
+  },
   playas: beaches,
 };
 
@@ -98,6 +106,15 @@ ${beaches.some(b => b.camara.enVivo)
   Cámara instalada gratis a cambio de tejado, wifi y electricidad;
   primer mes gratis para el primer chiringuito de cada playa, sujeto a
   que la cámara quede instalada.
+
+- [Afiliados](${SITE}/afiliados.html): representantes locales por zona con
+  30 % recurrente del patrocinio efectivamente cobrado (ejemplo: un
+  Destacado de 90 €/mes cobrado genera 27 €/mes de comisión), exclusividad
+  de zona condicionada a objetivos con prueba de 60 días, instaladores con
+  tarifa fija por instalación verificada y recompensa por recomendación
+  entre negocios (1 mes gratis o 50 € cuando el recomendado paga su primer
+  mes). Sin promesas de ingresos: sin cobro no hay comisión. El acuerdo con
+  el negocio lo firma Vermar y la cámara es de Vermar.
 
 ## Playas
 

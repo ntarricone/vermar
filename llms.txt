@@ -33,6 +33,15 @@
   primer mes gratis para el primer chiringuito de cada playa, sujeto a
   que la cámara quede instalada.
 
+- [Afiliados](https://vermar.onrender.com/afiliados.html): representantes locales por zona con
+  30 % recurrente del patrocinio efectivamente cobrado (ejemplo: un
+  Destacado de 90 €/mes cobrado genera 27 €/mes de comisión), exclusividad
+  de zona condicionada a objetivos con prueba de 60 días, instaladores con
+  tarifa fija por instalación verificada y recompensa por recomendación
+  entre negocios (1 mes gratis o 50 € cuando el recomendado paga su primer
+  mes). Sin promesas de ingresos: sin cobro no hay comisión. El acuerdo con
+  el negocio lo firma Vermar y la cámara es de Vermar.
+
 ## Playas
 
 - [El Playazo (Nerja)](https://vermar.onrender.com/#playa-el-playazo): 36.74268, -3.89569; cámara en instalación; patrocinio disponible desde 50 €/mes

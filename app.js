@@ -70,6 +70,7 @@ const T = {
     error: "No pudimos mirar el mar ahora. Prueba en unos minutos.",
     cached: "Última lectura guardada",
     sponsorLink: "Valores y patrocinio: desde 50 €/mes por playa →",
+    affiliateLink: "¿Conoces tu zona? Sé afiliado Vermar: 30% de lo cobrado →",
     detailSponsor: b => `Patrocina ${b} desde 50 €/mes →`,
   },
   en: {
@@ -92,6 +93,7 @@ const T = {
     error: "We could not check the sea right now. Try again in a few minutes.",
     cached: "Last saved reading",
     sponsorLink: "Values and sponsorship: from €50/month per beach →",
+    affiliateLink: "Know your area? Be a Vermar affiliate: 30% of what is collected →",
     detailSponsor: b => `Sponsor ${b} from €50/month →`,
   },
   de: {
@@ -114,6 +116,7 @@ const T = {
     error: "Wir konnten das Meer gerade nicht prüfen. Bitte in ein paar Minuten erneut versuchen.",
     cached: "Letzte gespeicherte Messung",
     sponsorLink: "Werte und Sponsoring: ab 50 €/Monat pro Strand →",
+    affiliateLink: "Kennen Sie Ihre Zone? Vermar-Partner werden: 30 % vom Eingezogenen →",
     detailSponsor: b => `${b} sponsern ab 50 €/Monat →`,
   },
 };
@@ -222,7 +225,7 @@ const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang ===
 function render() {
   const t = T[lang];
   document.documentElement.lang = lang;
-  for (const [id, key] of [["tagline","tagline"],["pilot","pilot"],["demoTag","demoTag"],["sponsorTitle","sponsorTitle"],["sponsorText","sponsorText"],["source","source"],["sponsorLink","sponsorLink"]])
+  for (const [id, key] of [["tagline","tagline"],["pilot","pilot"],["demoTag","demoTag"],["sponsorTitle","sponsorTitle"],["sponsorText","sponsorText"],["source","source"],["sponsorLink","sponsorLink"],["affiliateLink","affiliateLink"]])
     document.getElementById(id).textContent = t[key];
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
 

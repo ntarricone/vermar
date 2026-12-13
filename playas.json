@@ -46,6 +46,14 @@
     "permanencia": "sin permanencia",
     "whatsapp": "https://wa.me/34652238918"
   },
+  "afiliados": {
+    "url": "https://vermar.onrender.com/afiliados.html",
+    "representantePorZona": "30% recurrente del patrocinio efectivamente cobrado de los negocios captados, mientras sigan pagando; exclusividad de zona condicionada a objetivos (prueba de 60 días)",
+    "instaladores": "tarifa fija por instalación verificada, cerrada por escrito antes de la primera",
+    "recomendacionEntreNegocios": "1 mes gratis o 50 € de descuento cuando el negocio recomendado firma y paga su primer mes",
+    "promesasDeIngresos": "ninguna: sin cobro no hay comisión",
+    "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20%5Bzona%5D"
+  },
   "playas": [
     {
       "slug": "el-playazo",
