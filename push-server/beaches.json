@@ -1,0 +1,163 @@
+[
+ {
+  "id": "el-playazo",
+  "name": "El Playazo",
+  "town": "Nerja",
+  "lat": 36.74268,
+  "lon": -3.89569
+ },
+ {
+  "id": "la-torrecilla",
+  "name": "La Torrecilla",
+  "town": "Nerja",
+  "lat": 36.74164,
+  "lon": -3.8827
+ },
+ {
+  "id": "calahonda-nerja",
+  "name": "Calahonda",
+  "town": "Nerja",
+  "lat": 36.74484,
+  "lon": -3.87509
+ },
+ {
+  "id": "burriana",
+  "name": "Burriana",
+  "town": "Nerja",
+  "lat": 36.744,
+  "lon": -3.868
+ },
+ {
+  "id": "maro",
+  "name": "Maro",
+  "town": "Nerja",
+  "lat": 36.75369,
+  "lon": -3.83432
+ },
+ {
+  "id": "canuelo",
+  "name": "Cala del Cañuelo",
+  "town": "Nerja",
+  "lat": 36.74484,
+  "lon": -3.78994
+ },
+ {
+  "id": "cantarrijan",
+  "name": "Cantarriján",
+  "town": "Almuñécar",
+  "lat": 36.73722,
+  "lon": -3.77583
+ },
+ {
+  "id": "la-herradura",
+  "name": "La Herradura",
+  "town": "La Herradura",
+  "lat": 36.732,
+  "lon": -3.743
+ },
+ {
+  "id": "cotobro",
+  "name": "Cotobro",
+  "town": "Almuñécar",
+  "lat": 36.73327,
+  "lon": -3.71525
+ },
+ {
+  "id": "san-cristobal",
+  "name": "San Cristóbal",
+  "town": "Almuñécar",
+  "lat": 36.728,
+  "lon": -3.694
+ },
+ {
+  "id": "puerta-del-mar",
+  "name": "Puerta del Mar",
+  "town": "Almuñécar",
+  "lat": 36.729,
+  "lon": -3.687
+ },
+ {
+  "id": "velilla",
+  "name": "Velilla",
+  "town": "Almuñécar",
+  "lat": 36.73861,
+  "lon": -3.66861
+ },
+ {
+  "id": "tesorillo",
+  "name": "El Tesorillo",
+  "town": "Almuñécar",
+  "lat": 36.74355,
+  "lon": -3.66293
+ },
+ {
+  "id": "la-guardia",
+  "name": "La Guardia",
+  "town": "Salobreña",
+  "lat": 36.7405,
+  "lon": -3.59608
+ },
+ {
+  "id": "salobrena",
+  "name": "Playa de Salobreña",
+  "town": "Salobreña",
+  "lat": 36.739,
+  "lon": -3.59
+ },
+ {
+  "id": "poniente-motril",
+  "name": "Poniente",
+  "town": "Motril",
+  "lat": 36.71879,
+  "lon": -3.54271
+ },
+ {
+  "id": "playa-granada",
+  "name": "Playa Granada",
+  "town": "Motril",
+  "lat": 36.718,
+  "lon": -3.522
+ },
+ {
+  "id": "carchuna",
+  "name": "Carchuna",
+  "town": "Motril",
+  "lat": 36.69544,
+  "lon": -3.44112
+ },
+ {
+  "id": "calahonda-granada",
+  "name": "Calahonda",
+  "town": "Motril",
+  "lat": 36.69877,
+  "lon": -3.41596
+ },
+ {
+  "id": "castell-de-ferro",
+  "name": "Castell de Ferro",
+  "town": "Gualchos",
+  "lat": 36.72184,
+  "lon": -3.35777
+ },
+ {
+  "id": "la-mamola",
+  "name": "La Mamola",
+  "town": "Polopos",
+  "lat": 36.74565,
+  "lon": -3.28008
+ },
+ {
+  "id": "melicena",
+  "name": "Melicena",
+  "town": "Sorvilán",
+  "lat": 36.75119,
+  "lon": -3.23572
+ },
+ {
+  "id": "la-rabita",
+  "name": "La Rábita",
+  "town": "Albuñol",
+  "lat": 36.74698,
+  "lon": -3.17117
+ }
+]

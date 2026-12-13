@@ -1,20 +1,35 @@
 # Alertas náuticas Vermar — diseño
 
-Estado: **captación en lista de espera, sin push todavía.** Cuando hay
-intención náutica (activar el filtro «para deportes náuticos» en la home o
-abrir «Para deportistas» en el detalle de una playa), la web muestra una
-sola vez un popup claro, sin bloques inline duplicados. Cerrar con ✕,
-«Ahora no», el fondo o Escape se recuerda en el navegador y no se repite;
-apuntarse por WhatsApp guarda deporte y playa/zona y tampoco vuelve a
-salir. No se pide permiso de notificaciones ni se simula ningún envío.
-Para volver a verlo (probar o compartir): `https://vermar.onrender.com/?alertas=1`
-lo muestra aunque esté descartado en ese navegador, sin borrar la
-preferencia guardada; cerrarlo en ese modo tampoco la toca.
+Estado: **push web real, sin WhatsApp.** Al mostrar intención náutica
+(filtro «para deportes náuticos» o abrir «Para deportistas») aparece una
+sola vez el popup «No te pierdas cuando el mar esté brutal»: elegir
+deporte y playa (o toda la Costa Tropical) y «Activar alertas» pide
+permiso Notification y suscribe Push API con VAPID contra el backend
+`vermar-push` (push-server/, servicio Render free separado). Cerrar o
+«Ahora no» se recuerda y no se repite; ya suscrito, el popup forzado
+ofrece «Desactivar alertas». Para volver a verlo:
+`https://vermar.onrender.com/?alertas=1`.
+En iPhone el push exige PWA instalada en pantalla de inicio (iOS 16.4+);
+el popup lo dice y desactiva el botón. Android/Chrome: en navegador.
 
-Mensaje: titular grande «No te pierdas cuando el mar esté brutal» y una
-línea, «Windsurf, surf o algo de eso: apúntate y te avisamos primero.
-Alertas próximamente.» Después, chips de deporte y botón de lista de
-espera por WhatsApp.
+Backend (`push-server/server.js`, Node + web-push, sin framework):
+- `GET /api/vapid-public-key`, `POST /api/subscribe` (deporte/playa/idioma),
+  `POST /api/unsubscribe`, `POST /api/click` (lo llama el service worker).
+- Evaluador horario Open-Meteo con los umbrales de abajo, doble
+  confirmación, envío solo en horario útil (7-9 h o 20 h Madrid) y
+  máximo 1 alerta/día/persona. `POST /api/evaluate?force=1` y
+  `POST /api/test-push` con token, para probar.
+- Métricas de interacción en `GET /api/metrics` con `METRICS_TOKEN`
+  (Bearer o ?token=): suscripciones por deporte y playa, alertas
+  enviadas, clics, bajas y muertas, por día.
+- Secretos solo por entorno: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`,
+  `VAPID_SUBJECT`, `METRICS_TOKEN` (este último generado por Render).
+  Sin VAPID en el entorno genera claves efímeras de piloto.
+- Persistencia honesta: JSON en disco; en Render Free el disco es
+  efímero y el servicio duerme sin visitas, así que suscripciones y
+  métricas se pierden al reiniciar y el evaluador solo corre despierto.
+  Producción: fijar VAPID en el entorno y mover al servidor central de
+  las cámaras (disco persistente + cron real).
 
 ## Umbrales propuestos por deporte (solo condiciones excepcionales)
 
@@ -88,9 +103,9 @@ existe para las cámaras. El coste real es calibrar umbrales por spot.
 
 ## Orden de lanzamiento
 
-1. Captación actual (lista de espera + preferencia guardada) y medir cuántos
-   se apuntan por deporte y playa: eso decide qué spots van primero.
-2. PWA + suscripciones con el servidor central, solo 2-3 playas piloto
-   (La Herradura primero) y umbrales conservadores.
-3. Calibrar un mes con feedback de la lista de espera antes de abrir a
-   todas las playas y deportes.
+1. Push real en piloto (esto): medir suscripciones por deporte/playa y
+   clics/bajas por alerta en /api/metrics.
+2. Fijar VAPID en el entorno de Render y mover backend al servidor
+   central de las cámaras con disco persistente.
+3. Calibrar umbrales un mes con datos reales antes de abrir a todas las
+   playas y deportes.

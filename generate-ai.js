@@ -143,12 +143,13 @@ ${beaches.some(b => b.camara.enVivo)
   La Herradura windsurf/SUP/buceo, Playa Granada kitesurf/windsurf/SUP,
   Velilla windsurf, Burriana y Maro SUP, Cantarriján, Calahonda (Motril)
   y Castell de Ferro buceo. Sin spots inventados.
-- Alertas náuticas: captación en lista de espera, SIN push todavía. Al
-  mostrar intención náutica (filtro de deportes o abrir «Para deportistas»)
-  aparece una sola vez un popup «No te pierdas cuando el mar esté brutal»
-  para elegir deporte y apuntarse por WhatsApp; cerrarlo o apuntarse se
-  recuerda en el navegador y no se repite. Aún no se envía ninguna
-  notificación. Diseño y umbrales en ALERTAS.md del repositorio.
+- Alertas náuticas con push web real: al mostrar intención náutica
+  (filtro de deportes o abrir «Para deportistas») aparece una sola vez un
+  popup «No te pierdas cuando el mar esté brutal» para elegir deporte y
+  playa y activar alertas (permiso Notification + Push API con VAPID,
+  backend vermar-push). Máximo una alerta al día por persona y solo con
+  condiciones excepcionales según umbrales de ALERTAS.md. En iPhone exige
+  PWA instalada en pantalla de inicio.
 
 ## Datos estructurados
 

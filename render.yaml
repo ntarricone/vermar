@@ -8,3 +8,26 @@ services:
       - type: rewrite
         source: /*
         destination: /index.html
+  # Backend de alertas push. Free: duerme sin visitas y el disco es
+  # efímero (suscripciones/métricas se pierden al reiniciar). VAPID y
+  # METRICS_TOKEN como secretos de entorno, nunca en código; sin VAPID
+  # el servidor genera claves efímeras de piloto.
+  - type: web
+    name: vermar-push
+    runtime: node
+    plan: free
+    rootDir: push-server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: METRICS_TOKEN
+        generateValue: true
+      - key: VAPID_SUBJECT
+        value: https://vermar.onrender.com
+      - key: ALLOWED_ORIGIN
+        value: https://vermar.onrender.com
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false

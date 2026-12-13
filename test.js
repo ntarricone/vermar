@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, alertWhatsAppUrl, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -364,20 +364,19 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   store.v = "{no-json";
   assert.strictEqual(loadCache(store), null);
 
-  // Alertas náuticas: popup único y claro, sin simular push ni ruido inline.
+  // Alertas náuticas: popup único con push web real, sin WhatsApp ni ruido inline.
   assert.deepStrictEqual(ALERT_SPORTS, ["windsurf", "kitesurf", "surf", "sup", "buceo"]);
   assert.strictEqual(T.es.alertTitle, "No te pierdas cuando el mar esté brutal");
   assert.strictEqual(T.en.alertTitle, "Don’t miss it when the sea is epic");
   assert.strictEqual(T.de.alertTitle, "Nicht verpassen, wenn das Meer brutal ist");
   assert.ok(T.es.alertText.includes("Windsurf, surf o algo de eso"));
-  assert.ok(T.es.alertText.includes("Alertas próximamente"));
-  const waitUrl = alertWhatsAppUrl("windsurf", "La Herradura", "es");
-  assert.ok(waitUrl.startsWith("https://wa.me/34652238918?text="), waitUrl);
-  assert.ok(decodeURIComponent(waitUrl.split("?text=")[1]).includes("lista de espera de alertas Vermar para windsurf en La Herradura"));
+  assert.strictEqual(T.es.alertWait, "Activar alertas");
+  assert.strictEqual(PUSH_API, "https://vermar-push.onrender.com");
+  assert.deepStrictEqual([...urlBase64ToUint8Array("AQID")], [1, 2, 3], "VAPID base64url a bytes");
   const alertStore = { v: null, getItem() { return this.v; }, setItem(k, v) { this.v = v; } };
   assert.strictEqual(shouldShowAlertPopup(loadAlertPref(alertStore)), true, "primera intención náutica: popup");
   saveAlertPref(alertStore, { sport: "kitesurf", beachId: "playa-granada", saved: true, dismissed: false });
-  assert.deepStrictEqual(loadAlertPref(alertStore), { sport: "kitesurf", beachId: "playa-granada", dismissed: false, saved: true });
+  assert.deepStrictEqual(loadAlertPref(alertStore), { sport: "kitesurf", beachId: "playa-granada", dismissed: false, saved: true, subscribed: false });
   assert.strictEqual(shouldShowAlertPopup(loadAlertPref(alertStore)), false, "apuntado: no repetir");
   saveAlertPref(alertStore, { sport: "surf", beachId: null, dismissed: true, saved: false });
   assert.strictEqual(shouldShowAlertPopup(loadAlertPref(alertStore)), false, "descartado: no repetir");
@@ -402,10 +401,19 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   assert.ok(appSrc.includes("closeAlertPopup(forced ? null :"), "cerrar el popup forzado no toca la preferencia");
   assert.ok(appSrc.includes('id="alertPopupTitle"'), "popup con titular grande");
   assert.ok(!appSrc.includes("alertBlock") && !appSrc.includes("alertBox"), "sin bloque inline duplicado");
-  assert.ok(!appSrc.includes("Notification.requestPermission"), "sin pedir permiso push todavía");
+  assert.ok(appSrc.includes("Notification.requestPermission()"), "pide permiso push de verdad");
+  assert.ok(appSrc.includes("pushManager.subscribe"), "suscripción Push API");
+  assert.ok(appSrc.includes("/api/vapid-public-key"), "clave VAPID del backend");
+  assert.ok(!appSrc.includes("alertWhatsAppUrl"), "sin lista de espera por WhatsApp");
+  const swSrc = fs.readFileSync("sw.js", "utf8");
+  assert.ok(swSrc.includes('addEventListener("push"') && swSrc.includes("/api/click"), "SW recibe push y registra clic");
+  const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
+  assert.strictEqual(manifest.display, "standalone");
+  assert.ok(manifest.icons.some(i => i.sizes === "512x512"), "icono PWA 512");
   const indexSrc = fs.readFileSync("index.html", "utf8");
   assert.ok(indexSrc.includes('id="alertPopup"'), "raíz del popup");
   assert.ok(!indexSrc.includes('id="alertBox"'), "sin contenedor inline");
+  assert.ok(indexSrc.includes('rel="manifest"'), "manifest enlazado");
   assert.ok(fs.existsSync("ALERTAS.md"), "ALERTAS.md existe");
 
   console.log("vermar tests OK");

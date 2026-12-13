@@ -319,10 +319,14 @@ const T = {
     modelNote: "Modelo Open-Meteo, no medición local en la playa. Comprueba el parte y las condiciones antes de entrar.",
     suit: { none:"sin neopreno o lycra", shorty:"shorty 2 mm", s32:"3/2 mm", s43:"4/3 mm y botas", s54:"5/4 mm, botas y capucha según frío", s65:"6/5 mm, botas, guantes y capucha" },
     alertTitle: "No te pierdas cuando el mar esté brutal",
-    alertText: "Windsurf, surf o algo de eso: apúntate y te avisamos primero. Alertas próximamente.",
-    alertZone: "Toda la Costa Tropical", alertWait: "Apuntarme por WhatsApp",
-    alertDismiss: "Ahora no",
-    alertMsg: (sport, where) => `Hola, quiero apuntarme a la lista de espera de alertas Vermar para ${sport} en ${where}. Avisadme cuando estén activas.`,
+    alertText: "Windsurf, surf o algo de eso: activa las alertas y te avisamos primero, máximo una al día y solo si está brutal.",
+    alertZone: "Toda la Costa Tropical", alertWait: "Activar alertas",
+    alertDismiss: "Ahora no", alertOff: "Desactivar alertas",
+    alertOn: "Alertas activadas. Te avisamos cuando el mar esté brutal.",
+    alertDenied: "Permiso denegado. Activa las notificaciones de Vermar en los ajustes del navegador.",
+    alertError: "No pudimos activar las alertas. Prueba en unos minutos.",
+    alertUnsupported: "Este navegador no admite notificaciones push.",
+    alertIos: "En iPhone: añade Vermar a la pantalla de inicio y abre la app para activar alertas.",
     sports: { windsurf:"windsurf", kitesurf:"kitesurf", surf:"surf", sup:"SUP", buceo:"buceo" },
   },
   en: {
@@ -360,10 +364,14 @@ const T = {
     modelNote: "Open-Meteo model, not a local measurement at the beach. Check the forecast and conditions before going in.",
     suit: { none:"no wetsuit or a lycra top", shorty:"2 mm shorty", s32:"3/2 mm", s43:"4/3 mm and boots", s54:"5/4 mm, boots and hood if cold", s65:"6/5 mm, boots, gloves and hood" },
     alertTitle: "Don’t miss it when the sea is epic",
-    alertText: "Windsurfing, surfing or something like that: join the waitlist and we’ll tell you first. Alerts coming soon.",
-    alertZone: "All of Costa Tropical", alertWait: "Join on WhatsApp",
-    alertDismiss: "Not now",
-    alertMsg: (sport, where) => `Hello, I want to join the Vermar alerts waitlist for ${sport} at ${where}. Please tell me when they go live.`,
+    alertText: "Windsurfing, surfing or something like that: turn on alerts and we tell you first, at most one a day and only when it is epic.",
+    alertZone: "All of Costa Tropical", alertWait: "Turn on alerts",
+    alertDismiss: "Not now", alertOff: "Turn off alerts",
+    alertOn: "Alerts on. We will tell you when the sea is epic.",
+    alertDenied: "Permission denied. Allow Vermar notifications in your browser settings.",
+    alertError: "We could not turn on alerts. Try again in a few minutes.",
+    alertUnsupported: "This browser does not support push notifications.",
+    alertIos: "On iPhone: add Vermar to your home screen and open the app to turn on alerts.",
     sports: { windsurf:"windsurfing", kitesurf:"kitesurfing", surf:"surfing", sup:"SUP", buceo:"diving" },
   },
   de: {
@@ -401,10 +409,14 @@ const T = {
     modelNote: "Open-Meteo-Modell, keine lokale Messung am Strand. Vor dem Reingehen Vorhersage und Bedingungen prüfen.",
     suit: { none:"kein Neopren oder Lycra", shorty:"2-mm-Shorty", s32:"3/2 mm", s43:"4/3 mm und Schuhe", s54:"5/4 mm, Schuhe und Haube bei Kälte", s65:"6/5 mm, Schuhe, Handschuhe und Haube" },
     alertTitle: "Nicht verpassen, wenn das Meer brutal ist",
-    alertText: "Windsurfen, Surfen oder so etwas: auf die Warteliste, wir melden uns zuerst. Alerts kommen bald.",
-    alertZone: "Gesamte Costa Tropical", alertWait: "Per WhatsApp anmelden",
-    alertDismiss: "Nicht jetzt",
-    alertMsg: (sport, where) => `Hallo, ich möchte auf die Warteliste für Vermar-Alerts für ${sport} in ${where}. Bitte melden Sie sich zum Start.`,
+    alertText: "Windsurfen, Surfen oder so etwas: Alerts aktivieren, wir melden uns zuerst, höchstens eine pro Tag und nur wenn es brutal ist.",
+    alertZone: "Gesamte Costa Tropical", alertWait: "Alerts aktivieren",
+    alertDismiss: "Nicht jetzt", alertOff: "Alerts deaktivieren",
+    alertOn: "Alerts aktiviert. Wir melden uns, wenn das Meer brutal ist.",
+    alertDenied: "Erlaubnis verweigert. Vermar-Benachrichtigungen in den Browser-Einstellungen erlauben.",
+    alertError: "Alerts konnten nicht aktiviert werden. Bitte in ein paar Minuten erneut versuchen.",
+    alertUnsupported: "Dieser Browser unterstützt keine Push-Benachrichtigungen.",
+    alertIos: "Auf dem iPhone: Vermar zum Home-Bildschirm hinzufügen und die App öffnen, um Alerts zu aktivieren.",
     sports: { windsurf:"Windsurfen", kitesurf:"Kitesurfen", surf:"Surfen", sup:"SUP", buceo:"Tauchen" },
   },
 };
@@ -486,14 +498,47 @@ function affiliateWhatsAppUrl(beach, langCode = lang) {
   return `https://wa.me/${SPONSOR_WHATSAPP}?text=${encodeURIComponent(t.affiliateMsg(beach.name))}`;
 }
 
-// Captación de alertas náuticas: aún NO hay push. Solo se guarda la
-// preferencia en el navegador y lista de espera honesta por WhatsApp.
+// Alertas náuticas con push web de verdad: permiso Notification +
+// suscripción Push API con VAPID contra el backend vermar-push.
 const ALERT_SPORTS = ["windsurf", "kitesurf", "surf", "sup", "buceo"];
 const ALERT_KEY = "vermar-alert";
-function alertWhatsAppUrl(sport, where, langCode = lang) {
-  const t = T[langCode] || T.es;
-  const sportName = (t.sports && t.sports[sport]) || sport;
-  return `https://wa.me/${SPONSOR_WHATSAPP}?text=${encodeURIComponent(t.alertMsg(sportName, where))}`;
+const PUSH_API = typeof location !== "undefined" && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+  ? "http://localhost:8787" : "https://vermar-push.onrender.com";
+const urlBase64ToUint8Array = base64 => {
+  const padding = "=".repeat((4 - base64.length % 4) % 4);
+  const raw = atob((base64 + padding).replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
+};
+const pushSupported = () => typeof window !== "undefined" &&
+  "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const isIosNotInstalled = () => typeof navigator !== "undefined" &&
+  /iPad|iPhone|iPod/.test(navigator.userAgent) &&
+  !(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) &&
+  !navigator.standalone;
+async function subscribePush(sport, beachId) {
+  const reg = await navigator.serviceWorker.register("sw.js");
+  await navigator.serviceWorker.ready;
+  const permission = await Notification.requestPermission();
+  if (permission !== "granted") throw new Error("denied");
+  const { publicKey } = await (await fetch(PUSH_API + "/api/vapid-public-key")).json();
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({
+    userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(publicKey) });
+  const r = await fetch(PUSH_API + "/api/subscribe", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subscription: sub.toJSON(), sport, beachId, lang }) });
+  if (!r.ok) throw new Error("backend " + r.status);
+  return sub.endpoint;
+}
+async function unsubscribePush() {
+  const reg = await navigator.serviceWorker.getRegistration("sw.js");
+  const sub = reg && await reg.pushManager.getSubscription();
+  if (sub) {
+    await fetch(PUSH_API + "/api/unsubscribe", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {});
+    await sub.unsubscribe();
+  }
 }
 function loadAlertPref(storage) {
   try {
@@ -502,7 +547,7 @@ function loadAlertPref(storage) {
     const p = JSON.parse(raw);
     if (!p || typeof p !== "object") return null;
     if (!p.dismissed && !p.saved && !ALERT_SPORTS.includes(p.sport)) return null;
-    return { sport: ALERT_SPORTS.includes(p.sport) ? p.sport : null, beachId: p.beachId || null, dismissed: !!p.dismissed, saved: !!p.saved };
+    return { sport: ALERT_SPORTS.includes(p.sport) ? p.sport : null, beachId: p.beachId || null, dismissed: !!p.dismissed, saved: !!p.saved, subscribed: !!p.subscribed };
   } catch { return null; }
 }
 // ?alertas=1 fuerza el popup para probar/compartir, aunque esté descartado
@@ -605,7 +650,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, ALERT_KEY, alertWhatsAppUrl, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
+if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -688,9 +733,9 @@ function render() {
   grid.querySelectorAll(".card").forEach(c => c.onclick = () => openDetail(c.dataset.id));
 }
 
-// Popup único de alertas: solo con intención náutica y nunca repetido.
-// Cerrar, «Ahora no», fondo o Escape lo descartan en este navegador;
-// apuntarse por WhatsApp guarda la preferencia y tampoco vuelve a salir.
+// Popup único de alertas push: solo con intención náutica y nunca repetido.
+// «Activar alertas» pide permiso Notification y suscribe Push API con VAPID.
+// Cerrar, «Ahora no», fondo o Escape lo descartan en este navegador.
 let alertPopupTimer = null, alertPopupDismiss = null;
 function closeAlertPopup(pref) {
   alertPopupDismiss = null;
@@ -708,8 +753,9 @@ function maybeShowAlertPopup(beach, forced = false) {
     const t = T[lang];
     const pref = loadAlertPref(localStorage);
     let sport = (pref && pref.sport) || (beach && (nauticalFor(beach.id)?.activities || [])[0]) || "windsurf";
-    const whereName = beach ? beach.name : t.alertZone;
-    const beachId = beach ? beach.id : null;
+    let beachId = beach ? beach.id : (pref && pref.beachId) || "";
+    const subscribed = !!(pref && pref.subscribed);
+    const note = isIosNotInstalled() ? t.alertIos : (!pushSupported() ? t.alertUnsupported : "");
     root.innerHTML = `<div class="alert-card" role="dialog" aria-modal="true" aria-labelledby="alertPopupTitle" tabindex="-1">
       <button class="alertx" data-alert-close aria-label="${esc(t.alertDismiss)}">✕</button>
       <div class="alert-icon" aria-hidden="true">🌊</div>
@@ -717,13 +763,22 @@ function maybeShowAlertPopup(beach, forced = false) {
       <p>${esc(t.alertText)}</p>
       <div class="chiprow alertchips">${ALERT_SPORTS.map(sp =>
         `<button class="chip${sp === sport ? " on" : ""}" data-alert-sport="${sp}" aria-pressed="${sp === sport}">${esc(t.sports[sp])}</button>`).join("")}</div>
-      <a class="alertcta" data-alert-wait href="${alertWhatsAppUrl(sport, whereName)}" target="_blank" rel="noopener">${esc(t.alertWait)}</a>
+      <select class="alertbeach" data-alert-beach aria-label="${esc(t.alertZone)}">
+        <option value="">${esc(t.alertZone)}</option>
+        ${BEACHES.map(b => `<option value="${b.id}"${b.id === beachId ? " selected" : ""}>${esc(b.name)}</option>`).join("")}
+      </select>
+      ${note ? `<p class="alertnote">${esc(note)}</p>` : ""}
+      <p class="alertnote" data-alert-status hidden></p>
+      <button class="alertcta" data-alert-activate${note ? " disabled" : ""}>${esc(subscribed ? t.alertOff : t.alertWait)}</button>
       <button class="alertghost" data-alert-close>${esc(t.alertDismiss)}</button>
     </div>`;
     root.hidden = false;
     document.body.classList.add("alert-open");
-    // Forzado con ?alertas=1: cerrar no toca la preferencia guardada.
-    const dismiss = () => closeAlertPopup(forced ? null : { sport, beachId, dismissed: true, saved: false });
+    const status = root.querySelector("[data-alert-status]");
+    const showStatus = msg => { status.textContent = msg; status.hidden = false; };
+    // Forzado con ?alertas=1: cerrar no toca la preferencia guardada,
+    // pero activar/desactivar sí es una acción real del visitante.
+    const dismiss = () => closeAlertPopup(forced ? null : { sport, beachId: beachId || null, dismissed: true, saved: subscribed, subscribed });
     alertPopupDismiss = dismiss;
     root.querySelectorAll("[data-alert-close]").forEach(c => c.onclick = dismiss);
     root.onclick = e => { if (e.target === root) dismiss(); };
@@ -733,10 +788,27 @@ function maybeShowAlertPopup(beach, forced = false) {
         x.classList.toggle("on", x === c);
         x.setAttribute("aria-pressed", String(x === c));
       });
-      root.querySelector("[data-alert-wait]").href = alertWhatsAppUrl(sport, whereName);
     });
-    root.querySelector("[data-alert-wait]").onclick = () =>
-      closeAlertPopup(forced ? null : { sport, beachId, dismissed: false, saved: true });
+    root.querySelector("[data-alert-beach]").onchange = e => { beachId = e.target.value; };
+    const cta = root.querySelector("[data-alert-activate]");
+    cta.onclick = async () => {
+      cta.disabled = true;
+      try {
+        if (subscribed) {
+          await unsubscribePush();
+          saveAlertPref(localStorage, { sport, beachId: beachId || null, dismissed: false, saved: false, subscribed: false });
+          closeAlertPopup(null);
+        } else {
+          await subscribePush(sport, beachId || null);
+          saveAlertPref(localStorage, { sport, beachId: beachId || null, dismissed: false, saved: true, subscribed: true });
+          showStatus(t.alertOn);
+          setTimeout(() => closeAlertPopup(null), 1400);
+        }
+      } catch (e) {
+        showStatus(e.message === "denied" ? t.alertDenied : t.alertError);
+        cta.disabled = false;
+      }
+    };
     root.querySelector(".alert-card").focus({ preventScroll: true });
   }, 350);
 }
