@@ -40,33 +40,39 @@
   tarifa fija por instalación verificada y recompensa por recomendación
   entre negocios (1 mes gratis o 50 € cuando el recomendado paga su primer
   mes). Sin promesas de ingresos: sin cobro no hay comisión. El acuerdo con
-  el negocio lo firma Vermar y la cámara es de Vermar.
+  el negocio lo firma Vermar y la cámara es de Vermar. Zonas filtrables por
+  playa y tramo en https://vermar.onrender.com/afiliados.html#zonas: las 23 playas de la Costa
+  Tropical tienen la zona de afiliado libre, empezando por La Herradura
+  (piloto). Expansión por tramos, de oeste a este: Cádiz, Costa del Sol
+  occidental y oriental, Costa Tropical (en marcha), Almería y siguientes
+  tramos; los que no están en marcha figuran como «próximamente», sin playas
+  publicadas ni acuerdos todavía.
 
 ## Playas
 
-- [El Playazo (Nerja)](https://vermar.onrender.com/#playa-el-playazo): 36.74268, -3.89569; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [La Torrecilla (Nerja)](https://vermar.onrender.com/#playa-la-torrecilla): 36.74164, -3.8827; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Calahonda (Nerja)](https://vermar.onrender.com/#playa-calahonda-nerja): 36.74484, -3.87509; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Burriana (Nerja)](https://vermar.onrender.com/#playa-burriana): 36.744, -3.868; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Maro (Nerja)](https://vermar.onrender.com/#playa-maro): 36.75369, -3.83432; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Cala del Cañuelo (Nerja)](https://vermar.onrender.com/#playa-canuelo): 36.74484, -3.78994; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Cantarriján (Almuñécar)](https://vermar.onrender.com/#playa-cantarrijan): 36.73722, -3.77583; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [La Herradura (La Herradura)](https://vermar.onrender.com/#playa-la-herradura): 36.732, -3.743; cámara piloto en instalación; patrocinio disponible desde 50 €/mes
-- [Cotobro (Almuñécar)](https://vermar.onrender.com/#playa-cotobro): 36.73327, -3.71525; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [San Cristóbal (Almuñécar)](https://vermar.onrender.com/#playa-san-cristobal): 36.728, -3.694; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Puerta del Mar (Almuñécar)](https://vermar.onrender.com/#playa-puerta-del-mar): 36.729, -3.687; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Velilla (Almuñécar)](https://vermar.onrender.com/#playa-velilla): 36.73861, -3.66861; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [El Tesorillo (Almuñécar)](https://vermar.onrender.com/#playa-tesorillo): 36.74355, -3.66293; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [La Guardia (Salobreña)](https://vermar.onrender.com/#playa-la-guardia): 36.7405, -3.59608; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Playa de Salobreña (Salobreña)](https://vermar.onrender.com/#playa-salobrena): 36.739, -3.59; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Poniente (Motril)](https://vermar.onrender.com/#playa-poniente-motril): 36.71879, -3.54271; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Playa Granada (Motril)](https://vermar.onrender.com/#playa-playa-granada): 36.718, -3.522; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Carchuna (Motril)](https://vermar.onrender.com/#playa-carchuna): 36.69544, -3.44112; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Calahonda (Motril)](https://vermar.onrender.com/#playa-calahonda-granada): 36.69877, -3.41596; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Castell de Ferro (Gualchos)](https://vermar.onrender.com/#playa-castell-de-ferro): 36.72184, -3.35777; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [La Mamola (Polopos)](https://vermar.onrender.com/#playa-la-mamola): 36.74565, -3.28008; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [Melicena (Sorvilán)](https://vermar.onrender.com/#playa-melicena): 36.75119, -3.23572; cámara en instalación; patrocinio disponible desde 50 €/mes
-- [La Rábita (Albuñol)](https://vermar.onrender.com/#playa-la-rabita): 36.74698, -3.17117; cámara en instalación; patrocinio disponible desde 50 €/mes
+- [El Playazo (Nerja)](https://vermar.onrender.com/#playa-el-playazo): 36.74268, -3.89569; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [La Torrecilla (Nerja)](https://vermar.onrender.com/#playa-la-torrecilla): 36.74164, -3.8827; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Calahonda (Nerja)](https://vermar.onrender.com/#playa-calahonda-nerja): 36.74484, -3.87509; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Burriana (Nerja)](https://vermar.onrender.com/#playa-burriana): 36.744, -3.868; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Maro (Nerja)](https://vermar.onrender.com/#playa-maro): 36.75369, -3.83432; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Cala del Cañuelo (Nerja)](https://vermar.onrender.com/#playa-canuelo): 36.74484, -3.78994; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Cantarriján (Almuñécar)](https://vermar.onrender.com/#playa-cantarrijan): 36.73722, -3.77583; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [La Herradura (La Herradura)](https://vermar.onrender.com/#playa-la-herradura): 36.732, -3.743; cámara piloto en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Cotobro (Almuñécar)](https://vermar.onrender.com/#playa-cotobro): 36.73327, -3.71525; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [San Cristóbal (Almuñécar)](https://vermar.onrender.com/#playa-san-cristobal): 36.728, -3.694; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Puerta del Mar (Almuñécar)](https://vermar.onrender.com/#playa-puerta-del-mar): 36.729, -3.687; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Velilla (Almuñécar)](https://vermar.onrender.com/#playa-velilla): 36.73861, -3.66861; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [El Tesorillo (Almuñécar)](https://vermar.onrender.com/#playa-tesorillo): 36.74355, -3.66293; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [La Guardia (Salobreña)](https://vermar.onrender.com/#playa-la-guardia): 36.7405, -3.59608; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Playa de Salobreña (Salobreña)](https://vermar.onrender.com/#playa-salobrena): 36.739, -3.59; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Poniente (Motril)](https://vermar.onrender.com/#playa-poniente-motril): 36.71879, -3.54271; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Playa Granada (Motril)](https://vermar.onrender.com/#playa-playa-granada): 36.718, -3.522; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Carchuna (Motril)](https://vermar.onrender.com/#playa-carchuna): 36.69544, -3.44112; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Calahonda (Motril)](https://vermar.onrender.com/#playa-calahonda-granada): 36.69877, -3.41596; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Castell de Ferro (Gualchos)](https://vermar.onrender.com/#playa-castell-de-ferro): 36.72184, -3.35777; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [La Mamola (Polopos)](https://vermar.onrender.com/#playa-la-mamola): 36.74565, -3.28008; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Melicena (Sorvilán)](https://vermar.onrender.com/#playa-melicena): 36.75119, -3.23572; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [La Rábita (Albuñol)](https://vermar.onrender.com/#playa-la-rabita): 36.74698, -3.17117; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
 
 ## Contacto
 

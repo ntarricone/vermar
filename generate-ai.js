@@ -3,7 +3,7 @@
 // Uso: node generate-ai.js   (regenera playas.json, llms.txt y el JSON-LD de index.html)
 const fs = require("fs");
 const path = require("path");
-const { BEACHES, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP } = require("./app.js");
+const { BEACHES, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, affiliateWhatsAppUrl } = require("./app.js");
 
 const SITE = "https://vermar.onrender.com";
 const dir = __dirname;
@@ -26,6 +26,13 @@ const beaches = BEACHES.map(b => ({
     nivelesEurMesTemporada: { basico: 50, destacado: 90, exclusivo: 150 },
     url: `${SITE}/patrocinio.html`,
     whatsapp: `https://wa.me/${SPONSOR_WHATSAPP}?text=${encodeURIComponent(`Hola, quiero patrocinar la playa ${b.name} en Vermar`)}`,
+  },
+  afiliado: {
+    zona: AFFILIATE_ZONES[b.id] || "libre",
+    tramo: "costa-tropical",
+    tramoNombre: "Costa Tropical",
+    url: `${SITE}/afiliados.html#zonas`,
+    whatsapp: affiliateWhatsAppUrl(b, "es"),
   },
 }));
 
@@ -65,6 +72,16 @@ const index = {
     recomendacionEntreNegocios: "1 mes gratis o 50 € de descuento cuando el negocio recomendado firma y paga su primer mes",
     promesasDeIngresos: "ninguna: sin cobro no hay comisión",
     whatsapp: `https://wa.me/${SPONSOR_WHATSAPP}?text=${encodeURIComponent("Quiero ser afiliado Vermar en [zona]")}`,
+    zonasUrl: `${SITE}/afiliados.html#zonas`,
+    zonasLibresCostaTropical: beaches.filter(b => b.afiliado.zona === "libre").length,
+    expansionPorTramos: COAST_STRETCHES.map(st => ({
+      tramo: st.id,
+      nombre: st.name.es,
+      estado: st.status === "en-marcha" ? "en marcha" : "próximamente",
+      ...(st.status === "en-marcha"
+        ? { playasPublicadas: beaches.length, nota: "empezamos por La Herradura (piloto)" }
+        : { nota: "sin playas publicadas ni acuerdos todavía en este tramo" }),
+    })),
   },
   playas: beaches,
 };
@@ -114,11 +131,17 @@ ${beaches.some(b => b.camara.enVivo)
   tarifa fija por instalación verificada y recompensa por recomendación
   entre negocios (1 mes gratis o 50 € cuando el recomendado paga su primer
   mes). Sin promesas de ingresos: sin cobro no hay comisión. El acuerdo con
-  el negocio lo firma Vermar y la cámara es de Vermar.
+  el negocio lo firma Vermar y la cámara es de Vermar. Zonas filtrables por
+  playa y tramo en ${SITE}/afiliados.html#zonas: las 23 playas de la Costa
+  Tropical tienen la zona de afiliado libre, empezando por La Herradura
+  (piloto). Expansión por tramos, de oeste a este: Cádiz, Costa del Sol
+  occidental y oriental, Costa Tropical (en marcha), Almería y siguientes
+  tramos; los que no están en marcha figuran como «próximamente», sin playas
+  publicadas ni acuerdos todavía.
 
 ## Playas
 
-${beaches.map(b => `- [${b.nombre} (${b.municipio})](${b.url}): ${b.coordenadas.latitud}, ${b.coordenadas.longitud}; cámara ${b.camara.estado}; patrocinio ${b.patrocinio.disponible ? "disponible" : "ocupado"} desde 50 €/mes`).join("\n")}
+${beaches.map(b => `- [${b.nombre} (${b.municipio})](${b.url}): ${b.coordenadas.latitud}, ${b.coordenadas.longitud}; cámara ${b.camara.estado}; patrocinio ${b.patrocinio.disponible ? "disponible" : "ocupado"} desde 50 €/mes; zona de afiliado ${b.afiliado.zona}`).join("\n")}
 
 ## Contacto
 
@@ -157,4 +180,17 @@ if (/<!-- playas-jsonld:inicio[\s\S]*?<!-- playas-jsonld:fin -->/.test(html)) {
 }
 fs.writeFileSync(indexPath, html);
 
-console.log(`generate-ai OK: playas.json (${beaches.length} playas), llms.txt, JSON-LD en index.html`);
+// Lista de zonas de afiliados en afiliados.html, entre marcadores, desde la misma fuente.
+const zonasBlock = `// zonas-afiliados:inicio (generado por generate-ai.js desde app.js, no editar a mano)
+const COAST_STRETCHES = ${JSON.stringify(COAST_STRETCHES)};
+const BEACH_ZONES = ${JSON.stringify(affiliateZones())};
+// zonas-afiliados:fin`;
+const afiliadosPath = path.join(dir, "afiliados.html");
+let afiliadosHtml = fs.readFileSync(afiliadosPath, "utf8");
+if (!/\/\/ zonas-afiliados:inicio[\s\S]*?\/\/ zonas-afiliados:fin/.test(afiliadosHtml))
+  throw new Error("afiliados.html sin marcadores zonas-afiliados");
+afiliadosHtml = afiliadosHtml.replace(
+  /\/\/ zonas-afiliados:inicio[\s\S]*?\/\/ zonas-afiliados:fin/, zonasBlock);
+fs.writeFileSync(afiliadosPath, afiliadosHtml);
+
+console.log(`generate-ai OK: playas.json (${beaches.length} playas), llms.txt, JSON-LD en index.html, zonas en afiliados.html`);

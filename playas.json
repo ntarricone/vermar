@@ -52,7 +52,48 @@
     "instaladores": "tarifa fija por instalación verificada, cerrada por escrito antes de la primera",
     "recomendacionEntreNegocios": "1 mes gratis o 50 € de descuento cuando el negocio recomendado firma y paga su primer mes",
     "promesasDeIngresos": "ninguna: sin cobro no hay comisión",
-    "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20%5Bzona%5D"
+    "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20%5Bzona%5D",
+    "zonasUrl": "https://vermar.onrender.com/afiliados.html#zonas",
+    "zonasLibresCostaTropical": 23,
+    "expansionPorTramos": [
+      {
+        "tramo": "cadiz",
+        "nombre": "Cádiz",
+        "estado": "próximamente",
+        "nota": "sin playas publicadas ni acuerdos todavía en este tramo"
+      },
+      {
+        "tramo": "costa-del-sol-occidental",
+        "nombre": "Costa del Sol occidental",
+        "estado": "próximamente",
+        "nota": "sin playas publicadas ni acuerdos todavía en este tramo"
+      },
+      {
+        "tramo": "costa-del-sol-oriental",
+        "nombre": "Costa del Sol oriental",
+        "estado": "próximamente",
+        "nota": "sin playas publicadas ni acuerdos todavía en este tramo"
+      },
+      {
+        "tramo": "costa-tropical",
+        "nombre": "Costa Tropical",
+        "estado": "en marcha",
+        "playasPublicadas": 23,
+        "nota": "empezamos por La Herradura (piloto)"
+      },
+      {
+        "tramo": "almeria",
+        "nombre": "Almería",
+        "estado": "próximamente",
+        "nota": "sin playas publicadas ni acuerdos todavía en este tramo"
+      },
+      {
+        "tramo": "siguientes-tramos",
+        "nombre": "Siguientes tramos",
+        "estado": "próximamente",
+        "nota": "sin playas publicadas ni acuerdos todavía en este tramo"
+      }
+    ]
   },
   "playas": [
     {
@@ -79,6 +120,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20El%20Playazo%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20El%20Playazo"
       }
     },
     {
@@ -105,6 +153,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Torrecilla%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20La%20Torrecilla"
       }
     },
     {
@@ -131,6 +186,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Calahonda%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Calahonda"
       }
     },
     {
@@ -157,6 +219,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Burriana%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Burriana"
       }
     },
     {
@@ -183,6 +252,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Maro%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Maro"
       }
     },
     {
@@ -209,6 +285,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Cala%20del%20Ca%C3%B1uelo%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Cala%20del%20Ca%C3%B1uelo"
       }
     },
     {
@@ -235,6 +318,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Cantarrij%C3%A1n%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Cantarrij%C3%A1n"
       }
     },
     {
@@ -261,6 +351,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Herradura%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20La%20Herradura"
       }
     },
     {
@@ -287,6 +384,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Cotobro%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Cotobro"
       }
     },
     {
@@ -313,6 +417,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20San%20Crist%C3%B3bal%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20San%20Crist%C3%B3bal"
       }
     },
     {
@@ -339,6 +450,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Puerta%20del%20Mar%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Puerta%20del%20Mar"
       }
     },
     {
@@ -365,6 +483,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Velilla%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Velilla"
       }
     },
     {
@@ -391,6 +516,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20El%20Tesorillo%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20El%20Tesorillo"
       }
     },
     {
@@ -417,6 +549,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Guardia%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20La%20Guardia"
       }
     },
     {
@@ -443,6 +582,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Playa%20de%20Salobre%C3%B1a%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Playa%20de%20Salobre%C3%B1a"
       }
     },
     {
@@ -469,6 +615,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Poniente%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Poniente"
       }
     },
     {
@@ -495,6 +648,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Playa%20Granada%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Playa%20Granada"
       }
     },
     {
@@ -521,6 +681,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Carchuna%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Carchuna"
       }
     },
     {
@@ -547,6 +714,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Calahonda%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Calahonda"
       }
     },
     {
@@ -573,6 +747,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Castell%20de%20Ferro%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Castell%20de%20Ferro"
       }
     },
     {
@@ -599,6 +780,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Mamola%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20La%20Mamola"
       }
     },
     {
@@ -625,6 +813,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Melicena%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Melicena"
       }
     },
     {
@@ -651,6 +846,13 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20R%C3%A1bita%20en%20Vermar"
+      },
+      "afiliado": {
+        "zona": "libre",
+        "tramo": "costa-tropical",
+        "tramoNombre": "Costa Tropical",
+        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20La%20R%C3%A1bita"
       }
     }
   ]

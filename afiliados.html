@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vermar — Afiliados: representa tu zona · Costa Tropical</title>
-<meta name="description" content="Sé representante Vermar en tu zona de costa: 30% recurrente sobre el patrocinio cobrado de los negocios que traigas, sin promesas de ingresos. Instaladores y recomendaciones entre negocios también.">
+<meta name="description" content="Sé representante Vermar en tu zona de costa: 30% recurrente sobre el patrocinio cobrado, sin promesas de ingresos. Zonas libres por playa en la Costa Tropical, empezando por La Herradura, y expansión por tramos a Costa del Sol, Almería y Cádiz.">
 <link rel="canonical" href="https://vermar.onrender.com/afiliados.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vermar — Afiliados: representa tu zona">
@@ -37,6 +37,33 @@
 .steps{counter-reset:step;list-style:none;display:grid;gap:12px}
 .steps li{counter-increment:step;background:#fff;border-radius:16px;padding:16px 16px 16px 58px;position:relative;box-shadow:0 3px 14px #064e6618;font-size:15.5px;line-height:1.5}
 .steps li::before{content:counter(step);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.stretches{display:grid;gap:8px;margin:14px 0}
+@media(min-width:640px){.stretches{grid-template-columns:repeat(3,1fr)}}
+.stretch{background:#fff;border-radius:14px;padding:13px 15px;box-shadow:0 3px 14px #064e6618;border:2px solid transparent}
+.stretch.now{border-color:var(--green)}
+.stretch strong{display:block;font-size:15.5px;color:var(--deep)}
+.stretch .st{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 9px;border-radius:999px;background:#eef4f6;color:var(--mut)}
+.stretch.now .st{background:#e3f6ea;color:#0b6b34}
+.zonefilter{display:grid;gap:10px;margin:14px 0}
+.zonefilter input{font:inherit;font-size:16px;padding:13px 15px;border:2px solid #cfe3ea;border-radius:14px;background:#fff;color:var(--ink);width:100%}
+.zonefilter input:focus{outline:2px solid var(--sea);border-color:var(--sea)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:13.5px;font-weight:700;padding:8px 13px;border-radius:999px;border:2px solid #cfe3ea;background:#fff;color:var(--mut);cursor:pointer}
+.chips button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.zonecount{color:var(--mut);font-size:13.5px}
+.zones{display:grid;gap:10px}
+@media(min-width:640px){.zones{grid-template-columns:1fr 1fr}}
+.zone{background:#fff;border-radius:16px;padding:15px;box-shadow:0 3px 14px #064e6618;display:grid;gap:8px;align-content:start}
+.zone.pilot{border:2px solid var(--green)}
+.zone h4{font-size:17px;color:var(--deep)}
+.zone .town{margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:3px 9px;border-radius:999px;background:#e3f6ea;color:#0b6b34}
+.badge.pilotb{background:var(--sea);color:#fff}
+.badge.taken{background:#fdecec;color:#b3261e}
+.zone .zcta{display:block;text-align:center;background:#25d366;color:#fff;font-weight:800;text-decoration:none;padding:11px;border-radius:12px;font-size:14.5px}
+.zoneempty{background:#fff;border-radius:16px;padding:20px;text-align:center;color:var(--mut);font-size:15px;line-height:1.55;box-shadow:0 3px 14px #064e6618}
+.zoneempty .zcta{display:inline-block;margin-top:12px;background:#25d366;color:#fff;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:12px;font-size:15px}
 </style>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
 </head>
@@ -76,6 +103,18 @@
     <p data-i="exclusivityText">Tu zona se reserva para ti mientras trabajes: periodo de prueba de 60 días con un objetivo mínimo de acuerdos firmados, fijado por escrito según la zona antes de empezar. Si cumples, nadie más vende Vermar en tu tramo de costa. Si no hay resultados, la zona se abre, pero conservas las comisiones de los negocios que ya trajiste mientras sigan pagando.</p>
   </section>
 
+  <section id="zonas">
+    <h3 data-i="zonesTitle">Zonas: elige tu playa</h3>
+    <p class="intro" data-i="zonesText">Empezamos por La Herradura y la Costa Tropical, donde ya están las 23 playas de Vermar, y vamos a abarcar mucha más costa tramo a tramo. Filtra por playa o por tramo y pide tu zona por WhatsApp.</p>
+    <div class="stretches" id="stretches"></div>
+    <div class="zonefilter">
+      <input type="search" id="zoneSearch" autocomplete="off">
+      <div class="chips" id="stretchChips"></div>
+      <p class="zonecount" id="zoneCount"></p>
+    </div>
+    <div class="zones" id="zones"></div>
+  </section>
+
   <section>
     <h3 data-i="otherTitle">Otras dos formas de ganar con Vermar</h3>
     <div class="twocol">
@@ -111,6 +150,10 @@
 </footer>
 
 <script>
+// zonas-afiliados:inicio (generado por generate-ai.js desde app.js, no editar a mano)
+const COAST_STRETCHES = [{"id":"cadiz","status":"proximamente","name":{"es":"Cádiz","en":"Cádiz","de":"Cádiz"}},{"id":"costa-del-sol-occidental","status":"proximamente","name":{"es":"Costa del Sol occidental","en":"Western Costa del Sol","de":"Westliche Costa del Sol"}},{"id":"costa-del-sol-oriental","status":"proximamente","name":{"es":"Costa del Sol oriental","en":"Eastern Costa del Sol","de":"Östliche Costa del Sol"}},{"id":"costa-tropical","status":"en-marcha","name":{"es":"Costa Tropical","en":"Costa Tropical","de":"Costa Tropical"}},{"id":"almeria","status":"proximamente","name":{"es":"Almería","en":"Almería","de":"Almería"}},{"id":"siguientes-tramos","status":"proximamente","name":{"es":"Siguientes tramos","en":"Next stretches","de":"Nächste Abschnitte"}}];
+const BEACH_ZONES = [{"id":"la-herradura","name":"La Herradura","town":"La Herradura","stretch":"costa-tropical","status":"libre","pilot":true},{"id":"el-playazo","name":"El Playazo","town":"Nerja","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"la-torrecilla","name":"La Torrecilla","town":"Nerja","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"calahonda-nerja","name":"Calahonda","town":"Nerja","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"burriana","name":"Burriana","town":"Nerja","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"maro","name":"Maro","town":"Nerja","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"canuelo","name":"Cala del Cañuelo","town":"Nerja","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"cantarrijan","name":"Cantarriján","town":"Almuñécar","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"cotobro","name":"Cotobro","town":"Almuñécar","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"san-cristobal","name":"San Cristóbal","town":"Almuñécar","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"puerta-del-mar","name":"Puerta del Mar","town":"Almuñécar","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"velilla","name":"Velilla","town":"Almuñécar","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"tesorillo","name":"El Tesorillo","town":"Almuñécar","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"la-guardia","name":"La Guardia","town":"Salobreña","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"salobrena","name":"Playa de Salobreña","town":"Salobreña","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"poniente-motril","name":"Poniente","town":"Motril","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"playa-granada","name":"Playa Granada","town":"Motril","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"carchuna","name":"Carchuna","town":"Motril","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"calahonda-granada","name":"Calahonda","town":"Motril","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"castell-de-ferro","name":"Castell de Ferro","town":"Gualchos","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"la-mamola","name":"La Mamola","town":"Polopos","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"melicena","name":"Melicena","town":"Sorvilán","stretch":"costa-tropical","status":"libre","pilot":false},{"id":"la-rabita","name":"La Rábita","town":"Albuñol","stretch":"costa-tropical","status":"libre","pilot":false}];
+// zonas-afiliados:fin
 const WA = "34652238918";
 const T = {
   es: {
@@ -137,6 +180,23 @@ const T = {
     ownership: "El acuerdo con el negocio lo firma siempre Vermar y la cámara es de Vermar. Tú presentas y acompañas; la red no se la lleva nadie.",
     exclusivityTitle: "Exclusividad de zona, condicionada a objetivos",
     exclusivityText: "Tu zona se reserva para ti mientras trabajes: periodo de prueba de 60 días con un objetivo mínimo de acuerdos firmados, fijado por escrito según la zona antes de empezar. Si cumples, nadie más vende Vermar en tu tramo de costa. Si no hay resultados, la zona se abre, pero conservas las comisiones de los negocios que ya trajiste mientras sigan pagando.",
+    zonesTitle: "Zonas: elige tu playa",
+    zonesText: "Empezamos por La Herradura y la Costa Tropical, donde ya están las 23 playas de Vermar, y vamos a abarcar mucha más costa tramo a tramo. Filtra por playa o por tramo y pide tu zona por WhatsApp.",
+    searchPlaceholder: "Busca tu playa o municipio…",
+    searchLabel: "Buscar playa o municipio",
+    allStretches: "Todos los tramos",
+    stretchNow: "En marcha",
+    stretchSoon: "Próximamente",
+    zoneFree: "Zona libre",
+    zoneTaken: "Zona ocupada",
+    zonePilot: "Piloto · empezamos aquí",
+    zoneCta: "Pedir esta zona",
+    zoneMsg: b => `Quiero ser afiliado Vermar en la zona de ${b}`,
+    stretchMsg: s => `Quiero ser afiliado Vermar en el tramo ${s} cuando abra`,
+    zoneCount: n => n === 1 ? "1 zona" : `${n} zonas`,
+    zoneEmptySoon: s => `El tramo ${s} aún no está abierto: todavía no hay playas publicadas ni acuerdos ahí. Déjanos tu interés y serás de los primeros cuando abra.`,
+    zoneEmptySearch: "Ninguna playa coincide con esa búsqueda en este tramo. Prueba con otro nombre o pide tu zona igualmente.",
+    zoneEmptyCta: "Quiero esta zona",
     otherTitle: "Otras dos formas de ganar con Vermar",
     installerTitle: "🔧 Instaladores",
     installerText: "Tarifa fija por instalación verificada, cerrada por escrito antes de la primera: montas la cámara de Vermar, la orientas al plano general de la playa, conectas wifi y luz, y cobras cuando verificamos imagen en directo y foto del montaje.",
@@ -179,6 +239,23 @@ const T = {
     ownership: "The agreement with the business is always signed by Vermar and the camera belongs to Vermar. You introduce and support; nobody takes the network away.",
     exclusivityTitle: "Area exclusivity, conditional on targets",
     exclusivityText: "Your area is reserved for you while you work it: a 60-day trial period with a minimum target of signed agreements, set in writing for your area before you start. If you deliver, nobody else sells Vermar on your stretch of coast. If there are no results, the area opens up, but you keep the commissions from businesses you already brought in while they keep paying.",
+    zonesTitle: "Areas: pick your beach",
+    zonesText: "We start in La Herradura and the Costa Tropical, where Vermar's 23 beaches already are, and we will cover much more coast stretch by stretch. Filter by beach or by stretch and claim your area on WhatsApp.",
+    searchPlaceholder: "Search your beach or town…",
+    searchLabel: "Search beach or town",
+    allStretches: "All stretches",
+    stretchNow: "Underway",
+    stretchSoon: "Coming soon",
+    zoneFree: "Area available",
+    zoneTaken: "Area taken",
+    zonePilot: "Pilot · we start here",
+    zoneCta: "Claim this area",
+    zoneMsg: b => `I want to be a Vermar affiliate in the ${b} area`,
+    stretchMsg: s => `I want to be a Vermar affiliate on the ${s} stretch when it opens`,
+    zoneCount: n => n === 1 ? "1 area" : `${n} areas`,
+    zoneEmptySoon: s => `The ${s} stretch is not open yet: no beaches published and no agreements there so far. Leave us your interest and you will be among the first when it opens.`,
+    zoneEmptySearch: "No beach matches that search on this stretch. Try another name, or claim your area anyway.",
+    zoneEmptyCta: "I want this area",
     otherTitle: "Two more ways to earn with Vermar",
     installerTitle: "🔧 Installers",
     installerText: "A fixed fee per verified installation, agreed in writing before the first one: you mount Vermar's camera, aim it at the wide beach shot, connect wifi and power, and get paid once we verify the live image and a photo of the mount.",
@@ -221,6 +298,23 @@ const T = {
     ownership: "Den Vertrag mit dem Geschäft unterschreibt immer Vermar, und die Kamera gehört Vermar. Sie stellen vor und begleiten; das Netzwerk nimmt niemand mit.",
     exclusivityTitle: "Zonen-Exklusivität, an Ziele gebunden",
     exclusivityText: "Ihre Zone ist für Sie reserviert, solange Sie sie bearbeiten: 60 Tage Probezeit mit einem Mindestziel an unterschriebenen Verträgen, vor dem Start schriftlich für Ihre Zone festgelegt. Wenn Sie liefern, verkauft sonst niemand Vermar an Ihrem Küstenabschnitt. Bleiben Ergebnisse aus, wird die Zone geöffnet, aber Sie behalten die Provisionen der bereits gebrachten Geschäfte, solange diese zahlen.",
+    zonesTitle: "Zonen: Wählen Sie Ihren Strand",
+    zonesText: "Wir fangen in La Herradura und an der Costa Tropical an, wo die 23 Vermar-Strände schon sind, und werden Abschnitt für Abschnitt viel mehr Küste abdecken. Filtern Sie nach Strand oder Abschnitt und sichern Sie sich Ihre Zone per WhatsApp.",
+    searchPlaceholder: "Strand oder Ort suchen…",
+    searchLabel: "Strand oder Ort suchen",
+    allStretches: "Alle Abschnitte",
+    stretchNow: "Läuft",
+    stretchSoon: "Demnächst",
+    zoneFree: "Zone frei",
+    zoneTaken: "Zone vergeben",
+    zonePilot: "Pilot · hier fangen wir an",
+    zoneCta: "Diese Zone sichern",
+    zoneMsg: b => `Ich möchte Vermar-Partner in der Zone ${b} werden`,
+    stretchMsg: s => `Ich möchte Vermar-Partner am Abschnitt ${s} werden, sobald er öffnet`,
+    zoneCount: n => n === 1 ? "1 Zone" : `${n} Zonen`,
+    zoneEmptySoon: s => `Der Abschnitt ${s} ist noch nicht geöffnet: Dort gibt es noch keine veröffentlichten Strände und keine Verträge. Hinterlassen Sie Ihr Interesse, dann sind Sie bei der Öffnung unter den Ersten.`,
+    zoneEmptySearch: "Kein Strand passt zu dieser Suche in diesem Abschnitt. Versuchen Sie einen anderen Namen oder sichern Sie sich Ihre Zone trotzdem.",
+    zoneEmptyCta: "Ich möchte diese Zone",
     otherTitle: "Zwei weitere Wege, mit Vermar zu verdienen",
     installerTitle: "🔧 Installateure",
     installerText: "Fester Betrag pro verifizierter Installation, vor der ersten schriftlich vereinbart: Sie montieren die Vermar-Kamera, richten sie auf die weite Strandansicht aus, schließen WLAN und Strom an und werden bezahlt, sobald wir Live-Bild und Foto der Montage geprüft haben.",
@@ -242,6 +336,63 @@ const T = {
 };
 
 let lang = localStorage.getItem("vermar-lang") || "es";
+let stretchFilter = "all";
+let zoneQuery = "";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Búsqueda sin acentos: «canuelo» encuentra Cala del Cañuelo.
+const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const stretchName = id => {
+  const st = COAST_STRETCHES.find(x => x.id === id);
+  return st ? (st.name[lang] || st.name.es) : id;
+};
+const waUrl = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+
+function renderZones() {
+  const t = T[lang];
+  // Mapa de expansión por tramos, de oeste a este.
+  document.getElementById("stretches").innerHTML = COAST_STRETCHES.map(st => `
+    <div class="stretch${st.status === "en-marcha" ? " now" : ""}">
+      <strong>${esc(st.name[lang] || st.name.es)}</strong>
+      <span class="st">${st.status === "en-marcha" ? t.stretchNow : t.stretchSoon}</span>
+    </div>`).join("");
+  const chips = [{ id: "all", label: t.allStretches },
+    ...COAST_STRETCHES.map(st => ({ id: st.id, label: st.name[lang] || st.name.es }))];
+  document.getElementById("stretchChips").innerHTML = chips.map(c =>
+    `<button data-stretch="${c.id}" class="${stretchFilter === c.id ? "on" : ""}">${esc(c.label)}</button>`).join("");
+  document.querySelectorAll("#stretchChips button").forEach(b => b.onclick = () => {
+    stretchFilter = b.dataset.stretch; renderZones();
+  });
+  const input = document.getElementById("zoneSearch");
+  input.placeholder = t.searchPlaceholder;
+  input.setAttribute("aria-label", t.searchLabel);
+  const q = norm(zoneQuery.trim());
+  const list = BEACH_ZONES.filter(z =>
+    (stretchFilter === "all" || z.stretch === stretchFilter) &&
+    (!q || norm(z.name).includes(q) || norm(z.town).includes(q)));
+  document.getElementById("zoneCount").textContent = t.zoneCount(list.length);
+  const box = document.getElementById("zones");
+  if (!list.length) {
+    const st = COAST_STRETCHES.find(x => x.id === stretchFilter);
+    const soon = st && st.status !== "en-marcha" && !q;
+    box.innerHTML = `<div class="zoneempty">
+      <p>${esc(soon ? t.zoneEmptySoon(stretchName(st.id)) : t.zoneEmptySearch)}</p>
+      <a class="zcta" target="_blank" rel="noopener"
+        href="${waUrl(soon ? t.stretchMsg(stretchName(st.id)) : t.waText)}">${t.zoneEmptyCta}</a>
+    </div>`;
+    return;
+  }
+  box.innerHTML = list.map(z => `
+    <article class="zone${z.pilot ? " pilot" : ""}">
+      <div><h4>${esc(z.name)}</h4><p class="town">${esc(z.town)} · ${esc(stretchName(z.stretch))}</p></div>
+      <div class="badges">
+        <span class="badge${z.status === "libre" ? "" : " taken"}">${z.status === "libre" ? t.zoneFree : t.zoneTaken}</span>
+        ${z.pilot ? `<span class="badge pilotb">${t.zonePilot}</span>` : ""}
+      </div>
+      <a class="zcta" target="_blank" rel="noopener" href="${waUrl(t.zoneMsg(z.name))}">${t.zoneCta}</a>
+    </article>`).join("");
+}
+
 function render() {
   const t = T[lang];
   document.documentElement.lang = lang;
@@ -253,7 +404,11 @@ function render() {
   document.getElementById("does").innerHTML = t.does.map(x => `<li>${x}</li>`).join("");
   document.getElementById("doesnt").innerHTML = t.doesnt.map(x => `<li>${x}</li>`).join("");
   document.getElementById("steps").innerHTML = t.steps.map(x => `<li>${x}</li>`).join("");
+  renderZones();
 }
+document.getElementById("zoneSearch").addEventListener("input", e => {
+  zoneQuery = e.target.value; renderZones();
+});
 document.querySelectorAll(".langs button").forEach(b => b.onclick = () => {
   lang = b.dataset.lang; localStorage.setItem("vermar-lang", lang); render();
 });

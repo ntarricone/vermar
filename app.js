@@ -30,6 +30,39 @@ const BEACHES = [
 const SPONSORS = Object.fromEntries(BEACHES.map(b => [b.id, null]));
 const SPONSOR_WHATSAPP = "34652238918";
 
+// Expansión por tramos de costa, de oeste a este. Solo la Costa Tropical está
+// en marcha, con las 23 playas de BEACHES; el resto es «próximamente», sin
+// playas ni acuerdos inventados: se abren cuando haya representante y acuerdos.
+const COAST_STRETCHES = [
+  { id: "cadiz", status: "proximamente",
+    name: { es: "Cádiz", en: "Cádiz", de: "Cádiz" } },
+  { id: "costa-del-sol-occidental", status: "proximamente",
+    name: { es: "Costa del Sol occidental", en: "Western Costa del Sol", de: "Westliche Costa del Sol" } },
+  { id: "costa-del-sol-oriental", status: "proximamente",
+    name: { es: "Costa del Sol oriental", en: "Eastern Costa del Sol", de: "Östliche Costa del Sol" } },
+  { id: "costa-tropical", status: "en-marcha",
+    name: { es: "Costa Tropical", en: "Costa Tropical", de: "Costa Tropical" } },
+  { id: "almeria", status: "proximamente",
+    name: { es: "Almería", en: "Almería", de: "Almería" } },
+  { id: "siguientes-tramos", status: "proximamente",
+    name: { es: "Siguientes tramos", en: "Next stretches", de: "Nächste Abschnitte" } },
+];
+
+// Zona de afiliado por playa, por slug: "libre" u "ocupada". Todas libres
+// salvo que conste un acuerdo de afiliado firmado; al firmar uno, cambiar aquí.
+const AFFILIATE_ZONES = Object.fromEntries(BEACHES.map(b => [b.id, "libre"]));
+
+// Lista de zonas para afiliados: La Herradura primero (piloto, empezamos ahí)
+// y el resto en el orden de BEACHES. Todas en el tramo Costa Tropical.
+function affiliateZones(beaches = BEACHES, zones = AFFILIATE_ZONES) {
+  const pilot = beaches.filter(b => b.pilot);
+  const rest = beaches.filter(b => !b.pilot);
+  return [...pilot, ...rest].map(b => ({
+    id: b.id, name: b.name, town: b.town, stretch: "costa-tropical",
+    status: zones[b.id] || "libre", pilot: !!b.pilot,
+  }));
+}
+
 // Directo real por playa, por slug. Vacío = sin cámara en vivo (nunca directo falso).
 // Para activar una playa, descomentar su línea con la URL de embed de YouTube:
 // Solo se aceptan embeds de youtube.com / youtube-nocookie.com (ver streamFor).
@@ -62,6 +95,7 @@ const T = {
     sponsorBeachText: b => `La gente mira cómo está ${b} antes de bajar. Tu negocio, justo en ese momento.`,
     sponsorCta: "Quiero patrocinar esta playa", sponsorCard: "Patrocina esta playa",
     sponsorMsg: b => `Hola, quiero patrocinar la playa ${b} en Vermar`,
+    affiliateMsg: b => `Quiero ser afiliado Vermar en la zona de ${b}`,
     sponsoredBy: "Patrocinado por", sponsorVisit: "Ver negocio",
     source: "Datos: Open-Meteo Marine y Weather, actualizados cada hora. El semáforo es orientativo, no sustituye la bandera del socorrista.",
     sunrise: "Amanecer", sunset: "Atardecer", share: "Compartir por WhatsApp",
@@ -85,6 +119,7 @@ const T = {
     sponsorBeachText: b => `People check how ${b} looks before heading down. Your business, right at that moment.`,
     sponsorCta: "I want to sponsor this beach", sponsorCard: "Sponsor this beach",
     sponsorMsg: b => `Hello, I want to sponsor ${b} beach on Vermar`,
+    affiliateMsg: b => `I want to be a Vermar affiliate in the ${b} area`,
     sponsoredBy: "Sponsored by", sponsorVisit: "Visit business",
     source: "Data: Open-Meteo Marine and Weather, updated hourly. The traffic light is guidance only, it does not replace the lifeguard flag.",
     sunrise: "Sunrise", sunset: "Sunset", share: "Share on WhatsApp",
@@ -108,6 +143,7 @@ const T = {
     sponsorBeachText: b => `Die Leute schauen, wie es in ${b} aussieht, bevor sie runtergehen. Ihr Geschäft, genau in diesem Moment.`,
     sponsorCta: "Ich möchte diesen Strand sponsern", sponsorCard: "Diesen Strand sponsern",
     sponsorMsg: b => `Hallo, ich möchte den Strand ${b} auf Vermar sponsern`,
+    affiliateMsg: b => `Ich möchte Vermar-Partner in der Zone ${b} werden`,
     sponsoredBy: "Gesponsert von", sponsorVisit: "Geschäft ansehen",
     source: "Daten: Open-Meteo Marine und Weather, stündlich aktualisiert. Die Ampel ist nur eine Orientierung und ersetzt nicht die Flagge der Rettungsschwimmer.",
     sunrise: "Sonnenaufgang", sunset: "Sonnenuntergang", share: "Per WhatsApp teilen",
@@ -137,6 +173,11 @@ const sponsorFor = (id, sponsors = SPONSORS) => sponsors[id] || null;
 function sponsorWhatsAppUrl(beach, langCode = lang) {
   const t = T[langCode] || T.es;
   return `https://wa.me/${SPONSOR_WHATSAPP}?text=${encodeURIComponent(t.sponsorMsg(beach.name))}`;
+}
+
+function affiliateWhatsAppUrl(beach, langCode = lang) {
+  const t = T[langCode] || T.es;
+  return `https://wa.me/${SPONSOR_WHATSAPP}?text=${encodeURIComponent(t.affiliateMsg(beach.name))}`;
 }
 
 function sponsorTextFor(sponsor, langCode = lang) {
@@ -218,7 +259,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, BEACHES, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, sponsorFor, sponsorWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
+if (typeof module !== "undefined") module.exports = { light, BEACHES, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 

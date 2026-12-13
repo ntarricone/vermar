@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, BEACHES, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, sponsorFor, sponsorWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, BEACHES, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -164,6 +164,56 @@ for (const txt of ["30 %", "propiedad de Vermar", "sin audio", "No competencia",
   "revisarla un abogado", "[ ]", "Exclusividad territorial condicionada",
   "ninguna promesa de ingresos"])
   assert.ok(contrato.includes(txt), "contrato incluye " + txt);
+// Zonas filtrables por playa/tramo: fuente única BEACHES, La Herradura primero,
+// todas libres, expansión próximamente sin playas ni acuerdos inventados.
+assert.deepStrictEqual(COAST_STRETCHES.map(x => x.id),
+  ["cadiz", "costa-del-sol-occidental", "costa-del-sol-oriental", "costa-tropical", "almeria", "siguientes-tramos"]);
+assert.deepStrictEqual(COAST_STRETCHES.filter(x => x.status === "en-marcha").map(x => x.id), ["costa-tropical"]);
+for (const st of COAST_STRETCHES) for (const l of ["es", "en", "de"]) assert.ok(st.name[l], "tramo " + st.id + " " + l);
+assert.deepStrictEqual(Object.keys(AFFILIATE_ZONES).sort(), BEACHES.map(b => b.id).sort());
+assert.ok(Object.values(AFFILIATE_ZONES).every(z => z === "libre"), "todas las zonas libres");
+const zones = affiliateZones();
+assert.strictEqual(zones.length, 23);
+assert.strictEqual(zones[0].id, "la-herradura", "empezamos por La Herradura");
+assert.strictEqual(zones[0].pilot, true);
+assert.deepStrictEqual(zones.map(z => z.id).sort(), BEACHES.map(b => b.id).sort());
+assert.ok(zones.every(z => z.stretch === "costa-tropical" && z.status === "libre"));
+for (const b of BEACHES) {
+  const url = affiliateWhatsAppUrl(b, "es");
+  assert.ok(url.startsWith("https://wa.me/34652238918?text="), url);
+  assert.strictEqual(decodeURIComponent(url.split("?text=")[1]),
+    `Quiero ser afiliado Vermar en la zona de ${b.name}`);
+}
+assert.ok(affiliateWhatsAppUrl(BEACHES[7], "en").includes(encodeURIComponent("I want to be a Vermar affiliate in the La Herradura area")));
+assert.ok(affiliateWhatsAppUrl(BEACHES[7], "de").includes(encodeURIComponent("Ich möchte Vermar-Partner in der Zone La Herradura werden")));
+// La lista generada en afiliados.html coincide con la fuente única.
+const genZones = JSON.parse(afi.match(/const BEACH_ZONES = (\[.*\]);/)[1]);
+assert.deepStrictEqual(genZones, zones);
+const genStretches = JSON.parse(afi.match(/const COAST_STRETCHES = (\[.*\]);/)[1]);
+assert.deepStrictEqual(genStretches, COAST_STRETCHES);
+for (const txt of ["Zonas: elige tu playa", "Areas: pick your beach", "Zonen: Wählen Sie Ihren Strand",
+  "Empezamos por La Herradura", "Busca tu playa o municipio", "Todos los tramos", "En marcha", "Próximamente",
+  "Zona libre", "Piloto · empezamos aquí", "Pedir esta zona",
+  "Quiero ser afiliado Vermar en la zona de", "no hay playas publicadas ni acuerdos",
+  "Coming soon", "Area available", "Claim this area", "Demnächst", "Zone frei", "Diese Zone sichern",
+  'id="zoneSearch"', 'id="stretchChips"', 'id="zones"', "normalize(\"NFD\")"])
+  assert.ok(afi.includes(txt), "afiliados zonas incluye " + txt);
+// playas.json y llms.txt con zonas y expansión.
+assert.strictEqual(playas.afiliados.zonasLibresCostaTropical, 23);
+assert.strictEqual(playas.afiliados.zonasUrl, "https://vermar.onrender.com/afiliados.html#zonas");
+assert.deepStrictEqual(playas.afiliados.expansionPorTramos.map(x => [x.tramo, x.estado]), [
+  ["cadiz", "próximamente"], ["costa-del-sol-occidental", "próximamente"],
+  ["costa-del-sol-oriental", "próximamente"], ["costa-tropical", "en marcha"],
+  ["almeria", "próximamente"], ["siguientes-tramos", "próximamente"]]);
+for (const p of playas.playas) {
+  assert.strictEqual(p.afiliado.zona, "libre");
+  assert.strictEqual(p.afiliado.tramo, "costa-tropical");
+  assert.ok(decodeURIComponent(p.afiliado.whatsapp.split("?text=")[1]).includes(p.nombre));
+}
+for (const txt of ["afiliados.html#zonas", "zona de afiliado libre", "Costa del Sol",
+  "Almería", "Cádiz", "próximamente", "sin playas"])
+  assert.ok(llms.includes(txt), "llms zonas incluye " + txt);
+
 const kit = fs.readFileSync("KIT-AFILIADO.md", "utf8");
 for (const txt of ["Guion de captación", "Checklist del primer acuerdo", "30 %",
   "sin permanencia", "No cobrar nada"])
