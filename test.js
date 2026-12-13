@@ -251,7 +251,7 @@ assert.strictEqual(filterBeaches(BEACHES, { stretch: "almeria" }).length, 0, "tr
 const fakeData = Object.fromEntries(BEACHES.map((b, i) => [b.id, { wave: i / 50, wind: 5 }]));
 assert.deepStrictEqual(bestToday(BEACHES, fakeData), BEACHES.slice(0, 3).map(b => b.id),
   "mejores hoy = menor oleaje en verde, sin ranking inventado");
-for (const txt of ["¿Dónde estás?", "Where are you?", "Wo sind Sie?", "Mejores hoy en tu tramo",
+for (const txt of ["¿Dónde estás?", "Where are you?", "Wo sind Sie?", "Mejores hoy",
   "Más sobre esta playa", "More about this beach", "Mehr über diesen Strand",
   "vermar-stretch", "por confirmar"])
   assert.ok(html.includes(txt), "visitante incluye " + txt);
@@ -316,6 +316,13 @@ const appJs = fs.readFileSync("app.js", "utf8");
 assert.ok(!idx.includes("detailSponsorBanner"), "sin banner en la cabecera");
 assert.ok(appJs.indexOf("${player}") < appJs.indexOf("${banner}"), "banner bajo el vídeo");
 assert.ok(appJs.indexOf("${banner}") < appJs.indexOf("detail-content"), "contenido tras el banner");
+// Volver no se corta: sin la regla antigua que lo ponía absoluto a la derecha.
+assert.ok(!css.includes("#close{position:absolute"), "sin #close absoluto antiguo");
+assert.ok(css.includes(".detail-nav{display:grid"), "cabecera detalle en rejilla sin desborde");
+// Home sin ruido: zona elegida discreta y recordada, filtros tras botón.
+for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zone-current",
+  "stretchChosen", "zonePickerOpen", "filtersOpen", "cambiar"])
+  assert.ok(html.includes(txt) || idx.includes(txt), "home limpia incluye " + txt);
 
 (async () => {
   // Reintentos con backoff: falla dos veces (red y HTTP 503) y a la tercera entra.

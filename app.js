@@ -286,7 +286,7 @@ function filterBeaches(beaches, { query = "", stretch = "costa-tropical", tags =
 const T = {
   es: {
     tagline: "¿Cómo está la playa ahora?",
-    pilot: "📷 Cámaras en instalación · Piloto en La Herradura. De momento, estado del mar con datos reales, sin directo falso.",
+    pilot: "📷 Cámaras en instalación · sin directo falso.",
     loading: "Mirando el mar…", camSoon: "Cámara en instalación", camPilot: "Piloto cámara", camLive: "🔴 En vivo",
     green: "Para bañarse", yellow: "Con cuidado", red: "Mejor no",
     wave: "Oleaje", wind: "Viento", water: "Agua", air: "Aire",
@@ -307,7 +307,7 @@ const T = {
     sponsorLink: "Patrocina tu playa: desde 50 €/mes →",
     affiliateLink: "¿Conoces tu zona? Sé afiliado Vermar: 30% de lo cobrado →",
     detailSponsor: b => `Patrocina ${b} desde 50 €/mes →`,
-    whereAreYou: "¿Dónde estás?", back: "Volver", searchPh: "Buscar playa o pueblo…", bestToday: "Mejores hoy en tu tramo",
+    whereAreYou: "¿Dónde estás?", changeZone: "cambiar", filters: "Filtros", back: "Volver", searchPh: "Buscar playa o pueblo…", bestToday: "Mejores hoy",
     bestNote: "Según el semáforo de ahora mismo, sin ranking inventado.", comingSoon: "Este tramo aún no tiene playas en Vermar. Estamos empezando por la Costa Tropical.",
     noResults: "Ninguna playa encaja con ese filtro.", moreAbout: "Más sobre esta playa", parking: "Aparcamiento",
     access: "Accesibilidad", services: "Servicios", bestMoment: "Mejor momento", toConfirm: "por confirmar",
@@ -321,7 +321,7 @@ const T = {
   },
   en: {
     tagline: "How is the beach right now?",
-    pilot: "📷 Cameras being installed · Pilot in La Herradura. For now, real sea conditions, no fake live feed.",
+    pilot: "📷 Cameras being installed · no fake live feed.",
     loading: "Checking the sea…", camSoon: "Camera coming", camPilot: "Camera pilot", camLive: "🔴 Live",
     green: "Good for a swim", yellow: "Take care", red: "Better not",
     wave: "Waves", wind: "Wind", water: "Water", air: "Air",
@@ -342,7 +342,7 @@ const T = {
     sponsorLink: "Sponsor your beach: from €50/month →",
     affiliateLink: "Know your area? Be a Vermar affiliate: 30% of what is collected →",
     detailSponsor: b => `Sponsor ${b} from €50/month →`,
-    whereAreYou: "Where are you?", back: "Back", searchPh: "Search beach or town…", bestToday: "Best today in your stretch",
+    whereAreYou: "Where are you?", changeZone: "change", filters: "Filters", back: "Back", searchPh: "Search beach or town…", bestToday: "Best today",
     bestNote: "By the current traffic light, no invented ranking.", comingSoon: "This stretch has no beaches on Vermar yet. We are starting with the Costa Tropical.",
     noResults: "No beach matches that filter.", moreAbout: "More about this beach", parking: "Parking",
     access: "Accessibility", services: "Services", bestMoment: "Best moment", toConfirm: "to confirm",
@@ -356,7 +356,7 @@ const T = {
   },
   de: {
     tagline: "Wie ist der Strand gerade?",
-    pilot: "📷 Kameras in Installation · Pilot in La Herradura. Vorerst echte Meeresdaten, kein falscher Livestream.",
+    pilot: "📷 Kameras in Installation · kein falscher Livestream.",
     loading: "Wir schauen aufs Meer…", camSoon: "Kamera kommt", camPilot: "Kamera-Pilot", camLive: "🔴 Live",
     green: "Gut zum Baden", yellow: "Vorsicht", red: "Lieber nicht",
     wave: "Wellen", wind: "Wind", water: "Wasser", air: "Luft",
@@ -377,7 +377,7 @@ const T = {
     sponsorLink: "Sponsern Sie Ihren Strand: ab 50 €/Monat →",
     affiliateLink: "Kennen Sie Ihre Zone? Vermar-Partner werden: 30 % vom Eingezogenen →",
     detailSponsor: b => `${b} sponsern ab 50 €/Monat →`,
-    whereAreYou: "Wo sind Sie?", back: "Zurück", searchPh: "Strand oder Ort suchen…", bestToday: "Heute am besten in Ihrem Abschnitt",
+    whereAreYou: "Wo sind Sie?", changeZone: "ändern", filters: "Filter", back: "Zurück", searchPh: "Strand oder Ort suchen…", bestToday: "Heute am besten",
     bestNote: "Nach der aktuellen Ampel, kein erfundenes Ranking.", comingSoon: "Dieser Abschnitt hat noch keine Strände auf Vermar. Wir starten mit der Costa Tropical.",
     noResults: "Kein Strand passt zu diesem Filter.", moreAbout: "Mehr über diesen Strand", parking: "Parken",
     access: "Barrierefreiheit", services: "Service", bestMoment: "Bester Moment", toConfirm: "zu bestätigen",
@@ -391,7 +391,10 @@ const T = {
   },
 };
 
+let stretchChosen = typeof localStorage !== "undefined" && !!localStorage.getItem("vermar-stretch");
 let stretch = (typeof localStorage !== "undefined" && localStorage.getItem("vermar-stretch")) || "costa-tropical";
+let zonePickerOpen = !stretchChosen;
+let filtersOpen = false;
 let query = ""; const activeTags = new Set();
 let lang = (typeof localStorage !== "undefined" && localStorage.getItem("vermar-lang")) || "es";
 let openDetailId = null;
@@ -569,16 +572,28 @@ function render() {
 
   // Selector de tramo explícito y humano, recuerda la elección. Sin geolocalización.
   const stretchName = st => (st.name && (st.name[lang] || st.name.es)) || st.id;
-  document.getElementById("whereLabel").textContent = t.whereAreYou;
-  document.getElementById("stretchRow").innerHTML = COAST_STRETCHES
-    .filter(st => st.id !== "siguientes-tramos")
-    .map(st => `<button class="chip${st.id === stretch ? " on" : ""}" data-stretch="${st.id}">${esc(stretchName(st))}${st.status !== "en-marcha" ? " ·" : ""}</button>`).join("");
+  const currentStretch = COAST_STRETCHES.find(st => st.id === stretch);
+  document.getElementById("zoneBar").innerHTML = zonePickerOpen
+    ? `<p class="where">${t.whereAreYou}</p><div class="chiprow">${COAST_STRETCHES
+        .filter(st => st.id !== "siguientes-tramos")
+        .map(st => `<button class="chip${st.id === stretch ? " on" : ""}" data-stretch="${st.id}">${esc(stretchName(st))}</button>`).join("")}</div>`
+    : `<button class="zone-current" id="zoneCurrent">📍 ${esc(stretchName(currentStretch))} · <span>${t.changeZone}</span></button>`;
   document.querySelectorAll("[data-stretch]").forEach(c => c.onclick = () => {
-    stretch = c.dataset.stretch; localStorage.setItem("vermar-stretch", stretch); render();
+    stretch = c.dataset.stretch; stretchChosen = true; zonePickerOpen = false;
+    localStorage.setItem("vermar-stretch", stretch); render();
   });
+  const zoneCurrent = document.getElementById("zoneCurrent");
+  if (zoneCurrent) zoneCurrent.onclick = () => { zonePickerOpen = true; render(); };
   const search = document.getElementById("search");
   search.placeholder = t.searchPh; if (search.value !== query) search.value = query;
-  document.getElementById("tagRow").innerHTML = Object.keys(t.tags)
+  const filtersBtn = document.getElementById("filtersBtn");
+  filtersBtn.textContent = `${t.filters}${activeTags.size ? ` (${activeTags.size})` : ""} ${filtersOpen ? "▴" : "▾"}`;
+  filtersBtn.setAttribute("aria-expanded", String(filtersOpen));
+  filtersBtn.classList.toggle("on", activeTags.size > 0);
+  filtersBtn.onclick = () => { filtersOpen = !filtersOpen; render(); };
+  const tagRow = document.getElementById("tagRow");
+  tagRow.hidden = !filtersOpen;
+  tagRow.innerHTML = Object.keys(t.tags)
     .map(tag => `<button class="chip small${activeTags.has(tag) ? " on" : ""}" data-tag="${tag}">${t.tags[tag]}</button>`).join("");
   document.querySelectorAll("[data-tag]").forEach(c => c.onclick = () => {
     activeTags.has(c.dataset.tag) ? activeTags.delete(c.dataset.tag) : activeTags.add(c.dataset.tag); render();
@@ -593,7 +608,7 @@ function render() {
   const visible = filterBeaches(BEACHES, { query, stretch, tags: [...activeTags] });
   const best = bestToday(visible, data);
   document.getElementById("bestBox").innerHTML = best.length ? `
-    <div class="best"><strong>⭐ ${t.bestToday}</strong><span>${t.bestNote}</span>
+    <div class="best" title="${t.bestNote}"><strong>⭐ ${t.bestToday}</strong>
     <div class="bestrow">${best.map(id => { const b = BEACHES.find(x => x.id === id), d = data[id];
       return `<button class="bestchip" data-best="${id}"><span class="dot ${light(d.wave, d.wind)}"></span>${esc(b.name)} · ${fmt(d.wave, 2)} m</button>`; }).join("")}</div></div>` : "";
   document.querySelectorAll("[data-best]").forEach(c => c.onclick = () => openDetail(c.dataset.best));

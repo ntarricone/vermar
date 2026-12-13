@@ -461,13 +461,15 @@
   </nav>
 </header>
 
-<p class="pilot" id="pilot">📷 Cámaras en instalación · Piloto en La Herradura. De momento, estado del mar con datos reales, sin directo falso.</p>
+<p class="pilot" id="pilot">📷 Cámaras en instalación · sin directo falso.</p>
 
 <section class="controls" aria-label="Buscar playas">
-  <p class="where" id="whereLabel">¿Dónde estás?</p>
-  <div class="chiprow" id="stretchRow"></div>
-  <input id="search" type="search" placeholder="Buscar playa o pueblo…" autocomplete="off">
-  <div class="chiprow" id="tagRow"></div>
+  <div id="zoneBar"></div>
+  <div class="searchrow">
+    <input id="search" type="search" placeholder="Buscar playa o pueblo…" autocomplete="off">
+    <button id="filtersBtn" class="chip" aria-expanded="false">Filtros</button>
+  </div>
+  <div class="chiprow" id="tagRow" hidden></div>
   <div id="bestBox"></div>
 </section>
 
