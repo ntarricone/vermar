@@ -53,3 +53,5 @@ footer a{color:var(--sea);font-weight:700}
 .bigmetrics span{color:var(--mut);font-size:12.5px}
 .share{display:block;text-align:center;background:#25d366;color:#fff;font-weight:800;text-decoration:none;padding:15px;border-radius:14px;font-size:16px}
 .verdict{font-size:16px;margin-top:6px}
+
+#detail[hidden]{display:none!important}
