@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, BEACHES } = require("./app.js");
+const { light, BEACHES, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -12,4 +12,46 @@ assert.ok(!html.includes("jfKfPfyJRdk"), "no lo-fi fake live");
 assert.ok(html.includes("sin directo falso"));
 assert.ok(html.includes("gnpt-solutions.onrender.com"));
 assert.ok(html.includes("wa.me"));
-console.log("vermar tests OK");
+
+(async () => {
+  // Reintentos con backoff: falla dos veces (red y HTTP 503) y a la tercera entra.
+  let calls = 0; const delays = [];
+  const flaky = async () => {
+    calls++;
+    if (calls === 1) throw new Error("network down");
+    if (calls === 2) return { ok: false, status: 503, json: async () => ({}) };
+    return { ok: true, status: 200, json: async () => ({ hola: "mar" }) };
+  };
+  const out = await fetchJson("https://example.invalid", {
+    fetchImpl: flaky, sleepImpl: async ms => delays.push(ms), baseDelay: 100,
+  });
+  assert.deepStrictEqual(out, { hola: "mar" });
+  assert.strictEqual(calls, 3);
+  assert.strictEqual(delays.length, 2);
+  assert.ok(delays[1] > delays[0], "backoff creciente");
+
+  // Si todo falla, agota reintentos y lanza (la UI cae a caché).
+  let calls2 = 0;
+  await assert.rejects(fetchJson("https://example.invalid", {
+    fetchImpl: async () => { calls2++; throw new Error("down"); },
+    sleepImpl: async () => {}, retries: 2,
+  }));
+  assert.strictEqual(calls2, 3);
+
+  // fetchBeach valida payload: sin oleaje no hay semáforo, se trata como fallo.
+  const empty = async () => ({ ok: true, status: 200, json: async () => ({ current: {}, daily: {} }) });
+  await assert.rejects(fetchBeach(BEACHES[0], { fetchImpl: empty, sleepImpl: async () => {}, retries: 0 }));
+
+  // Caché: guardar última lectura buena y recuperarla con su hora; basura se descarta.
+  const store = { v: null, getItem() { return this.v; }, setItem(k, v) { this.v = v; } };
+  const good = { wave: 0.2, wind: 8, water: 16.6, air: 19, time: "2026-12-13T13:00", sunrise: "08:10", sunset: "17:55" };
+  saveCache(store, { "la-herradura": good, rota: { wave: "x" } });
+  const loaded = loadCache(store);
+  assert.ok(loaded.savedAt, "caché con hora de guardado");
+  assert.deepStrictEqual(loaded.data["la-herradura"], good);
+  assert.strictEqual(loaded.data.rota, undefined, "entradas inválidas fuera");
+  store.v = "{no-json";
+  assert.strictEqual(loadCache(store), null);
+
+  console.log("vermar tests OK");
+})().catch(e => { console.error(e); process.exit(1); });

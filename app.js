@@ -21,6 +21,7 @@ const T = {
     verdict: { green: "Mar tranquilo. Buen momento para bajar.", yellow: "Hay algo de mar o viento. Baño con cuidado.", red: "Mar movido. Hoy mejor paseo y chiringuito." },
     shareText: (b, s) => `🌊 ${b}: ${s}. Mira cómo está la playa ahora en Vermar`,
     error: "No pudimos mirar el mar ahora. Prueba en unos minutos.",
+    cached: "Última lectura guardada",
   },
   en: {
     tagline: "How is the beach right now?",
@@ -35,6 +36,7 @@ const T = {
     verdict: { green: "Calm sea. Good time to go down.", yellow: "Some waves or wind. Swim with care.", red: "Rough sea. Today: a walk and the beach bar." },
     shareText: (b, s) => `🌊 ${b}: ${s}. See how the beach looks right now on Vermar`,
     error: "We could not check the sea right now. Try again in a few minutes.",
+    cached: "Last saved reading",
   },
   de: {
     tagline: "Wie ist der Strand gerade?",
@@ -49,35 +51,92 @@ const T = {
     verdict: { green: "Ruhiges Meer. Gute Zeit, um runterzugehen.", yellow: "Etwas Wellengang oder Wind. Vorsichtig baden.", red: "Bewegtes Meer. Heute lieber Spaziergang und Strandbar." },
     shareText: (b, s) => `🌊 ${b}: ${s}. Schau dir an, wie der Strand gerade ist, auf Vermar`,
     error: "Wir konnten das Meer gerade nicht prüfen. Bitte in ein paar Minuten erneut versuchen.",
+    cached: "Letzte gespeicherte Messung",
   },
 };
 
 let lang = (typeof localStorage !== "undefined" && localStorage.getItem("vermar-lang")) || "es";
 let data = {};
+const staleIds = new Set(); // playas que se ven desde caché, aún sin refrescar
+const CACHE_KEY = "vermar-cache-v1";
 
 function light(wave, wind) {
   if (wave < 0.5 && wind < 20) return "green";
   if (wave < 1.0 && wind < 35) return "yellow";
   return "red";
 }
-if (typeof module !== "undefined") module.exports = { light, BEACHES };
 
-async function fetchBeach(b) {
-  const [marine, weather] = await Promise.all([
-    fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${b.lat}&longitude=${b.lon}&current=wave_height,wave_period,sea_surface_temperature&timezone=Europe%2FMadrid`).then(r => r.json()),
-    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${b.lat}&longitude=${b.lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,weather_code&daily=sunrise,sunset&timezone=Europe%2FMadrid`).then(r => r.json()),
-  ]);
-  return {
-    wave: marine.current.wave_height,
-    period: marine.current.wave_period,
-    water: marine.current.sea_surface_temperature,
-    air: weather.current.temperature_2m,
-    wind: weather.current.wind_speed_10m,
-    time: marine.current.time,
-    sunrise: weather.daily.sunrise[0].slice(11, 16),
-    sunset: weather.daily.sunset[0].slice(11, 16),
-  };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// GET JSON con timeout y reintentos con backoff exponencial + jitter.
+// Open-Meteo a veces corta o tarda; un solo intento dejaba la pantalla en error.
+async function fetchJson(url, opts = {}) {
+  const fetchImpl = opts.fetchImpl || fetch;
+  const sleepImpl = opts.sleepImpl || sleep;
+  const retries = opts.retries ?? 3;
+  const baseDelay = opts.baseDelay ?? 600;
+  const timeout = opts.timeout ?? 8000;
+  let lastErr;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), timeout) : null;
+      try {
+        const r = await fetchImpl(url, ctrl ? { signal: ctrl.signal } : undefined);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return await r.json();
+      } finally { if (timer) clearTimeout(timer); }
+    } catch (e) {
+      lastErr = e;
+      if (attempt < retries) await sleepImpl(baseDelay * 2 ** attempt + Math.random() * 250);
+    }
+  }
+  throw lastErr;
 }
+
+async function fetchBeach(b, opts = {}) {
+  const [marine, weather] = await Promise.all([
+    fetchJson(`https://marine-api.open-meteo.com/v1/marine?latitude=${b.lat}&longitude=${b.lon}&current=wave_height,wave_period,sea_surface_temperature&timezone=Europe%2FMadrid`, opts),
+    fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${b.lat}&longitude=${b.lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,weather_code&daily=sunrise,sunset&timezone=Europe%2FMadrid`, opts),
+  ]);
+  const d = {
+    wave: marine?.current?.wave_height,
+    period: marine?.current?.wave_period,
+    water: marine?.current?.sea_surface_temperature,
+    air: weather?.current?.temperature_2m,
+    wind: weather?.current?.wind_speed_10m,
+    time: marine?.current?.time,
+    sunrise: weather?.daily?.sunrise?.[0]?.slice(11, 16),
+    sunset: weather?.daily?.sunset?.[0]?.slice(11, 16),
+  };
+  // Sin oleaje/viento/hora no hay semáforo fiable: se trata como fallo y manda la caché.
+  if (!Number.isFinite(d.wave) || !Number.isFinite(d.wind) || !d.time) throw new Error("datos incompletos");
+  return d;
+}
+
+// Caché de la última lectura buena, con su hora, para pintar el semáforo sin red.
+function loadCache(storage) {
+  try {
+    const raw = storage && storage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || !parsed.data) return null;
+    const clean = {};
+    for (const b of BEACHES) {
+      const d = parsed.data[b.id];
+      if (d && Number.isFinite(d.wave) && Number.isFinite(d.wind) && d.time) clean[b.id] = d;
+    }
+    return Object.keys(clean).length ? { savedAt: parsed.savedAt || null, data: clean } : null;
+  } catch { return null; }
+}
+
+function saveCache(storage, beachData) {
+  try {
+    if (storage) storage.setItem(CACHE_KEY, JSON.stringify({ savedAt: new Date().toISOString(), data: beachData }));
+  } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
+}
+
+if (typeof module !== "undefined") module.exports = { light, BEACHES, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -104,7 +163,7 @@ function render() {
           <div><b>${fmt(d.water)}°</b><span>${t.water}</span></div>
           <div><b>${fmt(d.air)}°</b><span>${t.air}</span></div>
         </div>
-        <p class="updated">${t.updated} ${d.time.slice(11, 16)}</p>
+        <p class="updated">${staleIds.has(b.id) ? `${t.cached} · ` : ""}${t.updated} ${d.time.slice(11, 16)}</p>
       </div></button>`;
   }).join("");
   grid.querySelectorAll(".card").forEach(c => c.onclick = () => openDetail(c.dataset.id));
@@ -116,7 +175,7 @@ function openDetail(id) {
   const share = encodeURIComponent(t.shareText(b.name, t[l]) + " " + location.href);
   document.getElementById("detailBody").innerHTML = `
     <div class="scene"><span class="cam">📷 ${b.pilot ? t.camPilot : t.camSoon}</span></div>
-    <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town} · ${t.updated} ${d.time.slice(11, 16)}</p></div>
+    <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town} · ${staleIds.has(b.id) ? `${t.cached} · ` : ""}${t.updated} ${d.time.slice(11, 16)}</p></div>
     <span class="light ${l}"><span class="dot"></span>${t[l]}</span></div>
     <p class="verdict">${t.verdict[l]}</p>
     <div class="bigmetrics">
@@ -139,8 +198,24 @@ if (typeof document !== "undefined") {
   document.getElementById("detail").addEventListener("click", e => {
     if (e.target.id === "detail") e.target.hidden = true;
   });
+  // 1) Pintar ya con la última lectura buena si existe: semáforo visible sin esperar a la red.
+  const cached = loadCache(localStorage);
+  if (cached) { data = cached.data; for (const id of Object.keys(data)) staleIds.add(id); }
   render();
-  Promise.all(BEACHES.map(async b => { data[b.id] = await fetchBeach(b); }))
-    .then(render)
-    .catch(() => { document.getElementById("grid").innerHTML = `<p class="loading">${T[lang].error}</p>`; });
+  // 2) Refrescar playa a playa: un fallo no tumba al resto ni borra la caché de esa playa.
+  let fresh = 0;
+  Promise.all(BEACHES.map(async b => {
+    try {
+      data[b.id] = await fetchBeach(b);
+      staleIds.delete(b.id);
+      fresh++;
+      saveCache(localStorage, data);
+      render();
+    } catch { /* se queda la lectura en caché de esta playa, si la había */ }
+  })).then(() => {
+    if (fresh > 0) render();
+    else if (!Object.keys(data).length)
+      document.getElementById("grid").innerHTML = `<p class="loading">${T[lang].error}</p>`;
+    // Si todo falló pero hay caché, el semáforo en caché se queda con su hora y etiqueta.
+  });
 }
