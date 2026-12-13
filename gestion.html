@@ -36,6 +36,8 @@ select,input{width:100%;padding:12px;border:1px solid var(--line);border-radius:
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .note{font-size:13px;color:var(--muted);line-height:1.5}
 footer{padding:0 16px 32px;max-width:980px;margin:0 auto;color:var(--muted);font-size:13px}
+.banner-prev{aspect-ratio:16/9;border:1px dashed var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#dcefe8,#f4f7f5);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center;padding:12px}
+.banner-prev img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 @media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}.filters{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -78,7 +80,7 @@ footer{padding:0 16px 32px;max-width:980px;margin:0 auto;color:var(--muted);font
 
 <section id="leads">
   <h2>Leads WhatsApp — siempre por Nahuel</h2>
-  <p class="note">El visitante escribe a Vermar. Nahuel deriva al chiringuito y el registro queda aquí. Botón directo al negocio solo en nivel premium y con clics contados.</p>
+  <p class="note">El visitante escribe a Vermar. Nahuel deriva al chiringuito y el registro queda aquí. Botón directo al negocio solo en nivel premium y con clics contados. Flujo automático diseñado en DERIVACION-WHATSAPP.md (Pally puente, WhatsApp Business API producción), sin mensajes reales en demo.</p>
   <div id="leadList"></div>
 </section>
 
@@ -149,6 +151,13 @@ footer{padding:0 16px 32px;max-width:980px;margin:0 auto;color:var(--muted);font
       <label class="sub">Horario</label><input id="bizInfoHours" value="12:00–23:00">
       <div class="actions"><button class="btn" onclick="bizSaveInfo()">Guardar info</button></div>
       <p class="sub" id="bizInfoMsg"></p></div>
+    <div class="card"><h3>Mi foto / banner</h3>
+      <p class="sub">Así se verá en tu playa (16:9, recorte seguro centrado: deja lo importante en el centro). Horizontal, mínimo 1200×675 recomendado, máximo 8 MB.</p>
+      <div class="banner-prev" id="bizBannerPrev"><span>Sin foto todavía · sube una imagen de tu local o terraza</span></div>
+      <label class="sub" for="bizBannerFile">Elegir imagen</label>
+      <input id="bizBannerFile" type="file" accept="image/jpeg,image/png,image/webp">
+      <div class="actions"><button class="btn" id="bizBannerSend" onclick="bizSendBanner()" disabled>Enviar a revisión</button></div>
+      <p class="sub" id="bizBannerMsg">Demo: la imagen solo se previsualiza en tu navegador, no se guarda ningún archivo en el servidor.</p></div>
     <div class="card"><h3>Reportar incidencia</h3>
       <select id="bizIncType"><option>Cámara caída o imagen mala</option><option>Local cerrado hoy</option><option>Horario especial</option><option>Otro</option></select>
       <input id="bizIncText" placeholder="Cuéntanos qué pasa…" style="margin-top:8px">
@@ -227,6 +236,24 @@ function bizExit(){$("#bizPanel").hidden=true;$("#bizLogin").hidden=false;}
 function bizSaveWa(){$("#bizWaMsg").textContent="✓ Guardado (demo): Nahuel derivará a "+$("#bizWa").value+". El visitante sigue cayendo en Nahuel.";}
 function bizSaveInfo(){$("#bizInfoMsg").textContent="✓ Info guardada (demo), pendiente de revisión de Nahuel antes de publicarse.";}
 function bizReport(){incidents.unshift({id:Date.now(),beach:BIZ[Number($("#bizSel").value)].beach,what:$("#bizIncType").value+": "+($("#bizIncText").value||"sin detalle"),prio:"media",status:"abierta"});renderInc();$("#bizIncMsg").textContent="✓ Incidencia enviada a Nahuel y registrada en Incidencias (demo).";}
+
+let bizBannerUrl=null;
+$("#bizBannerFile").addEventListener("change",e=>{
+ const f=e.target.files[0],msg=$("#bizBannerMsg"),btn=$("#bizBannerSend");
+ btn.disabled=true;
+ if(!f)return;
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type)){msg.textContent="⚠ Formato no válido: usa JPG, PNG o WebP.";return;}
+ if(f.size>8*1024*1024){msg.textContent="⚠ Imagen demasiado grande: máximo 8 MB.";return;}
+ if(bizBannerUrl)URL.revokeObjectURL(bizBannerUrl);
+ bizBannerUrl=URL.createObjectURL(f);
+ const img=new Image();
+ img.onload=()=>{const warn=img.naturalWidth<1200||img.naturalHeight<675?" Ojo: es pequeña ("+img.naturalWidth+"×"+img.naturalHeight+"), puede verse borrosa.":"";
+  $("#bizBannerPrev").innerHTML="";const el=document.createElement("img");el.src=bizBannerUrl;el.alt="Vista previa de tu banner";$("#bizBannerPrev").appendChild(el);
+  btn.disabled=false;msg.textContent="Vista previa lista con recorte seguro centrado."+warn+" Demo: no se guarda ningún archivo en el servidor.";};
+ img.onerror=()=>{msg.textContent="⚠ No se pudo leer esa imagen.";};
+ img.src=bizBannerUrl;
+});
+function bizSendBanner(){$("#bizBannerSend").disabled=true;$("#bizBannerMsg").innerHTML='<span class="badge warn">⏳ Pendiente de revisión de Nahuel</span> Tu foto no se publica hasta que Nahuel la apruebe. Demo: ningún archivo salió de tu navegador.';}
 renderBeaches();renderLeads();renderInc();
 const h=location.hash.replace("#","");if(h&&document.getElementById(h))go(h);
 </script>

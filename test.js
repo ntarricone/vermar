@@ -431,7 +431,17 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   assert.ok(appSrc.includes("/api/unsubscribe") && appSrc.includes("await sub.unsubscribe()"), "baja en backend y navegador");
   assert.ok(fs.existsSync("ALERTAS.md"), "ALERTAS.md existe");
 
+  // Acceso negocios discreto en el pie público, a Mi negocio del backoffice.
+  assert.ok(indexSrc.includes('id="bizLink"') && indexSrc.includes('href="gestion.html#negocio"'), "enlace Acceso negocios en el pie");
+  assert.strictEqual(T.es.bizLink, "Acceso negocios");
+  assert.strictEqual(T.en.bizLink, "Business access");
+  assert.strictEqual(T.de.bizLink, "Zugang für Betriebe");
+
   const gest = fs.readFileSync("gestion.html", "utf8");
+  for (const txt of ["Mi foto / banner", "recorte seguro", "Pendiente de revisión de Nahuel",
+    "no se guarda ningún archivo en el servidor", 'accept="image/jpeg,image/png,image/webp"',
+    "URL.createObjectURL", "object-fit:cover"])
+    assert.ok(gest.includes(txt), "gestion banner incluye " + txt);
   for (const txt of ["DEMO", "datos de ejemplo", "siempre cae en Nahuel", "nunca directo al chiringuito",
     "Playas y cámaras", "Leads WhatsApp", "Incidencias", "Afiliados", "Alertas push",
     "Derivar al chiringuito", "Sin datos reales de clientes", "noindex", "solo Nahuel", "Visitas por playa",

@@ -327,7 +327,7 @@ const T = {
     alertError: "No pudimos activar las alertas. Prueba en unos minutos.",
     alertUnsupported: "Este navegador no admite notificaciones push.",
     alertIos: "En iPhone: añade Vermar a la pantalla de inicio y abre la app para activar alertas.",
-    alertLink: "🔔 Alertas", alertClose: "Cerrar",
+    alertLink: "🔔 Alertas", bizLink: "Acceso negocios", alertClose: "Cerrar",
     alertSubscribedTitle: "Alertas activadas",
     alertSubscribedText: (sport, place) => `Te avisamos cuando el mar esté brutal para ${sport} en ${place}, máximo una al día. Puedes darlas de baja cuando quieras.`,
     alertOffDone: "Alertas desactivadas. Ya no te avisaremos.",
@@ -377,7 +377,7 @@ const T = {
     alertError: "We could not turn on alerts. Try again in a few minutes.",
     alertUnsupported: "This browser does not support push notifications.",
     alertIos: "On iPhone: add Vermar to your home screen and open the app to turn on alerts.",
-    alertLink: "🔔 Alerts", alertClose: "Close",
+    alertLink: "🔔 Alerts", bizLink: "Business access", alertClose: "Close",
     alertSubscribedTitle: "Alerts on",
     alertSubscribedText: (sport, place) => `We tell you when the sea is epic for ${sport} at ${place}, at most once a day. You can turn them off whenever you want.`,
     alertOffDone: "Alerts off. We will not notify you anymore.",
@@ -427,7 +427,7 @@ const T = {
     alertError: "Alerts konnten nicht aktiviert werden. Bitte in ein paar Minuten erneut versuchen.",
     alertUnsupported: "Dieser Browser unterstützt keine Push-Benachrichtigungen.",
     alertIos: "Auf dem iPhone: Vermar zum Home-Bildschirm hinzufügen und die App öffnen, um Alerts zu aktivieren.",
-    alertLink: "🔔 Alerts", alertClose: "Schließen",
+    alertLink: "🔔 Alerts", bizLink: "Zugang für Betriebe", alertClose: "Schließen",
     alertSubscribedTitle: "Alerts aktiviert",
     alertSubscribedText: (sport, place) => `Wir melden uns, wenn das Meer für ${sport} in ${place} brutal ist, höchstens einmal pro Tag. Sie können die Alerts jederzeit deaktivieren.`,
     alertOffDone: "Alerts deaktiviert. Wir melden uns nicht mehr.",
@@ -679,7 +679,7 @@ const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang ===
 function render() {
   const t = T[lang];
   document.documentElement.lang = lang;
-  for (const [id, key] of [["tagline","tagline"],["pilot","pilot"],["demoTag","demoTag"],["sponsorTitle","sponsorTitle"],["sponsorText","sponsorText"],["source","source"],["sponsorLink","sponsorLink"],["affiliateLink","affiliateLink"],["alertsLink","alertLink"]])
+  for (const [id, key] of [["tagline","tagline"],["pilot","pilot"],["demoTag","demoTag"],["sponsorTitle","sponsorTitle"],["sponsorText","sponsorText"],["source","source"],["sponsorLink","sponsorLink"],["affiliateLink","affiliateLink"],["alertsLink","alertLink"],["bizLink","bizLink"]])
     document.getElementById(id).textContent = t[key];
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
   const alertsLink = document.getElementById("alertsLink");
