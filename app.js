@@ -327,6 +327,11 @@ const T = {
     alertError: "No pudimos activar las alertas. Prueba en unos minutos.",
     alertUnsupported: "Este navegador no admite notificaciones push.",
     alertIos: "En iPhone: añade Vermar a la pantalla de inicio y abre la app para activar alertas.",
+    alertLink: "🔔 Alertas", alertClose: "Cerrar",
+    alertSubscribedTitle: "Alertas activadas",
+    alertSubscribedText: (sport, place) => `Te avisamos cuando el mar esté brutal para ${sport} en ${place}, máximo una al día. Puedes darlas de baja cuando quieras.`,
+    alertOffDone: "Alertas desactivadas. Ya no te avisaremos.",
+    alertOffError: "No pudimos desactivarlas. Prueba en unos minutos.",
     sports: { windsurf:"windsurf", kitesurf:"kitesurf", surf:"surf", sup:"SUP", buceo:"buceo" },
   },
   en: {
@@ -372,6 +377,11 @@ const T = {
     alertError: "We could not turn on alerts. Try again in a few minutes.",
     alertUnsupported: "This browser does not support push notifications.",
     alertIos: "On iPhone: add Vermar to your home screen and open the app to turn on alerts.",
+    alertLink: "🔔 Alerts", alertClose: "Close",
+    alertSubscribedTitle: "Alerts on",
+    alertSubscribedText: (sport, place) => `We tell you when the sea is epic for ${sport} at ${place}, at most once a day. You can turn them off whenever you want.`,
+    alertOffDone: "Alerts off. We will not notify you anymore.",
+    alertOffError: "We could not turn them off. Try again in a few minutes.",
     sports: { windsurf:"windsurfing", kitesurf:"kitesurfing", surf:"surfing", sup:"SUP", buceo:"diving" },
   },
   de: {
@@ -417,6 +427,11 @@ const T = {
     alertError: "Alerts konnten nicht aktiviert werden. Bitte in ein paar Minuten erneut versuchen.",
     alertUnsupported: "Dieser Browser unterstützt keine Push-Benachrichtigungen.",
     alertIos: "Auf dem iPhone: Vermar zum Home-Bildschirm hinzufügen und die App öffnen, um Alerts zu aktivieren.",
+    alertLink: "🔔 Alerts", alertClose: "Schließen",
+    alertSubscribedTitle: "Alerts aktiviert",
+    alertSubscribedText: (sport, place) => `Wir melden uns, wenn das Meer für ${sport} in ${place} brutal ist, höchstens einmal pro Tag. Sie können die Alerts jederzeit deaktivieren.`,
+    alertOffDone: "Alerts deaktiviert. Wir melden uns nicht mehr.",
+    alertOffError: "Wir konnten die Alerts nicht deaktivieren. Bitte in ein paar Minuten erneut versuchen.",
     sports: { windsurf:"Windsurfen", kitesurf:"Kitesurfen", surf:"Surfen", sup:"SUP", buceo:"Tauchen" },
   },
 };
@@ -540,6 +555,13 @@ async function unsubscribePush() {
     await sub.unsubscribe();
   }
 }
+async function currentPushSubscription() {
+  if (!pushSupported()) return null;
+  try {
+    const reg = await navigator.serviceWorker.getRegistration("sw.js");
+    return reg ? await reg.pushManager.getSubscription() : null;
+  } catch { return null; }
+}
 function loadAlertPref(storage) {
   try {
     const raw = storage && storage.getItem(ALERT_KEY);
@@ -657,9 +679,11 @@ const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang ===
 function render() {
   const t = T[lang];
   document.documentElement.lang = lang;
-  for (const [id, key] of [["tagline","tagline"],["pilot","pilot"],["demoTag","demoTag"],["sponsorTitle","sponsorTitle"],["sponsorText","sponsorText"],["source","source"],["sponsorLink","sponsorLink"],["affiliateLink","affiliateLink"]])
+  for (const [id, key] of [["tagline","tagline"],["pilot","pilot"],["demoTag","demoTag"],["sponsorTitle","sponsorTitle"],["sponsorText","sponsorText"],["source","source"],["sponsorLink","sponsorLink"],["affiliateLink","affiliateLink"],["alertsLink","alertLink"]])
     document.getElementById(id).textContent = t[key];
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  const alertsLink = document.getElementById("alertsLink");
+  if (alertsLink) alertsLink.onclick = () => maybeShowAlertPopup(null, true);
   const backLabel = document.getElementById("backLabel");
   if (backLabel) { backLabel.textContent = t.back; document.getElementById("close").setAttribute("aria-label", t.back); }
 
@@ -748,29 +772,35 @@ function maybeShowAlertPopup(beach, forced = false) {
   const root = document.getElementById("alertPopup");
   if (!root || !root.hidden || !shouldShowAlertPopup(loadAlertPref(localStorage), forced)) return;
   clearTimeout(alertPopupTimer);
-  alertPopupTimer = setTimeout(() => {
+  alertPopupTimer = setTimeout(async () => {
     if (!root.hidden || !shouldShowAlertPopup(loadAlertPref(localStorage), forced)) return;
     const t = T[lang];
     const pref = loadAlertPref(localStorage);
     let sport = (pref && pref.sport) || (beach && (nauticalFor(beach.id)?.activities || [])[0]) || "windsurf";
     let beachId = beach ? beach.id : (pref && pref.beachId) || "";
-    const subscribed = !!(pref && pref.subscribed);
-    const note = isIosNotInstalled() ? t.alertIos : (!pushSupported() ? t.alertUnsupported : "");
+    // Estado real del navegador, no solo la preferencia guardada: si la
+    // suscripción murió (p. ej. claves efímeras), se ofrece activar de nuevo;
+    // si existe aunque se perdiera la preferencia, se ofrece la baja.
+    const subscribed = !!(await currentPushSubscription());
+    if (pref && !!pref.subscribed !== subscribed)
+      saveAlertPref(localStorage, { ...pref, sport, beachId: beachId || null, saved: subscribed, subscribed });
+    const note = subscribed ? "" : (isIosNotInstalled() ? t.alertIos : (!pushSupported() ? t.alertUnsupported : ""));
+    const place = beachId ? (BEACHES.find(b => b.id === beachId)?.name || t.alertZone) : t.alertZone;
     root.innerHTML = `<div class="alert-card" role="dialog" aria-modal="true" aria-labelledby="alertPopupTitle" tabindex="-1">
       <button class="alertx" data-alert-close aria-label="${esc(t.alertDismiss)}">✕</button>
-      <div class="alert-icon" aria-hidden="true">🌊</div>
-      <h2 id="alertPopupTitle">${esc(t.alertTitle)}</h2>
-      <p>${esc(t.alertText)}</p>
-      <div class="chiprow alertchips">${ALERT_SPORTS.map(sp =>
+      <div class="alert-icon" aria-hidden="true">${subscribed ? "🔔" : "🌊"}</div>
+      <h2 id="alertPopupTitle">${esc(subscribed ? t.alertSubscribedTitle : t.alertTitle)}</h2>
+      <p>${esc(subscribed ? t.alertSubscribedText(t.sports[sport], place) : t.alertText)}</p>
+      ${subscribed ? "" : `<div class="chiprow alertchips">${ALERT_SPORTS.map(sp =>
         `<button class="chip${sp === sport ? " on" : ""}" data-alert-sport="${sp}" aria-pressed="${sp === sport}">${esc(t.sports[sp])}</button>`).join("")}</div>
       <select class="alertbeach" data-alert-beach aria-label="${esc(t.alertZone)}">
         <option value="">${esc(t.alertZone)}</option>
         ${BEACHES.map(b => `<option value="${b.id}"${b.id === beachId ? " selected" : ""}>${esc(b.name)}</option>`).join("")}
-      </select>
+      </select>`}
       ${note ? `<p class="alertnote">${esc(note)}</p>` : ""}
       <p class="alertnote" data-alert-status hidden></p>
       <button class="alertcta" data-alert-activate${note ? " disabled" : ""}>${esc(subscribed ? t.alertOff : t.alertWait)}</button>
-      <button class="alertghost" data-alert-close>${esc(t.alertDismiss)}</button>
+      <button class="alertghost" data-alert-close>${esc(subscribed ? t.alertClose : t.alertDismiss)}</button>
     </div>`;
     root.hidden = false;
     document.body.classList.add("alert-open");
@@ -789,7 +819,8 @@ function maybeShowAlertPopup(beach, forced = false) {
         x.setAttribute("aria-pressed", String(x === c));
       });
     });
-    root.querySelector("[data-alert-beach]").onchange = e => { beachId = e.target.value; };
+    const beachSelect = root.querySelector("[data-alert-beach]");
+    if (beachSelect) beachSelect.onchange = e => { beachId = e.target.value; };
     const cta = root.querySelector("[data-alert-activate]");
     cta.onclick = async () => {
       cta.disabled = true;
@@ -797,7 +828,8 @@ function maybeShowAlertPopup(beach, forced = false) {
         if (subscribed) {
           await unsubscribePush();
           saveAlertPref(localStorage, { sport, beachId: beachId || null, dismissed: false, saved: false, subscribed: false });
-          closeAlertPopup(null);
+          showStatus(t.alertOffDone);
+          setTimeout(() => closeAlertPopup(null), 1600);
         } else {
           await subscribePush(sport, beachId || null);
           saveAlertPref(localStorage, { sport, beachId: beachId || null, dismissed: false, saved: true, subscribed: true });
@@ -805,7 +837,7 @@ function maybeShowAlertPopup(beach, forced = false) {
           setTimeout(() => closeAlertPopup(null), 1400);
         }
       } catch (e) {
-        showStatus(e.message === "denied" ? t.alertDenied : t.alertError);
+        showStatus(e.message === "denied" ? t.alertDenied : (subscribed ? t.alertOffError : t.alertError));
         cta.disabled = false;
       }
     };

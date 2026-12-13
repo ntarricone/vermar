@@ -6,8 +6,11 @@ sola vez el popup «No te pierdas cuando el mar esté brutal»: elegir
 deporte y playa (o toda la Costa Tropical) y «Activar alertas» pide
 permiso Notification y suscribe Push API con VAPID contra el backend
 `vermar-push` (push-server/, servicio Render free separado). Cerrar o
-«Ahora no» se recuerda y no se repite; ya suscrito, el popup forzado
-ofrece «Desactivar alertas». Para volver a verlo:
+«Ahora no» se recuerda y no se repite. Baja visible y fácil: enlace
+discreto «🔔 Alertas» en el pie abre el popup en estado suscrito
+(comprobado contra la suscripción real del navegador) con
+«Desactivar alertas», que da de baja en navegador y backend y confirma
+«Alertas desactivadas. Ya no te avisaremos.» ES/EN/DE. También con
 `https://vermar.onrender.com/?alertas=1`.
 En iPhone el push exige PWA instalada en pantalla de inicio (iOS 16.4+);
 el popup lo dice y desactiva el botón. Android/Chrome: en navegador.

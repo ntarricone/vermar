@@ -414,6 +414,21 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   assert.ok(indexSrc.includes('id="alertPopup"'), "raíz del popup");
   assert.ok(!indexSrc.includes('id="alertBox"'), "sin contenedor inline");
   assert.ok(indexSrc.includes('rel="manifest"'), "manifest enlazado");
+  // Baja visible y fácil: enlace en el pie, estado suscrito y confirmación.
+  assert.ok(indexSrc.includes('id="alertsLink"'), "enlace Alertas en el pie");
+  assert.strictEqual(T.es.alertLink, "🔔 Alertas");
+  assert.strictEqual(T.en.alertLink, "🔔 Alerts");
+  assert.strictEqual(T.de.alertLink, "🔔 Alerts");
+  assert.strictEqual(T.es.alertOff, "Desactivar alertas");
+  assert.strictEqual(T.en.alertOff, "Turn off alerts");
+  assert.strictEqual(T.de.alertOff, "Alerts deaktivieren");
+  assert.strictEqual(T.es.alertOffDone, "Alertas desactivadas. Ya no te avisaremos.");
+  assert.ok(T.en.alertOffDone.includes("Alerts off") && T.de.alertOffDone.includes("deaktiviert"), "confirmación de baja EN/DE");
+  assert.ok(T.es.alertSubscribedText("windsurf", "La Herradura").includes("darlas de baja"), "estado suscrito explica la baja");
+  assert.ok(appSrc.includes("alertsLink.onclick = () => maybeShowAlertPopup(null, true)"), "el pie abre el popup");
+  assert.ok(appSrc.includes("await currentPushSubscription()"), "estado suscrito comprobado en el navegador");
+  assert.ok(appSrc.includes("t.alertSubscribedTitle") && appSrc.includes("showStatus(t.alertOffDone)"), "popup suscrito y confirmación de baja");
+  assert.ok(appSrc.includes("/api/unsubscribe") && appSrc.includes("await sub.unsubscribe()"), "baja en backend y navegador");
   assert.ok(fs.existsSync("ALERTAS.md"), "ALERTAS.md existe");
 
   console.log("vermar tests OK");

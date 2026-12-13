@@ -42,7 +42,9 @@
   playa y activar alertas (permiso Notification + Push API con VAPID,
   backend vermar-push). Máximo una alerta al día por persona y solo con
   condiciones excepcionales según umbrales de ALERTAS.md. En iPhone exige
-  PWA instalada en pantalla de inicio.
+  PWA instalada en pantalla de inicio. Baja fácil: enlace «🔔 Alertas» en
+  el pie (o /?alertas=1) abre el popup en estado suscrito con
+  «Desactivar alertas» en navegador y backend, con confirmación.
 
 ## Datos estructurados
 
