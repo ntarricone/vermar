@@ -1,0 +1,20 @@
+[Unit]
+Description=Vermar cámara %i (RTSP -> YouTube Live)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/vermar-emitir.sh %i
+# Reinicio automático siempre: si ffmpeg cae o la cámara se corta, vuelve solo.
+Restart=always
+RestartSec=10
+# Los secretos viven en /etc/vermar/<slug>.env (chmod 600), nunca en el repo.
+User=vermar
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

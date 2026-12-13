@@ -130,6 +130,17 @@ for (const txt of ["RTSP_URL", "YOUTUBE_STREAM_KEY", "ffmpeg", "rtmp://a.rtmp.yo
   assert.ok(emitir.includes(txt), "emitir.sh incluye " + txt);
 assert.ok(!/rtsp:\/\/[^\s"']+:[^\s"'@]+@/.test((emitir + guia).replace(/USUARIO:CLAVE/g, "")),
   "sin credenciales RTSP reales en el repo");
+// Servidor central: scripts listos, systemd por cámara, sin secretos.
+const servidor = ["servidor/README.md", "servidor/instalar-servidor.sh",
+  "servidor/anadir-camara.sh", "servidor/vermar-emitir.sh", "servidor/vermar-cam@.service"]
+  .map(f => fs.readFileSync(f, "utf8")).join("\n");
+for (const txt of ["Hetzner", "CX22", "20 TB", "WireGuard", "Tailscale", "systemd",
+  "Restart=always", "vermar-cam@", "/etc/vermar/", "14,1 TB", "stream2", "MODO"])
+  assert.ok(servidor.includes(txt), "servidor incluye " + txt);
+assert.ok(guia.includes("servidor central") && guia.includes("servidor/README.md"));
+assert.ok(!/rtsp:\/\/[^\s"']+:[^\s"'@]+@/.test(
+  servidor.replace(/USUARIO:CLAVE|\$\{USUARIO\}:\$\{CLAVE\}/g, "")),
+  "sin credenciales en servidor/");
 
 (async () => {
   // Reintentos con backoff: falla dos veces (red y HTTP 503) y a la tercera entra.

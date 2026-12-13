@@ -2,7 +2,7 @@
 
 Objetivo: el martes, enchufar y emitir La Herradura en directo en
 [vermar.onrender.com](https://vermar.onrender.com). Todo se hace desde el móvil
-salvo el emisor (un equipo siempre encendido con ffmpeg, paso 5).
+salvo el servidor central que emite (paso 5).
 
 ## Antes de que llegue (déjalo listo el lunes)
 
@@ -10,9 +10,9 @@ salvo el emisor (un equipo siempre encendido con ffmpeg, paso 5).
 - [ ] Canal de **YouTube** de Vermar/GNPT creado y verificado para emitir en
       directo (YouTube puede tardar hasta 24 h en activar el directo tras
       verificar el canal: hazlo antes, no el martes).
-- [ ] Decidido el **emisor siempre encendido** (paso 5): mini PC, Raspberry Pi
-      4/5 o un PC viejo que pueda quedarse encendido. Sin emisor no hay
-      directo 24/7: la cámara sola no emite a YouTube.
+- [ ] **Servidor central** creado por ti (Hetzner CX22, ~4,5–6 €/mes) o, si
+      el martes aún no está, tu PC en casa como emisor temporal (paso 5).
+      La cámara sola no emite a YouTube: alguien tiene que hacer de puente.
 - [ ] Enchufe cerca del punto de montaje y wifi con buena señal ahí
       (compruébalo con el móvil en ese punto exacto).
 
@@ -59,51 +59,47 @@ reserva DHCP es lo limpio.
 - Desactiva en la app las notificaciones de movimiento si molestan; la
   detección IA no hace falta para Vermar.
 
-## 5. Emisor siempre encendido: RTSP → YouTube Live
+## 5. Servidor central en la nube (arquitectura definitiva)
 
-La cámara habla RTSP en tu red local; YouTube recibe RTMP. El puente es
-ffmpeg en un equipo siempre encendido en la misma red que la cámara:
+Nada de un ordenador por cámara: **un servidor central** tira RTSP de cada
+cámara por túnel seguro y emite a YouTube Live, un servicio systemd por
+playa con reinicio automático. Detalle, números de escala a 29 cámaras y
+scripts listos en [`servidor/README.md`](servidor/README.md).
 
-| Opción | Coste | Nota |
-|---|---|---|
-| PC viejo / portátil que ya tengas | 0 € | Lo más rápido para el piloto del martes |
-| Raspberry Pi 4/5 | ~60–90 € | Consumo mínimo, ideal definitivo |
-| Mini PC | ~120–180 € | Si luego emites varias cámaras desde un sitio |
+Resumen del martes, dos caminos:
 
-En ese equipo (Linux; en Windows/Mac vale igual con ffmpeg instalado):
+**A) Servidor cloud directo (si creas la cuenta Hetzner antes)**
+1. Servidor Ubuntu CX22 (~4,5–6 €/mes, 20 TB) y SSH.
+2. `git clone https://github.com/ntarricone/vermar.git && cd vermar/servidor && sudo ./instalar-servidor.sh`
+3. Túnel Tailscale/WireGuard entre servidor y tu casa (tu PC hace de puente
+   el martes; definitivo por sitio: router con WireGuard).
+4. `sudo vermar-anadir-camara la-herradura` y a emitir.
+
+**B) PC temporal en casa (si no hay servidor aún)**
+El mismo directo desde tu PC en la misma red que la cámara:
 
 ```bash
-sudo apt install ffmpeg        # solo la primera vez
+sudo apt install ffmpeg        # solo la primera vez (Linux)
 export RTSP_URL="rtsp://USUARIO:CLAVE@192.168.1.50:554/stream1"
 export YOUTUBE_STREAM_KEY="la-clave-de-tu-directo"
 ./emitir.sh
 ```
 
+Al pasar al servidor no cambia nada en la web: el embed de YouTube es el mismo.
+
+Reglas que no se negocian:
 - La **clave de emisión** sale de YouTube Studio → Crear → Emitir en directo.
-  Es un secreto: no la compartas, no la pegues en chats ni en el repo.
-  Si se filtra, se regenera en YouTube Studio y listo.
-- `emitir.sh` (en este repo) ya hace: reconexión automática si se corta,
-  1080p a 4500 kbps, pista de audio muda, texto «Vermar» + hora, y
-  opcionales por variables de entorno:
-  - `CROP="crop=1706:960:427:240"` recorte digital 1,5× centrado sobre
-    2560×1440 (ajusta x/y para quitar primer plano; sin recorte, no pongas nada).
-  - `LOGO="/ruta/logo.png"` logo PNG transparente abajo a la derecha.
-  - `OVERLAY_TEXT="Vermar · La Herradura"` texto arriba a la izquierda.
-- Prueba primero con el directo en **privado/oculto** en YouTube, mira el
-  encuadre en el móvil y luego pásalo a público.
-- Ancho de banda de subida necesario: ~5 Mbps sostenidos. Comprueba tu fibra
-  antes de culpar a la cámara.
-
-Comando ffmpeg equivalente, por si quieres lanzarlo a mano sin el script:
-
-```bash
-ffmpeg -rtsp_transport tcp -i "rtsp://USUARIO:CLAVE@192.168.1.50:554/stream1" \
-  -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 \
-  -vf "scale=1920:1080,fps=25,format=yuv420p" -map 0:v -map 1:a \
-  -c:v libx264 -preset veryfast -b:v 4500k -maxrate 4500k -bufsize 9000k \
-  -g 50 -c:a aac -b:a 128k -f flv \
-  "rtmp://a.rtmp.youtube.com/live2/TU-CLAVE-DE-EMISION"
-```
+  Es un secreto: no la compartas ni la pegues en chats o en el repo. Si se
+  filtra, se regenera en YouTube Studio.
+- **Nunca abras el puerto 554** de la cámara a internet. RTSP solo dentro
+  del túnel o de tu red local.
+- Escala: 720p ~1,5 Mbps por cámara (stream2, modo copy sin recodificar)
+  = 29 cámaras 24/7 en ~14,1 TB/mes, dentro de los 20 TB del CX22.
+  1080p a 4,5 Mbps solo piloto/premium: 29 cámaras serían ~42 TB.
+- Prueba primero con el directo en **oculto** en YouTube, mira el encuadre
+  en el móvil y luego pásalo a público.
+- Subida necesaria por cámara: ~2 Mbps sostenidos en el sitio (720p) o
+  ~5 Mbps si emites 1080p desde casa.
 
 ## 6. Publicar el directo en Vermar (1 línea)
 
@@ -129,7 +125,7 @@ si el ID cambia, es cambiar una línea en `STREAMS`.
 - [ ] Cuenta de cámara RTSP creada; URL `stream1` responde
       (prueba rápida: abrirla en VLC en el mismo wifi).
 - [ ] Encuadre plano general, sin caras de cerca, sin audio.
-- [ ] `emitir.sh` corriendo en el emisor; directo visible en YouTube
+- [ ] Emisión corriendo (servidor central `vermar-cam@la-herradura` o PC temporal con `emitir.sh`); directo visible en YouTube
       (primero oculto, luego público).
 - [ ] `STREAMS["la-herradura"]` relleno, tests verdes, push hecho.
 - [ ] vermar.onrender.com en el móvil: tarjeta «🔴 En vivo» y reproductor
