@@ -121,6 +121,24 @@
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20El%20Playazo%20en%20Vermar"
       },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "aparcamiento",
+          "tranquila",
+          "familiar"
+        ],
+        "descripcion": "La más larga de Nerja, semiurbana y familiar.",
+        "aparcamiento": "Amplio y gratuito; en temporada alta, antes de las 10:00.",
+        "accesibilidad": "Punto accesible citado por una fuente y negado por otra.",
+        "servicios": "Chiringuitos, duchas, aseos y hamacas en temporada.",
+        "mejorMomento": null,
+        "porConfirmar": [
+          "access"
+        ],
+        "fuente": "https://visita.nerja.es/descubre/playas/playa-el-playazo-p107118"
+      },
       "afiliado": {
         "zona": "libre",
         "tramo": "costa-tropical",
@@ -153,6 +171,21 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Torrecilla%20en%20Vermar"
+      },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "accesible",
+          "familiar"
+        ],
+        "descripcion": "Urbana, con paseo marítimo, hoteles y restaurantes.",
+        "aparcamiento": "Escaso junto a la playa; hay parking gratuito en Av. del Mediterráneo.",
+        "accesibilidad": "Acceso adaptado con rampa/pasarela y aseo adaptado.",
+        "servicios": "Restaurantes, duchas, aseos, hamacas y biblioplaya en temporada.",
+        "mejorMomento": "En julio y agosto, antes de las 11:00 o desde las 18:00.",
+        "porConfirmar": [],
+        "fuente": "https://www.malaga.es/es/laprovincia/naturaleza/lis_cd-4383/torrecilla"
       },
       "afiliado": {
         "zona": "libre",
@@ -187,6 +220,19 @@
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Calahonda%20en%20Vermar"
       },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [],
+        "descripcion": "Cala urbana bajo el Balcón de Europa, muy concurrida.",
+        "aparcamiento": "Sin aparcamiento propio; parkings del centro a 5–10 min a pie.",
+        "accesibilidad": "No adaptada: acceso por escalera empedrada en zigzag.",
+        "servicios": "Duchas, hamacas y socorrista en temporada; beach club por confirmar.",
+        "mejorMomento": "Temprano en temporada alta, se llena pronto.",
+        "porConfirmar": [
+          "services"
+        ],
+        "fuente": "https://visita.nerja.es/descubre/playas/playa-de-calahonda-p107106"
+      },
       "afiliado": {
         "zona": "libre",
         "tramo": "costa-tropical",
@@ -219,6 +265,21 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Burriana%20en%20Vermar"
+      },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "accesible",
+          "familiar"
+        ],
+        "descripcion": "Urbana, con paseo marítimo y mucha actividad.",
+        "aparcamiento": "Hay aparcamiento en la zona; en verano llegar temprano.",
+        "accesibilidad": "Punto accesible con pasarela hasta la orilla y aseo adaptado.",
+        "servicios": "Chiringuitos, duchas, aseos, hamacas, zona infantil y kayak.",
+        "mejorMomento": "Temprano en julio y agosto.",
+        "porConfirmar": [],
+        "fuente": "https://www.malaga.es/es/laprovincia/naturaleza/lis_cd-4387/burriana"
       },
       "afiliado": {
         "zona": "libre",
@@ -253,6 +314,21 @@
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Maro%20en%20Vermar"
       },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito"
+        ],
+        "descripcion": "Cala entre acantilados, junto al paraje Maro–Cerro Gordo.",
+        "aparcamiento": "En verano no se baja en coche: lanzadera o bajada a pie desde Maro.",
+        "accesibilidad": "Bajada pendiente; acceso adaptado en duda entre fuentes.",
+        "servicios": "Chiringuito, duchas, aseos, hamacas y kayak en temporada.",
+        "mejorMomento": null,
+        "porConfirmar": [
+          "access"
+        ],
+        "fuente": "https://visita.nerja.es/descubre/playas/playa-de-maro-p107113"
+      },
       "afiliado": {
         "zona": "libre",
         "tramo": "costa-tropical",
@@ -285,6 +361,24 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Cala%20del%20Ca%C3%B1uelo%20en%20Vermar"
+      },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "tranquila",
+          "nudista"
+        ],
+        "descripcion": "Aislada, de grava, en el paraje Maro–Cerro Gordo; uso nudista en una parte.",
+        "aparcamiento": "Gratuito junto a la N-340; en verano microbús o bajada a pie de más de 1 km.",
+        "accesibilidad": "Acceso difícil a pie; adaptado por confirmar.",
+        "servicios": "Dos chiringuitos y hamacas en verano; duchas/aseos por confirmar.",
+        "mejorMomento": "Temprano en verano, el aparcamiento se llena.",
+        "porConfirmar": [
+          "access",
+          "services"
+        ],
+        "fuente": "https://visita.nerja.es/descubre/playas/playa-el-canuelo-p107108"
       },
       "afiliado": {
         "zona": "libre",
@@ -319,6 +413,23 @@
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Cantarrij%C3%A1n%20en%20Vermar"
       },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "nudista",
+          "tranquila"
+        ],
+        "descripcion": "Naturista, de grava, en dos calas; la segunda, más tranquila y sin servicios.",
+        "aparcamiento": "Gratuito arriba junto a la N-340; en verano lanzadera, no se baja en coche.",
+        "accesibilidad": "Fuentes contradictorias sobre acceso adaptado.",
+        "servicios": "Dos chiringuitos-restaurante, hamacas y duchas en la primera cala.",
+        "mejorMomento": "En julio y agosto, antes de las 9:30 para aparcar.",
+        "porConfirmar": [
+          "access"
+        ],
+        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-nudista-de-cantarrijan/"
+      },
       "afiliado": {
         "zona": "libre",
         "tramo": "costa-tropical",
@@ -351,6 +462,22 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Herradura%20en%20Vermar"
+      },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "accesible",
+          "familiar",
+          "aparcamiento"
+        ],
+        "descripcion": "Urbana y familiar, aguas tranquilas en la bahía.",
+        "aparcamiento": "Más de 100 plazas; en verano antes de las 10:00.",
+        "accesibilidad": "Acceso adaptado, zona de sombra PMR y silla anfibia.",
+        "servicios": "Chiringuitos, duchas, aseos, hamacas y alquiler náutico.",
+        "mejorMomento": "Antes de las 10:00 en verano.",
+        "porConfirmar": [],
+        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-la-herradura/"
       },
       "afiliado": {
         "zona": "libre",
@@ -385,6 +512,23 @@
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Cotobro%20en%20Vermar"
       },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "accesible",
+          "familiar",
+          "tranquila"
+        ],
+        "descripcion": "Urbana estrecha, aguas tranquilas entre dos puntas.",
+        "aparcamiento": "Pequeño, menos de 50 plazas; limitado en verano.",
+        "accesibilidad": "Accesible según la carta oficial de playas.",
+        "servicios": "Restaurantes con terraza y duchas; hamacas por confirmar.",
+        "mejorMomento": "Aparcar antes de las 9:30 en julio y agosto.",
+        "porConfirmar": [
+          "services"
+        ],
+        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-de-cotobro/"
+      },
       "afiliado": {
         "zona": "libre",
         "tramo": "costa-tropical",
@@ -417,6 +561,21 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20San%20Crist%C3%B3bal%20en%20Vermar"
+      },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "accesible",
+          "tranquila"
+        ],
+        "descripcion": "Urbana principal del oeste de Almuñécar, aguas tranquilas.",
+        "aparcamiento": "Más de 100 plazas y subterráneo de pago; superficie regulada en verano.",
+        "accesibilidad": "Pasarelas hasta el agua, aseos adaptados, sombra y baño asistido.",
+        "servicios": "Chiringuitos, socorrismo, duchas, hamacas y zona infantil.",
+        "mejorMomento": "Madrugar en julio y agosto.",
+        "porConfirmar": [],
+        "fuente": "https://www.visitalmunecar.es/blog/playas/san-cristobal-la-china/"
       },
       "afiliado": {
         "zona": "libre",
@@ -451,6 +610,23 @@
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Puerta%20del%20Mar%20en%20Vermar"
       },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "accesible",
+          "familiar",
+          "tranquila"
+        ],
+        "descripcion": "Urbana céntrica y muy concurrida, junto al centro histórico.",
+        "aparcamiento": "Subterráneo de pago; en superficie, casi imposible en verano.",
+        "accesibilidad": "Acceso a nivel, pasarelas, aseos adaptados y baño asistido.",
+        "servicios": "Socorrismo, duchas, hamacas y zona infantil; chiringuito en arena por confirmar.",
+        "mejorMomento": null,
+        "porConfirmar": [
+          "services"
+        ],
+        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-puerta-del-mar/"
+      },
       "afiliado": {
         "zona": "libre",
         "tramo": "costa-tropical",
@@ -483,6 +659,23 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Velilla%20en%20Vermar"
+      },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "accesible",
+          "familiar",
+          "tranquila",
+          "aparcamiento"
+        ],
+        "descripcion": "La urbana más extensa de Almuñécar, baño tranquilo y protegida del poniente.",
+        "aparcamiento": "Público amplio y subterráneo; calle abundante, zona azul en verano.",
+        "accesibilidad": "Pasarelas, aseos adaptados, zona de sombra PMR y sillas anfibias.",
+        "servicios": "Chiringuitos y bares, socorrismo, duchas y hamacas.",
+        "mejorMomento": "Junio y septiembre, mejor que julio y agosto; llegar por la mañana.",
+        "porConfirmar": [],
+        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-de-velilla/"
       },
       "afiliado": {
         "zona": "libre",
@@ -517,6 +710,24 @@
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20El%20Tesorillo%20en%20Vermar"
       },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "familiar",
+          "tranquila"
+        ],
+        "descripcion": "Cala urbana pequeña entre rocas, con atalaya.",
+        "aparcamiento": "Escaso, menos de 50 plazas; zona azul en temporada alta.",
+        "accesibilidad": "Fuentes contradictorias sobre acceso adaptado.",
+        "servicios": "Chiringuito, duchas y hamacas; aseos y socorrismo por confirmar.",
+        "mejorMomento": "Antes de las 10:00 o desde las 18:00.",
+        "porConfirmar": [
+          "access",
+          "services"
+        ],
+        "fuente": "https://www.visitalmunecar.es/blog/playas/playa-del-tesorillo/"
+      },
       "afiliado": {
         "zona": "libre",
         "tramo": "costa-tropical",
@@ -549,6 +760,24 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Guardia%20en%20Vermar"
+      },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "familiar",
+          "tranquila"
+        ],
+        "descripcion": "Semiurbana extensa entre cultivos y el Peñón, ocupación media.",
+        "aparcamiento": "Parking grande gratuito al llegar al barrio y plazas en calles.",
+        "accesibilidad": "Fuentes contradictorias: TUR4all cita punto accesible y baño asistido.",
+        "servicios": "Chiringuitos, socorrismo, duchas y hamacas; aseos por confirmar.",
+        "mejorMomento": "Llegar temprano para aparcar.",
+        "porConfirmar": [
+          "access",
+          "services"
+        ],
+        "fuente": "https://turismosalobrena.com/es/naturaleza-y-costa-tropical/"
       },
       "afiliado": {
         "zona": "libre",
@@ -583,6 +812,23 @@
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Playa%20de%20Salobre%C3%B1a%20en%20Vermar"
       },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "accesible",
+          "familiar"
+        ],
+        "descripcion": "La más extensa y urbana de Salobreña (La Charca–Salomar, por confirmar).",
+        "aparcamiento": "Más de 100 plazas; zona azul en el paseo en verano.",
+        "accesibilidad": "Punto accesible con pasarelas, módulo adaptado y silla anfibia.",
+        "servicios": "Chiringuitos, socorrismo, duchas, aseos y hamacas.",
+        "mejorMomento": null,
+        "porConfirmar": [
+          "desc"
+        ],
+        "fuente": "https://turismosalobrena.com/es/naturaleza-y-costa-tropical/"
+      },
       "afiliado": {
         "zona": "libre",
         "tramo": "costa-tropical",
@@ -615,6 +861,22 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Poniente%20en%20Vermar"
+      },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "accesible",
+          "familiar",
+          "tranquila"
+        ],
+        "descripcion": "Urbana extensa y familiar, aguas tranquilas y paseo marítimo.",
+        "aparcamiento": "Más de 100 plazas gratuitas junto al paseo; se llena en verano.",
+        "accesibilidad": "Pasarelas anchas, aseos adaptados y dos sillas anfibias.",
+        "servicios": "Chiringuitos, socorrismo, duchas, hamacas y zona infantil.",
+        "mejorMomento": "Antes de las 9:30–10:00 en julio y agosto para aparcar.",
+        "porConfirmar": [],
+        "fuente": "https://motrilturismo.com/es/playas/playa-poniente"
       },
       "afiliado": {
         "zona": "libre",
@@ -649,6 +911,21 @@
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Playa%20Granada%20en%20Vermar"
       },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "accesible",
+          "aparcamiento"
+        ],
+        "descripcion": "Semiurbana junto a zona residencial y golf; pádel-surf y windsurf.",
+        "aparcamiento": "Dos bolsas de aparcamiento, más de 100 plazas.",
+        "accesibilidad": "Pasarelas con baranda, aseos adaptados y dos sillas anfibias.",
+        "servicios": "Chiringuitos en temporada, socorrismo, duchas y alquileres.",
+        "mejorMomento": "Aparcar antes de las 10:00 o al atardecer en julio y agosto.",
+        "porConfirmar": [],
+        "fuente": "https://motrilturismo.com/es/playas/playa-granada"
+      },
       "afiliado": {
         "zona": "libre",
         "tramo": "costa-tropical",
@@ -681,6 +958,22 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Carchuna%20en%20Vermar"
+      },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "accesible",
+          "aparcamiento"
+        ],
+        "descripcion": "Semiurbana extensa, aguas cristalinas y profundas.",
+        "aparcamiento": "Dos zonas principales, más de 100 plazas.",
+        "accesibilidad": "Dos puntos accesibles en temporada con pasarelas.",
+        "servicios": "Socorrismo, duchas y aseos; chiringuito en la playa por confirmar.",
+        "mejorMomento": null,
+        "porConfirmar": [
+          "services"
+        ],
+        "fuente": "https://motrilturismo.com/es/playas/playa-carchuna"
       },
       "afiliado": {
         "zona": "libre",
@@ -715,6 +1008,22 @@
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Calahonda%20en%20Vermar"
       },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "accesible",
+          "tranquila"
+        ],
+        "descripcion": "Urbana, aguas profundas y transparentes, casi siempre en calma.",
+        "aparcamiento": "Tres zonas, 50–100 plazas.",
+        "accesibilidad": "Pasarelas hasta el baño y aseos adaptados.",
+        "servicios": "Socorrismo, duchas, hamacas y zona infantil; chiringuito por confirmar.",
+        "mejorMomento": null,
+        "porConfirmar": [
+          "services"
+        ],
+        "fuente": "https://motrilturismo.com/es/playas/playa-calahonda"
+      },
       "afiliado": {
         "zona": "libre",
         "tramo": "costa-tropical",
@@ -747,6 +1056,21 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Castell%20de%20Ferro%20en%20Vermar"
+      },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "accesible",
+          "familiar"
+        ],
+        "descripcion": "Urbana con paseo marítimo en el núcleo de Castell de Ferro.",
+        "aparcamiento": "50–100 plazas; autobús interurbano junto a la playa.",
+        "accesibilidad": "Acceso adaptado, pasarelas, aseos adaptados y apoyo al baño.",
+        "servicios": "Chiringuitos en el paseo, socorrismo, duchas y zona infantil.",
+        "mejorMomento": "Antes de las 10:00 o desde las 18:00.",
+        "porConfirmar": [],
+        "fuente": "https://www.inspain.org/es/granada/gualchos/playas/castell-de-ferro/"
       },
       "afiliado": {
         "zona": "libre",
@@ -781,6 +1105,24 @@
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Mamola%20en%20Vermar"
       },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "familiar",
+          "tranquila",
+          "aparcamiento"
+        ],
+        "descripcion": "Urbana de arena oscura y aguas tranquilas, con paseo marítimo.",
+        "aparcamiento": "Más de 100 plazas; autobús interurbano cerca.",
+        "accesibilidad": "Fuentes contradictorias sobre acceso adaptado.",
+        "servicios": "Chiringuitos en el paseo, socorrismo, duchas y zona infantil.",
+        "mejorMomento": null,
+        "porConfirmar": [
+          "access"
+        ],
+        "fuente": "https://www.spain.info/es/playa/mamola/"
+      },
       "afiliado": {
         "zona": "libre",
         "tramo": "costa-tropical",
@@ -814,6 +1156,22 @@
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Melicena%20en%20Vermar"
       },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "accesible",
+          "familiar",
+          "tranquila"
+        ],
+        "descripcion": "Tranquila, de arena oscura y ocupación baja.",
+        "aparcamiento": "Menos de 50 plazas en el núcleo; en verano no se estaciona en el paseo.",
+        "accesibilidad": "Acceso para movilidad reducida en varias fichas.",
+        "servicios": "Chiringuito, aseos y duchas.",
+        "mejorMomento": "Antes de las 10:00 o desde las 18:00.",
+        "porConfirmar": [],
+        "fuente": "https://www.inspain.org/es/granada/sorvilan/playas/melicena/"
+      },
       "afiliado": {
         "zona": "libre",
         "tramo": "costa-tropical",
@@ -846,6 +1204,21 @@
         },
         "url": "https://vermar.onrender.com/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20R%C3%A1bita%20en%20Vermar"
+      },
+      "visitante": {
+        "tramo": "costa-tropical",
+        "etiquetas": [
+          "chiringuito",
+          "accesible",
+          "familiar"
+        ],
+        "descripcion": "Urbana de grava frente al pueblo, aguas tranquilas.",
+        "aparcamiento": "50–100 plazas en calles del pueblo y zona del paseo.",
+        "accesibilidad": "Acceso adaptado/PMR en varias fichas.",
+        "servicios": "Chiringuitos, socorrismo, duchas y zona infantil/deportiva.",
+        "mejorMomento": null,
+        "porConfirmar": [],
+        "fuente": "https://www.inspain.org/es/granada/albunol/playas/la-rabita/"
       },
       "afiliado": {
         "zona": "libre",

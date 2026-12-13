@@ -82,6 +82,188 @@ function streamFor(id, streams = STREAMS) {
   } catch { return null; }
 }
 
+// Info visitante por playa, investigada 2026-12-13 (fuentes en DATOS-PLAYAS.md).
+// Solo datos que constan en fuente; lo dudoso va en `confirm` y se muestra
+// como «por confirmar», nunca como hecho. tags: chiringuito, accesible,
+// aparcamiento, tranquila, familiar, nudista.
+const BEACH_INFO = {
+  "el-playazo": { tags:["chiringuito","aparcamiento","tranquila","familiar"], confirm:["access"],
+    desc:{es:"La más larga de Nerja, semiurbana y familiar.",en:"Nerja's longest beach, semi-urban and family-friendly.",de:"Nerjas längster Strand, halbstädtisch und familienfreundlich."},
+    parking:{es:"Amplio y gratuito; en temporada alta, antes de las 10:00.",en:"Large and free; in high season, before 10:00.",de:"Groß und kostenlos; in der Hochsaison vor 10:00 Uhr."},
+    access:{es:"Punto accesible citado por una fuente y negado por otra.",en:"Accessible point cited by one source, denied by another.",de:"Barrierefreier Punkt von einer Quelle genannt, von anderer verneint."},
+    services:{es:"Chiringuitos, duchas, aseos y hamacas en temporada.",en:"Beach bars, showers, toilets and loungers in season.",de:"Strandbars, Duschen, WCs und Liegen in der Saison."},
+    source:"https://visita.nerja.es/descubre/playas/playa-el-playazo-p107118" },
+  "la-torrecilla": { tags:["chiringuito","accesible","familiar"], confirm:[],
+    desc:{es:"Urbana, con paseo marítimo, hoteles y restaurantes.",en:"Urban, with promenade, hotels and restaurants.",de:"Städtisch, mit Promenade, Hotels und Restaurants."},
+    parking:{es:"Escaso junto a la playa; hay parking gratuito en Av. del Mediterráneo.",en:"Scarce by the beach; free parking on Av. del Mediterráneo.",de:"Knapp am Strand; kostenloses Parken an der Av. del Mediterráneo."},
+    access:{es:"Acceso adaptado con rampa/pasarela y aseo adaptado.",en:"Adapted access with ramp/boardwalk and accessible toilet.",de:"Barrierefreier Zugang mit Rampe/Steg und WC."},
+    services:{es:"Restaurantes, duchas, aseos, hamacas y biblioplaya en temporada.",en:"Restaurants, showers, toilets, loungers and beach library in season.",de:"Restaurants, Duschen, WCs, Liegen und Strandbibliothek in der Saison."},
+    best:{es:"En julio y agosto, antes de las 11:00 o desde las 18:00.",en:"In July and August, before 11:00 or from 18:00.",de:"Im Juli und August vor 11:00 oder ab 18:00 Uhr."},
+    source:"https://www.malaga.es/es/laprovincia/naturaleza/lis_cd-4383/torrecilla" },
+  "calahonda-nerja": { tags:[], confirm:["services"],
+    desc:{es:"Cala urbana bajo el Balcón de Europa, muy concurrida.",en:"Urban cove below the Balcón de Europa, very busy.",de:"Städtische Bucht unter dem Balcón de Europa, sehr belebt."},
+    parking:{es:"Sin aparcamiento propio; parkings del centro a 5–10 min a pie.",en:"No own parking; town car parks 5–10 min walk.",de:"Kein eigenes Parken; Parkhäuser im Zentrum 5–10 Min. zu Fuß."},
+    access:{es:"No adaptada: acceso por escalera empedrada en zigzag.",en:"Not adapted: zigzag cobbled stairway access.",de:"Nicht barrierefrei: Zugang über gepflasterte Zickzack-Treppe."},
+    services:{es:"Duchas, hamacas y socorrista en temporada; beach club por confirmar.",en:"Showers, loungers and lifeguard in season; beach club to confirm.",de:"Duschen, Liegen und Rettungsschwimmer in der Saison; Beach Club zu bestätigen."},
+    best:{es:"Temprano en temporada alta, se llena pronto.",en:"Early in high season, it fills up fast.",de:"Früh in der Hochsaison, sie füllt sich schnell."},
+    source:"https://visita.nerja.es/descubre/playas/playa-de-calahonda-p107106" },
+  "burriana": { tags:["chiringuito","accesible","familiar"], confirm:[],
+    desc:{es:"Urbana, con paseo marítimo y mucha actividad.",en:"Urban, with promenade and lots of activity.",de:"Städtisch, mit Promenade und viel Betrieb."},
+    parking:{es:"Hay aparcamiento en la zona; en verano llegar temprano.",en:"Parking in the area; arrive early in summer.",de:"Parken in der Umgebung; im Sommer früh kommen."},
+    access:{es:"Punto accesible con pasarela hasta la orilla y aseo adaptado.",en:"Accessible point with boardwalk to the shore and accessible toilet.",de:"Barrierefreier Punkt mit Steg ans Ufer und WC."},
+    services:{es:"Chiringuitos, duchas, aseos, hamacas, zona infantil y kayak.",en:"Beach bars, showers, toilets, loungers, kids area and kayaks.",de:"Strandbars, Duschen, WCs, Liegen, Kinderbereich und Kajaks."},
+    best:{es:"Temprano en julio y agosto.",en:"Early in July and August.",de:"Früh im Juli und August."},
+    source:"https://www.malaga.es/es/laprovincia/naturaleza/lis_cd-4387/burriana" },
+  "maro": { tags:["chiringuito"], confirm:["access"],
+    desc:{es:"Cala entre acantilados, junto al paraje Maro–Cerro Gordo.",en:"Cove between cliffs, by the Maro–Cerro Gordo reserve.",de:"Bucht zwischen Klippen, am Naturgebiet Maro–Cerro Gordo."},
+    parking:{es:"En verano no se baja en coche: lanzadera o bajada a pie desde Maro.",en:"No driving down in summer: shuttle or walk down from Maro.",de:"Im Sommer keine Abfahrt mit dem Auto: Shuttle oder Fußweg ab Maro."},
+    access:{es:"Bajada pendiente; acceso adaptado en duda entre fuentes.",en:"Steep descent; adapted access disputed between sources.",de:"Steiler Abstieg; barrierefreier Zugang umstritten."},
+    services:{es:"Chiringuito, duchas, aseos, hamacas y kayak en temporada.",en:"Beach bar, showers, toilets, loungers and kayaks in season.",de:"Strandbar, Duschen, WCs, Liegen und Kajaks in der Saison."},
+    source:"https://visita.nerja.es/descubre/playas/playa-de-maro-p107113" },
+  "canuelo": { tags:["chiringuito","tranquila","nudista"], confirm:["access","services"],
+    desc:{es:"Aislada, de grava, en el paraje Maro–Cerro Gordo; uso nudista en una parte.",en:"Secluded, gravel, in the Maro–Cerro Gordo reserve; naturist use in part.",de:"Abgelegen, Kies, im Naturgebiet Maro–Cerro Gordo; teilweise FKK."},
+    parking:{es:"Gratuito junto a la N-340; en verano microbús o bajada a pie de más de 1 km.",en:"Free by the N-340; in summer minibus or 1 km+ walk down.",de:"Kostenlos an der N-340; im Sommer Minibus oder über 1 km Fußweg."},
+    access:{es:"Acceso difícil a pie; adaptado por confirmar.",en:"Hard access on foot; adapted access to confirm.",de:"Schwerer Zugang zu Fuß; barrierefrei zu bestätigen."},
+    services:{es:"Dos chiringuitos y hamacas en verano; duchas/aseos por confirmar.",en:"Two beach bars and loungers in summer; showers/toilets to confirm.",de:"Zwei Strandbars und Liegen im Sommer; Duschen/WCs zu bestätigen."},
+    best:{es:"Temprano en verano, el aparcamiento se llena.",en:"Early in summer, parking fills up.",de:"Früh im Sommer, der Parkplatz füllt sich."},
+    source:"https://visita.nerja.es/descubre/playas/playa-el-canuelo-p107108" },
+  "cantarrijan": { tags:["chiringuito","nudista","tranquila"], confirm:["access"],
+    desc:{es:"Naturista, de grava, en dos calas; la segunda, más tranquila y sin servicios.",en:"Naturist, gravel, two coves; the second quieter, no services.",de:"FKK, Kies, zwei Buchten; die zweite ruhiger, ohne Service."},
+    parking:{es:"Gratuito arriba junto a la N-340; en verano lanzadera, no se baja en coche.",en:"Free up by the N-340; summer shuttle, no driving down.",de:"Kostenlos oben an der N-340; im Sommer Shuttle."},
+    access:{es:"Fuentes contradictorias sobre acceso adaptado.",en:"Contradictory sources on adapted access.",de:"Widersprüchliche Quellen zum barrierefreien Zugang."},
+    services:{es:"Dos chiringuitos-restaurante, hamacas y duchas en la primera cala.",en:"Two beach restaurants, loungers and showers in the first cove.",de:"Zwei Strandrestaurants, Liegen und Duschen in der ersten Bucht."},
+    best:{es:"En julio y agosto, antes de las 9:30 para aparcar.",en:"In July and August, before 9:30 to park.",de:"Im Juli und August vor 9:30 zum Parken."},
+    source:"https://www.visitalmunecar.es/blog/playas/playa-nudista-de-cantarrijan/" },
+  "la-herradura": { tags:["chiringuito","accesible","familiar","aparcamiento"], confirm:[],
+    desc:{es:"Urbana y familiar, aguas tranquilas en la bahía.",en:"Urban and family-friendly, calm waters in the bay.",de:"Städtisch und familienfreundlich, ruhiges Wasser in der Bucht."},
+    parking:{es:"Más de 100 plazas; en verano antes de las 10:00.",en:"Over 100 spaces; in summer before 10:00.",de:"Über 100 Plätze; im Sommer vor 10:00 Uhr."},
+    access:{es:"Acceso adaptado, zona de sombra PMR y silla anfibia.",en:"Adapted access, shaded PRM area and amphibious chair.",de:"Barrierefreier Zugang, Schattenbereich und Amphibienstuhl."},
+    services:{es:"Chiringuitos, duchas, aseos, hamacas y alquiler náutico.",en:"Beach bars, showers, toilets, loungers and boat hire.",de:"Strandbars, Duschen, WCs, Liegen und Bootsverleih."},
+    best:{es:"Antes de las 10:00 en verano.",en:"Before 10:00 in summer.",de:"Vor 10:00 Uhr im Sommer."},
+    source:"https://www.visitalmunecar.es/blog/playas/playa-la-herradura/" },
+  "cotobro": { tags:["accesible","familiar","tranquila"], confirm:["services"],
+    desc:{es:"Urbana estrecha, aguas tranquilas entre dos puntas.",en:"Narrow urban beach, calm waters between two headlands.",de:"Schmaler Stadtstrand, ruhiges Wasser zwischen zwei Kaps."},
+    parking:{es:"Pequeño, menos de 50 plazas; limitado en verano.",en:"Small, under 50 spaces; limited in summer.",de:"Klein, unter 50 Plätze; im Sommer begrenzt."},
+    access:{es:"Accesible según la carta oficial de playas.",en:"Accessible per the official beach charter.",de:"Barrierefrei laut offizieller Strandcharta."},
+    services:{es:"Restaurantes con terraza y duchas; hamacas por confirmar.",en:"Terrace restaurants and showers; loungers to confirm.",de:"Terrassenrestaurants und Duschen; Liegen zu bestätigen."},
+    best:{es:"Aparcar antes de las 9:30 en julio y agosto.",en:"Park before 9:30 in July and August.",de:"Im Juli und August vor 9:30 parken."},
+    source:"https://www.visitalmunecar.es/blog/playas/playa-de-cotobro/" },
+  "san-cristobal": { tags:["chiringuito","accesible","tranquila"], confirm:[],
+    desc:{es:"Urbana principal del oeste de Almuñécar, aguas tranquilas.",en:"Almuñécar's main western urban beach, calm waters.",de:"Almuñécars wichtigster westlicher Stadtstrand, ruhiges Wasser."},
+    parking:{es:"Más de 100 plazas y subterráneo de pago; superficie regulada en verano.",en:"Over 100 spaces and paid underground; regulated surface in summer.",de:"Über 100 Plätze und kostenpflichtige Tiefgarage; im Sommer reguliert."},
+    access:{es:"Pasarelas hasta el agua, aseos adaptados, sombra y baño asistido.",en:"Boardwalks to the water, adapted toilets, shade and assisted bathing.",de:"Stege ans Wasser, barrierefreie WCs, Schatten und Badehilfe."},
+    services:{es:"Chiringuitos, socorrismo, duchas, hamacas y zona infantil.",en:"Beach bars, lifeguards, showers, loungers and kids area.",de:"Strandbars, Rettungsschwimmer, Duschen, Liegen und Kinderbereich."},
+    best:{es:"Madrugar en julio y agosto.",en:"Early in July and August.",de:"Früh im Juli und August."},
+    source:"https://www.visitalmunecar.es/blog/playas/san-cristobal-la-china/" },
+  "puerta-del-mar": { tags:["accesible","familiar","tranquila"], confirm:["services"],
+    desc:{es:"Urbana céntrica y muy concurrida, junto al centro histórico.",en:"Central, busy urban beach by the old town.",de:"Zentraler, belebter Stadtstrand an der Altstadt."},
+    parking:{es:"Subterráneo de pago; en superficie, casi imposible en verano.",en:"Paid underground; surface almost impossible in summer.",de:"Kostenpflichtige Tiefgarage; oben im Sommer fast unmöglich."},
+    access:{es:"Acceso a nivel, pasarelas, aseos adaptados y baño asistido.",en:"Level access, boardwalks, adapted toilets and assisted bathing.",de:"Ebener Zugang, Stege, barrierefreie WCs und Badehilfe."},
+    services:{es:"Socorrismo, duchas, hamacas y zona infantil; chiringuito en arena por confirmar.",en:"Lifeguards, showers, loungers and kids area; beach bar on sand to confirm.",de:"Rettungsschwimmer, Duschen, Liegen und Kinderbereich; Strandbar zu bestätigen."},
+    source:"https://www.visitalmunecar.es/blog/playas/playa-puerta-del-mar/" },
+  "velilla": { tags:["chiringuito","accesible","familiar","tranquila","aparcamiento"], confirm:[],
+    desc:{es:"La urbana más extensa de Almuñécar, baño tranquilo y protegida del poniente.",en:"Almuñécar's longest urban beach, calm bathing, sheltered from west wind.",de:"Almuñécars längster Stadtstrand, ruhiges Baden, vor Westwind geschützt."},
+    parking:{es:"Público amplio y subterráneo; calle abundante, zona azul en verano.",en:"Large public and underground parking; plenty on street, blue zone in summer.",de:"Großes öffentliches und Tiefgaragen-Parken; viel Straße, im Sommer Blaue Zone."},
+    access:{es:"Pasarelas, aseos adaptados, zona de sombra PMR y sillas anfibias.",en:"Boardwalks, adapted toilets, shaded PRM area and amphibious chairs.",de:"Stege, barrierefreie WCs, Schattenbereich und Amphibienstühle."},
+    services:{es:"Chiringuitos y bares, socorrismo, duchas y hamacas.",en:"Beach bars, lifeguards, showers and loungers.",de:"Strandbars, Rettungsschwimmer, Duschen und Liegen."},
+    best:{es:"Junio y septiembre, mejor que julio y agosto; llegar por la mañana.",en:"June and September over July–August; arrive in the morning.",de:"Juni und September statt Juli–August; morgens kommen."},
+    source:"https://www.visitalmunecar.es/blog/playas/playa-de-velilla/" },
+  "tesorillo": { tags:["chiringuito","familiar","tranquila"], confirm:["access","services"],
+    desc:{es:"Cala urbana pequeña entre rocas, con atalaya.",en:"Small urban cove between rocks, with a watchtower.",de:"Kleine städtische Bucht zwischen Felsen, mit Wachturm."},
+    parking:{es:"Escaso, menos de 50 plazas; zona azul en temporada alta.",en:"Scarce, under 50 spaces; blue zone in high season.",de:"Knapp, unter 50 Plätze; Blaue Zone in der Hochsaison."},
+    access:{es:"Fuentes contradictorias sobre acceso adaptado.",en:"Contradictory sources on adapted access.",de:"Widersprüchliche Quellen zum barrierefreien Zugang."},
+    services:{es:"Chiringuito, duchas y hamacas; aseos y socorrismo por confirmar.",en:"Beach bar, showers and loungers; toilets and lifeguard to confirm.",de:"Strandbar, Duschen und Liegen; WCs und Rettungsschwimmer zu bestätigen."},
+    best:{es:"Antes de las 10:00 o desde las 18:00.",en:"Before 10:00 or from 18:00.",de:"Vor 10:00 oder ab 18:00 Uhr."},
+    source:"https://www.visitalmunecar.es/blog/playas/playa-del-tesorillo/" },
+  "la-guardia": { tags:["chiringuito","familiar","tranquila"], confirm:["access","services"],
+    desc:{es:"Semiurbana extensa entre cultivos y el Peñón, ocupación media.",en:"Long semi-urban beach between fields and the Peñón, medium occupancy.",de:"Langer halbstädtischer Strand zwischen Feldern und dem Peñón."},
+    parking:{es:"Parking grande gratuito al llegar al barrio y plazas en calles.",en:"Large free car park at the neighbourhood entrance and street spaces.",de:"Großer kostenloser Parkplatz am Ortseingang und Straßenplätze."},
+    access:{es:"Fuentes contradictorias: TUR4all cita punto accesible y baño asistido.",en:"Contradictory sources: TUR4all cites accessible point and assisted bathing.",de:"Widersprüchlich: TUR4all nennt barrierefreien Punkt und Badehilfe."},
+    services:{es:"Chiringuitos, socorrismo, duchas y hamacas; aseos por confirmar.",en:"Beach bars, lifeguards, showers and loungers; toilets to confirm.",de:"Strandbars, Rettungsschwimmer, Duschen und Liegen; WCs zu bestätigen."},
+    best:{es:"Llegar temprano para aparcar.",en:"Arrive early to park.",de:"Früh kommen zum Parken."},
+    source:"https://turismosalobrena.com/es/naturaleza-y-costa-tropical/" },
+  "salobrena": { tags:["chiringuito","accesible","familiar"], confirm:["desc"],
+    desc:{es:"La más extensa y urbana de Salobreña (La Charca–Salomar, por confirmar).",en:"Salobreña's longest, most urban beach (La Charca–Salomar, to confirm).",de:"Salobreñas längster Stadtstrand (La Charca–Salomar, zu bestätigen)."},
+    parking:{es:"Más de 100 plazas; zona azul en el paseo en verano.",en:"Over 100 spaces; blue zone on the promenade in summer.",de:"Über 100 Plätze; Blaue Zone an der Promenade im Sommer."},
+    access:{es:"Punto accesible con pasarelas, módulo adaptado y silla anfibia.",en:"Accessible point with boardwalks, adapted module and amphibious chair.",de:"Barrierefreier Punkt mit Stegen, Modul und Amphibienstuhl."},
+    services:{es:"Chiringuitos, socorrismo, duchas, aseos y hamacas.",en:"Beach bars, lifeguards, showers, toilets and loungers.",de:"Strandbars, Rettungsschwimmer, Duschen, WCs und Liegen."},
+    source:"https://turismosalobrena.com/es/naturaleza-y-costa-tropical/" },
+  "poniente-motril": { tags:["chiringuito","accesible","familiar","tranquila"], confirm:[],
+    desc:{es:"Urbana extensa y familiar, aguas tranquilas y paseo marítimo.",en:"Long, family urban beach, calm waters and promenade.",de:"Langer Familien-Stadtstrand, ruhiges Wasser und Promenade."},
+    parking:{es:"Más de 100 plazas gratuitas junto al paseo; se llena en verano.",en:"Over 100 free spaces by the promenade; fills in summer.",de:"Über 100 kostenlose Plätze an der Promenade; im Sommer voll."},
+    access:{es:"Pasarelas anchas, aseos adaptados y dos sillas anfibias.",en:"Wide boardwalks, adapted toilets and two amphibious chairs.",de:"Breite Stege, barrierefreie WCs und zwei Amphibienstühle."},
+    services:{es:"Chiringuitos, socorrismo, duchas, hamacas y zona infantil.",en:"Beach bars, lifeguards, showers, loungers and kids area.",de:"Strandbars, Rettungsschwimmer, Duschen, Liegen und Kinderbereich."},
+    best:{es:"Antes de las 9:30–10:00 en julio y agosto para aparcar.",en:"Before 9:30–10:00 in July and August to park.",de:"Im Juli und August vor 9:30–10:00 zum Parken."},
+    source:"https://motrilturismo.com/es/playas/playa-poniente" },
+  "playa-granada": { tags:["chiringuito","accesible","aparcamiento"], confirm:[],
+    desc:{es:"Semiurbana junto a zona residencial y golf; pádel-surf y windsurf.",en:"Semi-urban by housing and golf; paddle-surf and windsurf.",de:"Halbstädtisch bei Wohngebiet und Golf; Paddel-Surf und Windsurf."},
+    parking:{es:"Dos bolsas de aparcamiento, más de 100 plazas.",en:"Two parking areas, over 100 spaces.",de:"Zwei Parkflächen, über 100 Plätze."},
+    access:{es:"Pasarelas con baranda, aseos adaptados y dos sillas anfibias.",en:"Boardwalks with rails, adapted toilets and two amphibious chairs.",de:"Stege mit Geländer, barrierefreie WCs und zwei Amphibienstühle."},
+    services:{es:"Chiringuitos en temporada, socorrismo, duchas y alquileres.",en:"Seasonal beach bars, lifeguards, showers and rentals.",de:"Strandbars in der Saison, Rettungsschwimmer, Duschen und Verleih."},
+    best:{es:"Aparcar antes de las 10:00 o al atardecer en julio y agosto.",en:"Park before 10:00 or at sunset in July and August.",de:"Im Juli und August vor 10:00 oder bei Sonnenuntergang parken."},
+    source:"https://motrilturismo.com/es/playas/playa-granada" },
+  "carchuna": { tags:["accesible","aparcamiento"], confirm:["services"],
+    desc:{es:"Semiurbana extensa, aguas cristalinas y profundas.",en:"Long semi-urban beach, crystal-clear deep waters.",de:"Langer halbstädtischer Strand, kristallklares tiefes Wasser."},
+    parking:{es:"Dos zonas principales, más de 100 plazas.",en:"Two main areas, over 100 spaces.",de:"Zwei Hauptflächen, über 100 Plätze."},
+    access:{es:"Dos puntos accesibles en temporada con pasarelas.",en:"Two accessible points in season with boardwalks.",de:"Zwei barrierefreie Punkte in der Saison mit Stegen."},
+    services:{es:"Socorrismo, duchas y aseos; chiringuito en la playa por confirmar.",en:"Lifeguards, showers and toilets; beach bar to confirm.",de:"Rettungsschwimmer, Duschen und WCs; Strandbar zu bestätigen."},
+    source:"https://motrilturismo.com/es/playas/playa-carchuna" },
+  "calahonda-granada": { tags:["accesible","tranquila"], confirm:["services"],
+    desc:{es:"Urbana, aguas profundas y transparentes, casi siempre en calma.",en:"Urban, deep clear waters, almost always calm.",de:"Städtisch, tiefes klares Wasser, fast immer ruhig."},
+    parking:{es:"Tres zonas, 50–100 plazas.",en:"Three areas, 50–100 spaces.",de:"Drei Flächen, 50–100 Plätze."},
+    access:{es:"Pasarelas hasta el baño y aseos adaptados.",en:"Boardwalks to the bathing area and adapted toilets.",de:"Stege zur Badezone und barrierefreie WCs."},
+    services:{es:"Socorrismo, duchas, hamacas y zona infantil; chiringuito por confirmar.",en:"Lifeguards, showers, loungers and kids area; beach bar to confirm.",de:"Rettungsschwimmer, Duschen, Liegen und Kinderbereich; Strandbar zu bestätigen."},
+    source:"https://motrilturismo.com/es/playas/playa-calahonda" },
+  "castell-de-ferro": { tags:["chiringuito","accesible","familiar"], confirm:[],
+    desc:{es:"Urbana con paseo marítimo en el núcleo de Castell de Ferro.",en:"Urban with promenade in Castell de Ferro village.",de:"Städtisch mit Promenade im Ort Castell de Ferro."},
+    parking:{es:"50–100 plazas; autobús interurbano junto a la playa.",en:"50–100 spaces; intercity bus by the beach.",de:"50–100 Plätze; Überlandbus am Strand."},
+    access:{es:"Acceso adaptado, pasarelas, aseos adaptados y apoyo al baño.",en:"Adapted access, boardwalks, adapted toilets and bathing support.",de:"Barrierefreier Zugang, Stege, WCs und Badehilfe."},
+    services:{es:"Chiringuitos en el paseo, socorrismo, duchas y zona infantil.",en:"Promenade beach bars, lifeguards, showers and kids area.",de:"Strandbars an der Promenade, Rettungsschwimmer, Duschen und Kinderbereich."},
+    best:{es:"Antes de las 10:00 o desde las 18:00.",en:"Before 10:00 or from 18:00.",de:"Vor 10:00 oder ab 18:00 Uhr."},
+    source:"https://www.inspain.org/es/granada/gualchos/playas/castell-de-ferro/" },
+  "la-mamola": { tags:["chiringuito","familiar","tranquila","aparcamiento"], confirm:["access"],
+    desc:{es:"Urbana de arena oscura y aguas tranquilas, con paseo marítimo.",en:"Urban dark-sand beach, calm waters, with promenade.",de:"Städtischer Strand mit dunklem Sand, ruhiges Wasser, Promenade."},
+    parking:{es:"Más de 100 plazas; autobús interurbano cerca.",en:"Over 100 spaces; intercity bus nearby.",de:"Über 100 Plätze; Überlandbus in der Nähe."},
+    access:{es:"Fuentes contradictorias sobre acceso adaptado.",en:"Contradictory sources on adapted access.",de:"Widersprüchliche Quellen zum barrierefreien Zugang."},
+    services:{es:"Chiringuitos en el paseo, socorrismo, duchas y zona infantil.",en:"Promenade beach bars, lifeguards, showers and kids area.",de:"Strandbars an der Promenade, Rettungsschwimmer, Duschen und Kinderbereich."},
+    source:"https://www.spain.info/es/playa/mamola/" },
+  "melicena": { tags:["chiringuito","accesible","familiar","tranquila"], confirm:[],
+    desc:{es:"Tranquila, de arena oscura y ocupación baja.",en:"Quiet, dark sand, low occupancy.",de:"Ruhig, dunkler Sand, wenig besucht."},
+    parking:{es:"Menos de 50 plazas en el núcleo; en verano no se estaciona en el paseo.",en:"Under 50 spaces in the village; no promenade parking in summer.",de:"Unter 50 Plätze im Ort; im Sommer kein Parken an der Promenade."},
+    access:{es:"Acceso para movilidad reducida en varias fichas.",en:"Reduced-mobility access in several listings.",de:"Zugang für eingeschränkte Mobilität in mehreren Einträgen."},
+    services:{es:"Chiringuito, aseos y duchas.",en:"Beach bar, toilets and showers.",de:"Strandbar, WCs und Duschen."},
+    best:{es:"Antes de las 10:00 o desde las 18:00.",en:"Before 10:00 or from 18:00.",de:"Vor 10:00 oder ab 18:00 Uhr."},
+    source:"https://www.inspain.org/es/granada/sorvilan/playas/melicena/" },
+  "la-rabita": { tags:["chiringuito","accesible","familiar"], confirm:[],
+    desc:{es:"Urbana de grava frente al pueblo, aguas tranquilas.",en:"Urban gravel beach facing the village, calm waters.",de:"Städtischer Kiesstrand vor dem Ort, ruhiges Wasser."},
+    parking:{es:"50–100 plazas en calles del pueblo y zona del paseo.",en:"50–100 spaces on village streets and promenade area.",de:"50–100 Plätze in Ortsstraßen und an der Promenade."},
+    access:{es:"Acceso adaptado/PMR en varias fichas.",en:"Adapted/PRM access in several listings.",de:"Barrierefreier Zugang in mehreren Einträgen."},
+    services:{es:"Chiringuitos, socorrismo, duchas y zona infantil/deportiva.",en:"Beach bars, lifeguards, showers and kids/sports area.",de:"Strandbars, Rettungsschwimmer, Duschen und Kinder-/Sportbereich."},
+    source:"https://www.inspain.org/es/granada/albunol/playas/la-rabita/" },
+};
+
+const infoFor = id => BEACH_INFO[id] || { tags: [], confirm: [] };
+
+// Puntuación de «mejores hoy» dentro de un tramo: solo semáforo real del
+// momento (verde < amarillo < rojo; a igualdad, menos oleaje y viento).
+function bestToday(beaches, beachData, limit = 3) {
+  const rank = { green: 0, yellow: 1, red: 2 };
+  return beaches.filter(b => beachData[b.id])
+    .map(b => ({ b, d: beachData[b.id], l: light(beachData[b.id].wave, beachData[b.id].wind) }))
+    .sort((x, y) => rank[x.l] - rank[y.l] || x.d.wave - y.d.wave || x.d.wind - y.d.wind)
+    .slice(0, limit).map(x => x.b.id);
+}
+
+// Filtro visitante: texto (nombre/municipio, sin acentos), tramo y etiquetas.
+const normTxt = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function filterBeaches(beaches, { query = "", stretch = "costa-tropical", tags = [] } = {}) {
+  const q = normTxt(query.trim());
+  return beaches.filter(b =>
+    stretch === "costa-tropical" &&
+    (!q || normTxt(`${b.name} ${b.town}`).includes(q)) &&
+    tags.every(tag => infoFor(b.id).tags.includes(tag)));
+}
+
 const T = {
   es: {
     tagline: "¿Cómo está la playa ahora?",
@@ -106,6 +288,11 @@ const T = {
     sponsorLink: "Valores y patrocinio: desde 50 €/mes por playa →",
     affiliateLink: "¿Conoces tu zona? Sé afiliado Vermar: 30% de lo cobrado →",
     detailSponsor: b => `Patrocina ${b} desde 50 €/mes →`,
+    whereAreYou: "¿Dónde estás?", searchPh: "Buscar playa o pueblo…", bestToday: "Mejores hoy en tu tramo",
+    bestNote: "Según el semáforo de ahora mismo, sin ranking inventado.", comingSoon: "Este tramo aún no tiene playas en Vermar. Estamos empezando por la Costa Tropical.",
+    noResults: "Ninguna playa encaja con ese filtro.", moreAbout: "Más sobre esta playa", parking: "Aparcamiento",
+    access: "Accesibilidad", services: "Servicios", bestMoment: "Mejor momento", toConfirm: "por confirmar",
+    sourceInfo: "Fuente", tags: { chiringuito: "Con chiringuito", accesible: "Accesible", aparcamiento: "Aparcamiento fácil", tranquila: "Tranquila", familiar: "Familiar", nudista: "Nudista" },
   },
   en: {
     tagline: "How is the beach right now?",
@@ -130,6 +317,11 @@ const T = {
     sponsorLink: "Values and sponsorship: from €50/month per beach →",
     affiliateLink: "Know your area? Be a Vermar affiliate: 30% of what is collected →",
     detailSponsor: b => `Sponsor ${b} from €50/month →`,
+    whereAreYou: "Where are you?", searchPh: "Search beach or town…", bestToday: "Best today in your stretch",
+    bestNote: "By the current traffic light, no invented ranking.", comingSoon: "This stretch has no beaches on Vermar yet. We are starting with the Costa Tropical.",
+    noResults: "No beach matches that filter.", moreAbout: "More about this beach", parking: "Parking",
+    access: "Accessibility", services: "Services", bestMoment: "Best moment", toConfirm: "to confirm",
+    sourceInfo: "Source", tags: { chiringuito: "Beach bar", accesible: "Accessible", aparcamiento: "Easy parking", tranquila: "Quiet", familiar: "Family", nudista: "Naturist" },
   },
   de: {
     tagline: "Wie ist der Strand gerade?",
@@ -154,9 +346,16 @@ const T = {
     sponsorLink: "Werte und Sponsoring: ab 50 €/Monat pro Strand →",
     affiliateLink: "Kennen Sie Ihre Zone? Vermar-Partner werden: 30 % vom Eingezogenen →",
     detailSponsor: b => `${b} sponsern ab 50 €/Monat →`,
+    whereAreYou: "Wo sind Sie?", searchPh: "Strand oder Ort suchen…", bestToday: "Heute am besten in Ihrem Abschnitt",
+    bestNote: "Nach der aktuellen Ampel, kein erfundenes Ranking.", comingSoon: "Dieser Abschnitt hat noch keine Strände auf Vermar. Wir starten mit der Costa Tropical.",
+    noResults: "Kein Strand passt zu diesem Filter.", moreAbout: "Mehr über diesen Strand", parking: "Parken",
+    access: "Barrierefreiheit", services: "Service", bestMoment: "Bester Moment", toConfirm: "zu bestätigen",
+    sourceInfo: "Quelle", tags: { chiringuito: "Strandbar", accesible: "Barrierefrei", aparcamiento: "Leichtes Parken", tranquila: "Ruhig", familiar: "Familie", nudista: "FKK" },
   },
 };
 
+let stretch = (typeof localStorage !== "undefined" && localStorage.getItem("vermar-stretch")) || "costa-tropical";
+let query = ""; const activeTags = new Set();
 let lang = (typeof localStorage !== "undefined" && localStorage.getItem("vermar-lang")) || "es";
 let data = {};
 const staleIds = new Set(); // playas que se ven desde caché, aún sin refrescar
@@ -259,7 +458,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, BEACHES, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
+if (typeof module !== "undefined") module.exports = { light, BEACHES, BEACH_INFO, infoFor, bestToday, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -270,9 +469,38 @@ function render() {
     document.getElementById(id).textContent = t[key];
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
 
+  // Selector de tramo explícito y humano, recuerda la elección. Sin geolocalización.
+  const stretchName = st => (st.name && (st.name[lang] || st.name.es)) || st.id;
+  document.getElementById("whereLabel").textContent = t.whereAreYou;
+  document.getElementById("stretchRow").innerHTML = COAST_STRETCHES
+    .filter(st => st.id !== "siguientes-tramos")
+    .map(st => `<button class="chip${st.id === stretch ? " on" : ""}" data-stretch="${st.id}">${esc(stretchName(st))}${st.status !== "en-marcha" ? " ·" : ""}</button>`).join("");
+  document.querySelectorAll("[data-stretch]").forEach(c => c.onclick = () => {
+    stretch = c.dataset.stretch; localStorage.setItem("vermar-stretch", stretch); render();
+  });
+  const search = document.getElementById("search");
+  search.placeholder = t.searchPh; if (search.value !== query) search.value = query;
+  document.getElementById("tagRow").innerHTML = Object.keys(t.tags)
+    .map(tag => `<button class="chip small${activeTags.has(tag) ? " on" : ""}" data-tag="${tag}">${t.tags[tag]}</button>`).join("");
+  document.querySelectorAll("[data-tag]").forEach(c => c.onclick = () => {
+    activeTags.has(c.dataset.tag) ? activeTags.delete(c.dataset.tag) : activeTags.add(c.dataset.tag); render();
+  });
+
   const grid = document.getElementById("grid");
+  if (stretch !== "costa-tropical") {
+    document.getElementById("bestBox").innerHTML = "";
+    grid.innerHTML = `<p class="loading">${t.comingSoon}</p>`; return;
+  }
   if (!Object.keys(data).length) { grid.innerHTML = `<p class="loading">${t.loading}</p>`; return; }
-  grid.innerHTML = BEACHES.map(b => {
+  const visible = filterBeaches(BEACHES, { query, stretch, tags: [...activeTags] });
+  const best = bestToday(visible, data);
+  document.getElementById("bestBox").innerHTML = best.length ? `
+    <div class="best"><strong>⭐ ${t.bestToday}</strong><span>${t.bestNote}</span>
+    <div class="bestrow">${best.map(id => { const b = BEACHES.find(x => x.id === id), d = data[id];
+      return `<button class="bestchip" data-best="${id}"><span class="dot ${light(d.wave, d.wind)}"></span>${esc(b.name)} · ${fmt(d.wave, 2)} m</button>`; }).join("")}</div></div>` : "";
+  document.querySelectorAll("[data-best]").forEach(c => c.onclick = () => openDetail(c.dataset.best));
+  if (!visible.length) { grid.innerHTML = `<p class="loading">${t.noResults}</p>`; return; }
+  grid.innerHTML = visible.map(b => {
     const d = data[b.id]; if (!d) return "";
     const l = light(d.wave, d.wind);
     return `<button class="card" data-id="${b.id}" aria-label="${b.name}">
@@ -293,6 +521,19 @@ function render() {
       </div></button>`;
   }).join("");
   grid.querySelectorAll(".card").forEach(c => c.onclick = () => openDetail(c.dataset.id));
+}
+
+function moreBlock(b, t) {
+  const info = infoFor(b.id);
+  if (!info.desc) return "";
+  const row = (label, field) => info[field] ? `<div><dt>${label}${info.confirm.includes(field) ? ` <em>(${t.toConfirm})</em>` : ""}</dt><dd>${esc(info[field][lang] || info[field].es)}</dd></div>` : "";
+  const chips = info.tags.map(tag => `<span class="minichip">${t.tags[tag] || tag}</span>`).join("");
+  return `<details class="more"><summary>${t.moreAbout}</summary>
+    <p>${esc(info.desc[lang] || info.desc.es)}${info.confirm.includes("desc") ? ` <em>(${t.toConfirm})</em>` : ""}</p>
+    ${chips ? `<p class="minichips">${chips}</p>` : ""}
+    <dl>${row(t.parking, "parking")}${row(t.access, "access")}${row(t.services, "services")}${row(t.bestMoment, "best")}</dl>
+    ${info.source ? `<p class="infosrc">${t.sourceInfo}: <a href="${esc(info.source)}" target="_blank" rel="noopener">${esc(new URL(info.source).hostname)}</a></p>` : ""}
+  </details>`;
 }
 
 function openDetail(id) {
@@ -338,6 +579,7 @@ function openDetail(id) {
       <div><b>${d.sunrise}</b><span>🌅 ${t.sunrise}</span></div>
       <div><b>${d.sunset}</b><span>🌇 ${t.sunset}</span></div>
     </div>
+    ${moreBlock(b, t)}
     ${sponsorBlock}
     <a class="share" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">${t.share}</a>
     <a class="detail-sponsor" href="patrocinio.html">${t.detailSponsor(b.name)}</a>`;
@@ -348,6 +590,7 @@ if (typeof document !== "undefined") {
   document.querySelectorAll(".langs button").forEach(b => b.onclick = () => {
     lang = b.dataset.lang; localStorage.setItem("vermar-lang", lang); render();
   });
+  document.getElementById("search").addEventListener("input", e => { query = e.target.value; render(); });
   document.getElementById("close").onclick = () => {
     document.getElementById("detail").hidden = true;
     history.replaceState(null, "", location.pathname);

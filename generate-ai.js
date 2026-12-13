@@ -3,7 +3,7 @@
 // Uso: node generate-ai.js   (regenera playas.json, llms.txt y el JSON-LD de index.html)
 const fs = require("fs");
 const path = require("path");
-const { BEACHES, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, affiliateWhatsAppUrl } = require("./app.js");
+const { BEACHES, BEACH_INFO, infoFor, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, affiliateWhatsAppUrl } = require("./app.js");
 
 const SITE = "https://vermar.onrender.com";
 const dir = __dirname;
@@ -26,6 +26,17 @@ const beaches = BEACHES.map(b => ({
     nivelesEurMesTemporada: { basico: 50, destacado: 90, exclusivo: 150 },
     url: `${SITE}/patrocinio.html`,
     whatsapp: `https://wa.me/${SPONSOR_WHATSAPP}?text=${encodeURIComponent(`Hola, quiero patrocinar la playa ${b.name} en Vermar`)}`,
+  },
+  visitante: {
+    tramo: "costa-tropical",
+    etiquetas: infoFor(b.id).tags,
+    descripcion: infoFor(b.id).desc ? infoFor(b.id).desc.es : null,
+    aparcamiento: infoFor(b.id).parking ? infoFor(b.id).parking.es : null,
+    accesibilidad: infoFor(b.id).access ? infoFor(b.id).access.es : null,
+    servicios: infoFor(b.id).services ? infoFor(b.id).services.es : null,
+    mejorMomento: infoFor(b.id).best ? infoFor(b.id).best.es : null,
+    porConfirmar: infoFor(b.id).confirm,
+    fuente: infoFor(b.id).source || null,
   },
   afiliado: {
     zona: AFFILIATE_ZONES[b.id] || "libre",
@@ -106,6 +117,13 @@ ${beaches.some(b => b.camara.enVivo)
   oleaje < 1 m y viento < 35 km/h; rojo en el resto. Es orientativo y no
   sustituye la bandera del socorrista.
 - Sin registro ni muro para consultar. Sin cifras de audiencia publicadas.
+- Visitante: selector de tramo explícito «¿Dónde estás?» (recuerda la
+  elección, sin geolocalización), buscador por playa/pueblo y filtros
+  (chiringuito, accesible, aparcamiento fácil, tranquila, familiar, nudista).
+  «Mejores hoy» se calcula dentro del tramo elegido solo con el semáforo del
+  momento; no hay ranking inventado. Cada playa tiene «Más sobre esta playa»
+  con descripción, aparcamiento, accesibilidad y servicios investigados;
+  lo dudoso va marcado «por confirmar» (campo porConfirmar en playas.json).
 
 ## Datos estructurados
 
@@ -141,7 +159,7 @@ ${beaches.some(b => b.camara.enVivo)
 
 ## Playas
 
-${beaches.map(b => `- [${b.nombre} (${b.municipio})](${b.url}): ${b.coordenadas.latitud}, ${b.coordenadas.longitud}; cámara ${b.camara.estado}; patrocinio ${b.patrocinio.disponible ? "disponible" : "ocupado"} desde 50 €/mes; zona de afiliado ${b.afiliado.zona}`).join("\n")}
+${beaches.map(b => `- [${b.nombre} (${b.municipio})](${b.url}): ${b.coordenadas.latitud}, ${b.coordenadas.longitud}; etiquetas ${b.visitante.etiquetas.join(", ") || "—"}; cámara ${b.camara.estado}; patrocinio ${b.patrocinio.disponible ? "disponible" : "ocupado"} desde 50 €/mes; zona de afiliado ${b.afiliado.zona}`).join("\n")}
 
 ## Contacto
 

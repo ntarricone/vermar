@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, BEACHES, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, BEACHES, BEACH_INFO, infoFor, bestToday, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -218,6 +218,42 @@ const kit = fs.readFileSync("KIT-AFILIADO.md", "utf8");
 for (const txt of ["Guion de captación", "Checklist del primer acuerdo", "30 %",
   "sin permanencia", "No cobrar nada"])
   assert.ok(kit.includes(txt), "kit incluye " + txt);
+
+
+// Visitante: info por playa con fuente, filtros, mejores hoy por tramo, sin geolocalización.
+assert.deepStrictEqual(Object.keys(BEACH_INFO).sort(), BEACHES.map(b => b.id).sort());
+for (const b of BEACHES) {
+  const info = infoFor(b.id);
+  assert.ok(info.desc.es && info.desc.en && info.desc.de, "desc 3 idiomas " + b.id);
+  assert.ok(info.parking.es && info.access.es && info.services.es, "info " + b.id);
+  assert.ok(/^https:\/\//.test(info.source), "fuente " + b.id);
+  for (const tag of info.tags)
+    assert.ok(["chiringuito","accesible","aparcamiento","tranquila","familiar","nudista"].includes(tag), tag);
+  const pj = playas.playas.find(x => x.slug === b.id);
+  assert.deepStrictEqual(pj.visitante.etiquetas, info.tags);
+  assert.deepStrictEqual(pj.visitante.porConfirmar, info.confirm);
+  assert.strictEqual(pj.visitante.fuente, info.source);
+}
+assert.ok(infoFor("cantarrijan").tags.includes("nudista"));
+assert.ok(infoFor("canuelo").tags.includes("nudista"));
+assert.ok(!BEACHES.some(b => b.id !== "cantarrijan" && b.id !== "canuelo" && infoFor(b.id).tags.includes("nudista")),
+  "nudista solo donde consta");
+assert.ok(infoFor("la-herradura").tags.includes("accesible"));
+assert.ok(infoFor("el-playazo").confirm.includes("access"), "dudoso marcado por confirmar");
+assert.deepStrictEqual(filterBeaches(BEACHES, { query: "herradura" }).map(b => b.id), ["la-herradura"]);
+assert.deepStrictEqual(filterBeaches(BEACHES, { query: "ALMUNECAR" }).length, 6);
+assert.ok(filterBeaches(BEACHES, { tags: ["nudista"] }).every(b => ["cantarrijan","canuelo"].includes(b.id)));
+assert.strictEqual(filterBeaches(BEACHES, { stretch: "almeria" }).length, 0, "tramo sin playas aún");
+const fakeData = Object.fromEntries(BEACHES.map((b, i) => [b.id, { wave: i / 50, wind: 5 }]));
+assert.deepStrictEqual(bestToday(BEACHES, fakeData), BEACHES.slice(0, 3).map(b => b.id),
+  "mejores hoy = menor oleaje en verde, sin ranking inventado");
+for (const txt of ["¿Dónde estás?", "Where are you?", "Wo sind Sie?", "Mejores hoy en tu tramo",
+  "Más sobre esta playa", "More about this beach", "Mehr über diesen Strand",
+  "vermar-stretch", "por confirmar"])
+  assert.ok(html.includes(txt), "visitante incluye " + txt);
+assert.ok(!html.includes("geolocation"), "sin geolocalización");
+assert.ok(fs.readFileSync("DATOS-PLAYAS.md", "utf8").includes("Por confirmar"));
+assert.ok(llms.includes("¿Dónde estás?") && llms.includes("por confirmar"));
 
 (async () => {
   // Reintentos con backoff: falla dos veces (red y HTTP 503) y a la tercera entra.
