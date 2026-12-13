@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -318,31 +318,55 @@ for (const txt of ["wave_height_max", "wind_speed_10m_max", "temperature_2m_max"
 assert.ok(html.indexOf("${forecastBlock(d, t)}") > html.indexOf('class="bigmetrics"'), "pronóstico tras lo de hoy");
 assert.ok(html.indexOf("${forecastBlock(d, t)}") < html.indexOf("${athleteBlock(b, d, t)}"), "pronóstico antes que deportistas");
 
-// Énfasis ligero al tocar un día: ventana diurna más calmada y una sola línea.
+// Popup del día: tramos solo con luz y según intención, sin «mejor» genérico.
 const hourlyFc = [];
 for (let h = 0; h < 24; h++)
   hourlyFc.push({ time: `2026-12-14T${String(h).padStart(2, "0")}:00`,
-    wind: h >= 10 && h <= 12 ? 4 : 18, gust: 25, dir: 45 });
-const cw = calmWindow(hourlyFc, "2026-12-14");
+    wind: h >= 17 ? 1 : (h >= 10 && h <= 12 ? 4 : (h >= 14 && h <= 16 ? 30 : 18)),
+    wave: h >= 14 && h <= 16 ? 1.2 : 0.2, gust: 25, dir: 45 });
+const sunriseFc = "2026-12-14T08:20", sunsetFc = "2026-12-14T17:59";
+// Aunque 17:00–20:00 sea lo más calmado, en diciembre ya es de noche.
+const cw = calmWindow(hourlyFc, "2026-12-14", sunriseFc, sunsetFc);
 assert.strictEqual(cw.start, "10:00"); assert.strictEqual(cw.end, "13:00");
 assert.strictEqual(Math.round(cw.wind), 4);
-assert.strictEqual(calmWindow(hourlyFc, "2026-12-15"), null, "sin horas de ese día, sin ventana");
-assert.strictEqual(calmWindow(null, "2026-12-14"), null);
+assert.strictEqual(calmWindow(hourlyFc, "2026-12-14"), null, "sin amanecer/atardecer no se inventa ventana");
+assert.strictEqual(calmWindow(hourlyFc, "2026-12-15", sunriseFc, sunsetFc), null, "sin horas de ese día, sin ventana");
+assert.strictEqual(calmWindow(null, "2026-12-14", sunriseFc, sunsetFc), null);
+const windyFc = dayWindow(hourlyFc, "2026-12-14", sunriseFc, sunsetFc, "windy");
+assert.strictEqual(windyFc.start, "14:00", "windsurf/kite: tramo con más viento");
+const wavyFc = dayWindow(hourlyFc, "2026-12-14", sunriseFc, sunsetFc, "wavy");
+assert.strictEqual(wavyFc.start, "14:00", "surf: tramo con más oleaje");
+assert.ok(wavyFc.wave > 1);
+assert.strictEqual(sportWindowMode("surf"), "wavy");
+assert.strictEqual(sportWindowMode("windsurf"), "windy");
+assert.strictEqual(sportWindowMode("kitesurf"), "windy");
+assert.strictEqual(sportWindowMode("SUP"), "calm");
+assert.strictEqual(sportWindowMode("buceo"), "calm");
 const fcBest = buildForecast(
   { time: ["2026-12-13", "2026-12-14"], wave_height_max: [0.5, 0.1] },
   { time: ["2026-12-13", "2026-12-14"], wind_speed_10m_max: [8, 20],
     temperature_2m_max: [18, 18], temperature_2m_min: [12, 12],
-    wind_direction_10m_dominant: [47, 45] },
+    wind_direction_10m_dominant: [47, 45],
+    sunrise: ["2026-12-13T08:19", sunriseFc], sunset: ["2026-12-13T17:59", sunsetFc] },
   "2026-12-13T18:22", hourlyFc);
-assert.strictEqual(fcBest[0].best.start, "10:00", "mejor momento pegado al día");
+assert.strictEqual(fcBest[0].windows.calm.start, "10:00", "tramo calmado pegado al día");
+assert.strictEqual(fcBest[0].windows.windy.start, "14:00");
+assert.strictEqual(fcBest[0].windows.wavy.start, "14:00");
+assert.strictEqual(fcBest[0].sunrise, "08:20"); assert.strictEqual(fcBest[0].sunset, "17:59");
 for (const [l, txt] of [["es", "Toca un día"], ["en", "Tap a day"], ["de", "Tag antippen"]])
   assert.ok(T[l].forecastTap.includes(txt), "hint " + l);
-for (const txt of ["data-fdate", "data-fline", "aria-pressed", "forecastTap", "calmWindow", "forecastBest"])
-  assert.ok(html.includes(txt), "énfasis día incluye " + txt);
+for (const l of ["es", "en", "de"]) {
+  assert.ok(T[l].forecastCalm && T[l].forecastWindy && T[l].forecastWavy && T[l].forecastRough, "tramos " + l);
+  assert.ok(!/mejor|best|beste/i.test(T[l].forecastTap), "sin mejor genérico " + l);
+}
+for (const txt of ["data-fdate", "showDayPopup", "dayPopup", "forecastCalm", "forecastWindy",
+  "forecastWavy", "sportWindowMode", "hourly=wave_height", 'activeTags.has("nautica")'])
+  assert.ok(html.includes(txt), "popup día incluye " + txt);
+assert.ok(!html.includes("data-fline"), "sin línea inline antigua");
 const cssFc = fs.readFileSync("styles.css", "utf8");
-for (const txt of [".frow.on{", ".fline{", ".fline[hidden]{display:none}"])
-  assert.ok(cssFc.includes(txt), "css énfasis incluye " + txt);
-
+for (const txt of [".frow.on{", ".day-card{", ".daymetrics{", "#dayPopup{", "#dayPopup[hidden]"])
+  assert.ok(cssFc.includes(txt), "css popup día incluye " + txt);
+assert.ok(fs.readFileSync("index.html", "utf8").includes('id="dayPopup"'), "contenedor popup día");
 
 // Detalle móvil: cabecera siempre visible con volver, marca, idioma y patrocinador.
 const idx = fs.readFileSync("index.html", "utf8"), css = fs.readFileSync("styles.css", "utf8");
