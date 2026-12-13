@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -265,6 +265,17 @@ assert.strictEqual(knots(null), null);
 assert.strictEqual(compass(0), "N"); assert.strictEqual(compass(45), "NE");
 assert.strictEqual(compass(225), "SO"); assert.strictEqual(compass(225, "en"), "SW");
 assert.strictEqual(compass(270, "de"), "W"); assert.strictEqual(compass(null), null);
+// Náutica: tendencia, mejor ventana diurna, neopreno y orientación con fuente.
+const hourly = Array.from({length: 36}, (_, i) => ({ time: `2026-12-13T${String(i % 24).padStart(2,"0")}:00`.replace("2026-12-13", i < 24 ? "2026-12-13" : "2026-12-14"),
+  wind: i === 15 ? 37.04 : 9.26, gust: 18.52, dir: 270 }));
+assert.strictEqual(windTrend(hourly, "2026-12-13T13:45").direction, "rising");
+const win = bestWindWindow(hourly, "2026-12-13T13:45", "08:14", "17:58");
+assert.strictEqual(win.when, "today"); assert.ok(Math.abs(win.avgKn - 10) < 0.01);
+assert.strictEqual(wetsuitFor(16.6), "s43"); assert.strictEqual(wetsuitFor(25), "none"); assert.strictEqual(wetsuitFor(null), null);
+for (const lang of ["es","en","de"]) for (const k of ["forAthletes","bestWindow","modelNote","suit"])
+  assert.ok(T[lang][k], `falta ${k} en ${lang}`);
+assert.ok(nauticalFor("playa-granada").orientationSource.includes("awa-watersports"));
+assert.ok(!nauticalFor("velilla").orientation, "sin orientación inventada");
 assert.deepStrictEqual(Object.keys(NAUTICAL).sort(),
   ["burriana","calahonda-granada","cantarrijan","castell-de-ferro","la-herradura","maro","playa-granada","velilla"]);
 for (const [id, n] of Object.entries(NAUTICAL)) {
@@ -282,7 +293,7 @@ for (const b of BEACHES) if (!nauticalFor(b.id))
 assert.deepStrictEqual(filterBeaches(BEACHES, { tags: ["nautica"] }).map(b => b.id).sort(),
   Object.keys(NAUTICAL).sort());
 for (const txt of ["Para deportes náuticos", "For water sports", "Für Wassersport",
-  "wind_gusts_10m", "wind_direction_10m", "rachas", "gusts", "Böen", "windhero"])
+  "wind_gusts_10m", "wind_direction_10m", "hourly=wind_speed_10m", "swell_wave_period", "rachas", "gusts", "Böen", "windhero", "athleteBlock", "Para deportistas"])
   assert.ok(html.includes(txt), "náutica incluye " + txt);
 assert.ok(llms.includes("deportes náuticos") && llms.includes("nudos"));
 

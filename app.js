@@ -251,9 +251,13 @@ const NAUTICAL = {
   "burriana": { activities:["SUP"], source:"https://educare-aventura.com/" },
   "maro": { activities:["SUP"], source:"https://educare-aventura.com/" },
   "cantarrijan": { activities:["buceo"], source:"https://www.buceomarina.com/" },
-  "la-herradura": { activities:["windsurf","SUP","buceo"], source:"https://windsurflaherradura.com/" },
+  "la-herradura": { activities:["windsurf","SUP","buceo"], source:"https://windsurflaherradura.com/",
+    orientation:{ es:"Surf: swell ideal SO, O o S; viento offshore N/NE.", en:"Surf: ideal swell SW, W or S; offshore wind N/NE.", de:"Surf: idealer Swell SW, W oder S; Offshore-Wind N/NO." },
+    orientationSource:"https://shaperseurope.org/spots/andalucia-mediterranea/la-herradura/" },
   "velilla": { activities:["windsurf"], source:"https://www.turismocostatropical.es/actividades-nauticas/" },
-  "playa-granada": { activities:["kitesurf","windsurf","SUP"], source:"https://awa-watersports.com/granada/" },
+  "playa-granada": { activities:["kitesurf","windsurf","SUP"], source:"https://awa-watersports.com/granada/",
+    orientation:{ es:"Funciona con poniente y levante en la misma playa; térmica de poniente de tarde en verano.", en:"Works with both west and east winds on the same beach; afternoon west thermal in summer.", de:"Funktioniert mit West- und Ostwind am selben Strand; nachmittags West-Thermik im Sommer." },
+    orientationSource:"https://awa-watersports.com/granada/kitesurf/" },
   "calahonda-granada": { activities:["buceo"], source:"https://www.turismocostatropical.es/actividades-nauticas/" },
   "castell-de-ferro": { activities:["buceo"], source:"https://www.turismocostatropical.es/actividades-nauticas/" },
 };
@@ -309,6 +313,11 @@ const T = {
     access: "Accesibilidad", services: "Servicios", bestMoment: "Mejor momento", toConfirm: "por confirmar",
     sourceInfo: "Fuente", tags: { nautica: "🌊 Para deportes náuticos", chiringuito: "Con chiringuito", accesible: "Accesible", aparcamiento: "Aparcamiento fácil", tranquila: "Tranquila", familiar: "Familiar", nudista: "Nudista" },
     gusts: "rachas", nautical: "Deportes náuticos", knots: "kn",
+    forAthletes: "🌊 Para deportistas", windNow: "Viento ahora", trend: "Próximas horas", rising: "sube", falling: "baja", steady: "estable",
+    bestWindow: "Mejor ventana de viento", today: "hoy", tomorrow: "mañana", avg: "media", swell: "Oleaje y periodo", period: "periodo",
+    swellDir: "dirección", wetsuit: "Neopreno orientativo", spotOrientation: "Orientación del spot",
+    modelNote: "Modelo Open-Meteo, no medición local en la playa. Comprueba el parte y las condiciones antes de entrar.",
+    suit: { none:"sin neopreno o lycra", shorty:"shorty 2 mm", s32:"3/2 mm", s43:"4/3 mm y botas", s54:"5/4 mm, botas y capucha según frío", s65:"6/5 mm, botas, guantes y capucha" },
   },
   en: {
     tagline: "How is the beach right now?",
@@ -339,6 +348,11 @@ const T = {
     access: "Accessibility", services: "Services", bestMoment: "Best moment", toConfirm: "to confirm",
     sourceInfo: "Source", tags: { nautica: "🌊 For water sports", chiringuito: "Beach bar", accesible: "Accessible", aparcamiento: "Easy parking", tranquila: "Quiet", familiar: "Family", nudista: "Naturist" },
     gusts: "gusts", nautical: "Water sports", knots: "kn",
+    forAthletes: "🌊 For water sports", windNow: "Wind now", trend: "Next hours", rising: "rising", falling: "falling", steady: "steady",
+    bestWindow: "Best wind window", today: "today", tomorrow: "tomorrow", avg: "average", swell: "Waves and period", period: "period",
+    swellDir: "direction", wetsuit: "Indicative wetsuit", spotOrientation: "Spot orientation",
+    modelNote: "Open-Meteo model, not a local measurement at the beach. Check the forecast and conditions before going in.",
+    suit: { none:"no wetsuit or a lycra top", shorty:"2 mm shorty", s32:"3/2 mm", s43:"4/3 mm and boots", s54:"5/4 mm, boots and hood if cold", s65:"6/5 mm, boots, gloves and hood" },
   },
   de: {
     tagline: "Wie ist der Strand gerade?",
@@ -369,6 +383,11 @@ const T = {
     access: "Barrierefreiheit", services: "Service", bestMoment: "Bester Moment", toConfirm: "zu bestätigen",
     sourceInfo: "Quelle", tags: { nautica: "🌊 Für Wassersport", chiringuito: "Strandbar", accesible: "Barrierefrei", aparcamiento: "Leichtes Parken", tranquila: "Ruhig", familiar: "Familie", nudista: "FKK" },
     gusts: "Böen", nautical: "Wassersport", knots: "kn",
+    forAthletes: "🌊 Für Wassersportler", windNow: "Wind jetzt", trend: "Nächste Stunden", rising: "steigt", falling: "fällt", steady: "stabil",
+    bestWindow: "Bestes Windfenster", today: "heute", tomorrow: "morgen", avg: "im Mittel", swell: "Wellen und Periode", period: "Periode",
+    swellDir: "Richtung", wetsuit: "Neopren als Orientierung", spotOrientation: "Spot-Ausrichtung",
+    modelNote: "Open-Meteo-Modell, keine lokale Messung am Strand. Vor dem Reingehen Vorhersage und Bedingungen prüfen.",
+    suit: { none:"kein Neopren oder Lycra", shorty:"2-mm-Shorty", s32:"3/2 mm", s43:"4/3 mm und Schuhe", s54:"5/4 mm, Schuhe und Haube bei Kälte", s65:"6/5 mm, Schuhe, Handschuhe und Haube" },
   },
 };
 
@@ -392,6 +411,45 @@ function compass(deg, langCode = "es") {
   if (!Number.isFinite(deg)) return null;
   const pts = COMPASS[langCode] || COMPASS.es;
   return pts[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
+}
+
+// Tendencia y mejor ventana desde la previsión horaria de viento (km/h).
+function windTrend(hourly, nowIso) {
+  if (!Array.isArray(hourly) || !hourly.length) return null;
+  const now = hourly.find(h => h.time >= nowIso) || hourly[0];
+  const next = hourly.filter(h => h.time > now.time).slice(0, 6);
+  if (!next.length || !Number.isFinite(now.wind)) return null;
+  const peak = next.reduce((a, h) => h.wind > a.wind ? h : a, next[0]);
+  const delta = knots(peak.wind) - knots(now.wind);
+  return { direction: delta >= 2 ? "rising" : (knots(next[next.length - 1].wind) - knots(now.wind) <= -2 ? "falling" : "steady"),
+    peakTime: peak.time.slice(11, 16), peakKn: knots(peak.wind), points: [now, ...next.filter((_, i) => i === 2 || i === 5)] };
+}
+function bestWindWindow(hourly, nowIso, sunrise, sunset) {
+  if (!Array.isArray(hourly) || !hourly.length) return null;
+  const day = nowIso.slice(0, 10);
+  const windows = [];
+  for (let i = 0; i + 2 < hourly.length; i++) {
+    const pts = hourly.slice(i, i + 3), first = pts[0];
+    const hh = first.time.slice(11, 16), endH = String(Number(hh.slice(0, 2)) + 3).padStart(2, "0") + ":00";
+    if (first.time < nowIso.slice(0, 13) + ":00") continue;
+    if (sunrise && hh < sunrise) continue;
+    if (sunset && endH > sunset) continue;
+    if (!pts.every(h => Number.isFinite(h.wind))) continue;
+    windows.push({ date: first.time.slice(0, 10), start: hh, end: endH,
+      avgKn: knots(pts.reduce((a, h) => a + h.wind, 0) / 3),
+      gustKn: knots(Math.max(...pts.map(h => h.gust || 0))), dir: pts[1].dir });
+  }
+  const today = windows.filter(w => w.date === day);
+  const pool = today.length ? today : windows;
+  if (!pool.length) return null;
+  const best = pool.reduce((a, w) => w.avgKn > a.avgKn ? w : a, pool[0]);
+  return { ...best, when: best.date === day ? "today" : "tomorrow" };
+}
+function wetsuitFor(waterC) {
+  if (!Number.isFinite(waterC)) return null;
+  if (waterC >= 24) return "none"; if (waterC >= 21) return "shorty";
+  if (waterC >= 18) return "s32"; if (waterC >= 15) return "s43";
+  if (waterC >= 12) return "s54"; return "s65";
 }
 
 const sponsorFor = (id, sponsors = SPONSORS) => sponsors[id] || null;
@@ -445,12 +503,16 @@ async function fetchJson(url, opts = {}) {
 
 async function fetchBeach(b, opts = {}) {
   const [marine, weather] = await Promise.all([
-    fetchJson(`https://marine-api.open-meteo.com/v1/marine?latitude=${b.lat}&longitude=${b.lon}&current=wave_height,wave_period,sea_surface_temperature&timezone=Europe%2FMadrid`, opts),
-    fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${b.lat}&longitude=${b.lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code&daily=sunrise,sunset&timezone=Europe%2FMadrid`, opts),
+    fetchJson(`https://marine-api.open-meteo.com/v1/marine?latitude=${b.lat}&longitude=${b.lon}&current=wave_height,wave_direction,wave_period,sea_surface_temperature,swell_wave_height,swell_wave_direction,swell_wave_period&timezone=Europe%2FMadrid`, opts),
+    fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${b.lat}&longitude=${b.lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&forecast_days=2&daily=sunrise,sunset&timezone=Europe%2FMadrid`, opts),
   ]);
   const d = {
     wave: marine?.current?.wave_height,
     period: marine?.current?.wave_period,
+    waveDir: marine?.current?.wave_direction,
+    swell: marine?.current?.swell_wave_height,
+    swellPeriod: marine?.current?.swell_wave_period,
+    swellDir: marine?.current?.swell_wave_direction,
     water: marine?.current?.sea_surface_temperature,
     air: weather?.current?.temperature_2m,
     wind: weather?.current?.wind_speed_10m,
@@ -459,6 +521,10 @@ async function fetchBeach(b, opts = {}) {
     time: marine?.current?.time,
     sunrise: weather?.daily?.sunrise?.[0]?.slice(11, 16),
     sunset: weather?.daily?.sunset?.[0]?.slice(11, 16),
+    hourlyWind: (weather?.hourly?.time || []).map((time, i) => ({
+      time, wind: weather.hourly.wind_speed_10m?.[i],
+      gust: weather.hourly.wind_gusts_10m?.[i], dir: weather.hourly.wind_direction_10m?.[i],
+    })).filter(h => Number.isFinite(h.wind)),
   };
   // Sin oleaje/viento/hora no hay semáforo fiable: se trata como fallo y manda la caché.
   if (!Number.isFinite(d.wave) || !Number.isFinite(d.wind) || !d.time) throw new Error("datos incompletos");
@@ -487,7 +553,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
+if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -543,6 +609,7 @@ function render() {
           <div><b>${fmt(d.water)}°</b><span>${t.water}</span></div>
           <div><b>${fmt(d.air)}°</b><span>${t.air}</span></div>
         </div>
+        ${activeTags.has("nautica") ? athleteCardLine(d, t) : ""}
         <p class="updated">${staleIds.has(b.id) ? `${t.cached} · ` : ""}${t.updated} ${d.time.slice(11, 16)}</p>
         ${sponsorFor(b.id)
           ? `<p class="sponsor-slot real">${t.sponsoredBy} ${esc(sponsorFor(b.id).name)}</p>`
@@ -550,6 +617,30 @@ function render() {
       </div></button>`;
   }).join("");
   grid.querySelectorAll(".card").forEach(c => c.onclick = () => openDetail(c.dataset.id));
+}
+
+function athleteCardLine(d, t) {
+  const trend = windTrend(d.hourlyWind, d.time), win = bestWindWindow(d.hourlyWind, d.time, d.sunrise, d.sunset);
+  const bits = [];
+  if (Number.isFinite(d.gust)) bits.push(`${t.gusts} ${fmt(knots(d.gust), 0)} ${t.knots}`);
+  if (trend) bits.push(`${t.trend}: ${t[trend.direction]} · ${trend.peakTime} ${fmt(trend.peakKn, 0)} ${t.knots}`);
+  if (win) bits.push(`${t.bestWindow} ${t[win.when]} ${win.start}–${win.end} · ${fmt(win.avgKn, 0)} ${t.knots}`);
+  return bits.length ? `<p class="athleteline">🌊 ${bits.join(" · ")}</p>` : "";
+}
+
+function athleteBlock(b, d, t) {
+  const trend = windTrend(d.hourlyWind, d.time), win = bestWindWindow(d.hourlyWind, d.time, d.sunrise, d.sunset);
+  const naut = nauticalFor(b.id), suit = wetsuitFor(d.water);
+  const trendPts = trend ? trend.points.map(h => `${h.time.slice(11, 16)} ${fmt(knots(h.wind), 0)}`).join(" → ") + ` ${t.knots}` : "";
+  const rows = [
+    `<div><dt>${t.windNow}</dt><dd>${fmt(knots(d.wind), 0)} ${t.knots}${compass(d.windDir, lang) ? ` ${compass(d.windDir, lang)}` : ""}${Number.isFinite(d.gust) ? ` · ${t.gusts} ${fmt(knots(d.gust), 0)} ${t.knots}` : ""} · ${d.time.slice(11, 16)}</dd></div>`,
+    trend ? `<div><dt>${t.trend}</dt><dd>${t[trend.direction]} · ${trendPts}</dd></div>` : "",
+    win ? `<div><dt>${t.bestWindow}</dt><dd>${t[win.when]} ${win.start}–${win.end} · ${fmt(win.avgKn, 0)} ${t.knots} ${t.avg}${compass(win.dir, lang) ? ` ${compass(win.dir, lang)}` : ""}${win.gustKn ? ` · ${t.gusts} ${fmt(win.gustKn, 0)} ${t.knots}` : ""}</dd></div>` : "",
+    `<div><dt>${t.swell}</dt><dd>${fmt(d.wave, 2)} m${Number.isFinite(d.period) ? ` · ${t.period} ${fmt(d.period)} s` : ""}${compass(d.waveDir, lang) ? ` · ${t.swellDir} ${compass(d.waveDir, lang)}` : ""}${Number.isFinite(d.swell) ? `<br>Swell ${fmt(d.swell, 2)} m${Number.isFinite(d.swellPeriod) ? ` · ${fmt(d.swellPeriod)} s` : ""}${compass(d.swellDir, lang) ? ` ${compass(d.swellDir, lang)}` : ""}` : ""}</dd></div>`,
+    suit ? `<div><dt>${t.wetsuit}</dt><dd>${fmt(d.water)}°C · ${t.suit[suit]}</dd></div>` : "",
+    naut?.orientation ? `<div><dt>${t.spotOrientation}</dt><dd>${esc(naut.orientation[lang] || naut.orientation.es)} · <a href="${esc(naut.orientationSource)}" target="_blank" rel="noopener">${t.sourceInfo}</a></dd></div>` : "",
+  ].join("");
+  return `<details class="more athletes"><summary>${t.forAthletes}</summary><dl>${rows}</dl><p class="infosrc">${t.modelNote}</p></details>`;
 }
 
 function moreBlock(b, t) {
@@ -610,6 +701,7 @@ function openDetail(id) {
       <div><b>${d.sunrise}</b><span>🌅 ${t.sunrise}</span></div>
       <div><b>${d.sunset}</b><span>🌇 ${t.sunset}</span></div>
     </div>
+    ${athleteBlock(b, d, t)}
     ${moreBlock(b, t)}
     ${sponsorBlock}
     <a class="share" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">${t.share}</a>

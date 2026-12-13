@@ -287,7 +287,9 @@
           "actividades": [
             "SUP"
           ],
-          "fuente": "https://educare-aventura.com/"
+          "fuente": "https://educare-aventura.com/",
+          "orientacionSpot": null,
+          "orientacionFuente": null
         }
       },
       "afiliado": {
@@ -341,7 +343,9 @@
           "actividades": [
             "SUP"
           ],
-          "fuente": "https://educare-aventura.com/"
+          "fuente": "https://educare-aventura.com/",
+          "orientacionSpot": null,
+          "orientacionFuente": null
         }
       },
       "afiliado": {
@@ -449,7 +453,9 @@
           "actividades": [
             "buceo"
           ],
-          "fuente": "https://www.buceomarina.com/"
+          "fuente": "https://www.buceomarina.com/",
+          "orientacionSpot": null,
+          "orientacionFuente": null
         }
       },
       "afiliado": {
@@ -506,7 +512,9 @@
             "SUP",
             "buceo"
           ],
-          "fuente": "https://windsurflaherradura.com/"
+          "fuente": "https://windsurflaherradura.com/",
+          "orientacionSpot": "Surf: swell ideal SO, O o S; viento offshore N/NE.",
+          "orientacionFuente": "https://shaperseurope.org/spots/andalucia-mediterranea/la-herradura/"
         }
       },
       "afiliado": {
@@ -713,7 +721,9 @@
           "actividades": [
             "windsurf"
           ],
-          "fuente": "https://www.turismocostatropical.es/actividades-nauticas/"
+          "fuente": "https://www.turismocostatropical.es/actividades-nauticas/",
+          "orientacionSpot": null,
+          "orientacionFuente": null
         }
       },
       "afiliado": {
@@ -974,7 +984,9 @@
             "windsurf",
             "SUP"
           ],
-          "fuente": "https://awa-watersports.com/granada/"
+          "fuente": "https://awa-watersports.com/granada/",
+          "orientacionSpot": "Funciona con poniente y levante en la misma playa; térmica de poniente de tarde en verano.",
+          "orientacionFuente": "https://awa-watersports.com/granada/kitesurf/"
         }
       },
       "afiliado": {
@@ -1079,7 +1091,9 @@
           "actividades": [
             "buceo"
           ],
-          "fuente": "https://www.turismocostatropical.es/actividades-nauticas/"
+          "fuente": "https://www.turismocostatropical.es/actividades-nauticas/",
+          "orientacionSpot": null,
+          "orientacionFuente": null
         }
       },
       "afiliado": {
@@ -1133,7 +1147,9 @@
           "actividades": [
             "buceo"
           ],
-          "fuente": "https://www.turismocostatropical.es/actividades-nauticas/"
+          "fuente": "https://www.turismocostatropical.es/actividades-nauticas/",
+          "orientacionSpot": null,
+          "orientacionFuente": null
         }
       },
       "afiliado": {

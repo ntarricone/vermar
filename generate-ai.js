@@ -38,7 +38,9 @@ const beaches = BEACHES.map(b => ({
     porConfirmar: infoFor(b.id).confirm,
     fuente: infoFor(b.id).source || null,
     nautica: nauticalFor(b.id)
-      ? { actividades: nauticalFor(b.id).activities, fuente: nauticalFor(b.id).source }
+      ? { actividades: nauticalFor(b.id).activities, fuente: nauticalFor(b.id).source,
+          orientacionSpot: nauticalFor(b.id).orientation ? nauticalFor(b.id).orientation.es : null,
+          orientacionFuente: nauticalFor(b.id).orientationSource || null }
       : null,
   },
   afiliado: {
@@ -128,10 +130,15 @@ ${beaches.some(b => b.camara.enVivo)
   con descripción, aparcamiento, accesibilidad y servicios investigados;
   lo dudoso va marcado «por confirmar» (campo porConfirmar en playas.json).
 - Deportes náuticos: filtro «para deportes náuticos» y viento protagonista
-  para windsurf, kitesurf, SUP, surf y buceo: en el detalle, viento en
-  km/h y nudos con dirección cardinal y rachas en nudos (Open-Meteo
-  wind_gusts_10m y wind_direction_10m); con el filtro activo, la tarjeta
-  pone los nudos primero. Actividades por playa solo donde constan con
+  para windsurf, kitesurf, SUP, surf y buceo: en el detalle, sección
+  desplegable «Para deportistas» con viento actual en nudos, rachas y
+  dirección, tendencia de las próximas horas y mejor ventana de viento de
+  hoy (previsión horaria Open-Meteo, modelo, no medición local), oleaje
+  con altura, periodo y dirección más swell (Open-Meteo Marine),
+  temperatura del agua con neopreno orientativo, amanecer/atardecer y
+  orientación del spot solo donde consta con fuente (La Herradura y
+  Playa Granada; campo visitante.nautica.orientacionSpot). Con el filtro
+  náutico activo, la tarjeta resume rachas, tendencia y mejor ventana. Actividades por playa solo donde constan con
   fuente (campo visitante.nautica en playas.json, null si no consta):
   La Herradura windsurf/SUP/buceo, Playa Granada kitesurf/windsurf/SUP,
   Velilla windsurf, Burriana y Maro SUP, Cantarriján, Calahonda (Motril)
