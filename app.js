@@ -318,7 +318,7 @@ const T = {
     swellDir: "dirección", wetsuit: "Neopreno orientativo", spotOrientation: "Orientación del spot",
     modelNote: "Modelo Open-Meteo, no medición local en la playa. Comprueba el parte y las condiciones antes de entrar.",
     suit: { none:"sin neopreno o lycra", shorty:"shorty 2 mm", s32:"3/2 mm", s43:"4/3 mm y botas", s54:"5/4 mm, botas y capucha según frío", s65:"6/5 mm, botas, guantes y capucha" },
-    alertTitle: sport => `¿Te gusta el ${sport}?`,
+    alertTitle: "¿Windsurf, surf o algo de eso?",
     alertText: "Activa alertas y cuando el mar esté brutal lo sabrás primero.",
     alertSoon: "Alertas push próximamente: aún no enviamos notificaciones. Apúntate a la lista de espera y te avisamos en cuanto estén activas.",
     alertSport: "Tu deporte", alertWhere: "Playa o zona", alertZone: "Toda la Costa Tropical",
@@ -362,7 +362,7 @@ const T = {
     swellDir: "direction", wetsuit: "Indicative wetsuit", spotOrientation: "Spot orientation",
     modelNote: "Open-Meteo model, not a local measurement at the beach. Check the forecast and conditions before going in.",
     suit: { none:"no wetsuit or a lycra top", shorty:"2 mm shorty", s32:"3/2 mm", s43:"4/3 mm and boots", s54:"5/4 mm, boots and hood if cold", s65:"6/5 mm, boots, gloves and hood" },
-    alertTitle: sport => `Into ${sport}?`,
+    alertTitle: "Windsurfing, surfing or something like that?",
     alertText: "Turn on alerts and when the sea is epic, you will know first.",
     alertSoon: "Push alerts coming soon: we do not send notifications yet. Join the waitlist and we will tell you as soon as they go live.",
     alertSport: "Your sport", alertWhere: "Beach or area", alertZone: "All of Costa Tropical",
@@ -406,7 +406,7 @@ const T = {
     swellDir: "Richtung", wetsuit: "Neopren als Orientierung", spotOrientation: "Spot-Ausrichtung",
     modelNote: "Open-Meteo-Modell, keine lokale Messung am Strand. Vor dem Reingehen Vorhersage und Bedingungen prüfen.",
     suit: { none:"kein Neopren oder Lycra", shorty:"2-mm-Shorty", s32:"3/2 mm", s43:"4/3 mm und Schuhe", s54:"5/4 mm, Schuhe und Haube bei Kälte", s65:"6/5 mm, Schuhe, Handschuhe und Haube" },
-    alertTitle: sport => `Mögen Sie ${sport}?`,
+    alertTitle: "Windsurfen, Surfen oder so etwas?",
     alertText: "Alerts aktivieren: Wenn das Meer brutal ist, wissen Sie es zuerst.",
     alertSoon: "Push-Alerts kommen bald: Wir senden noch keine Benachrichtigungen. Auf die Warteliste setzen, wir melden uns zum Start.",
     alertSport: "Ihr Sport", alertWhere: "Strand oder Zone", alertZone: "Gesamte Costa Tropical",
@@ -711,7 +711,7 @@ function alertBlock(t, beach) {
     .concat(BEACHES.map(b => `<option value="${b.id}"${b.id === whereId ? " selected" : ""}>${esc(b.name)}</option>`)).join("");
   return `<section class="alertbox" data-alert="${ctx}">
     <button class="alertx" data-alert-dismiss="${ctx}" aria-label="${esc(t.alertDismiss)}">✕</button>
-    <strong>🔔 ${esc(t.alertTitle(t.sports[sport] || sport))}</strong>
+    <strong>🔔 ${esc(t.alertTitle)}</strong>
     <p>${esc(t.alertText)}</p>
     <p class="alertsoon">${esc(t.alertSoon)}</p>
     <p class="alertlabel">${esc(t.alertSport)}</p>
@@ -742,8 +742,6 @@ function wireAlertBox(root, beach) {
     const whereName = beachId ? (BEACHES.find(b => b.id === beachId)?.name || t.alertZone) : t.alertZone;
     const a = box.querySelector("[data-alert-wait]");
     if (a) a.href = alertWhatsAppUrl(sport, whereName);
-    const title = box.querySelector("strong");
-    if (title) title.textContent = `🔔 ${t.alertTitle(t.sports[sport] || sport)}`;
   };
   box.querySelectorAll("[data-alert-sport]").forEach(c => c.onclick = () => {
     box.querySelectorAll("[data-alert-sport]").forEach(x => x.classList.toggle("on", x === c));

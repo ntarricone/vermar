@@ -6,9 +6,10 @@ la home o sección «Para deportistas» en el detalle de una playa), guarda la
 preferencia (deporte + playa/zona) en el navegador y ofrece lista de espera
 por WhatsApp. No se pide permiso de notificaciones ni se simula ningún envío.
 
-Mensaje: «¿Te gusta el windsurf? Activa alertas y cuando el mar esté brutal
-lo sabrás primero», con aviso honesto de que las alertas push están
-próximamente y aún no se envía nada.
+Mensaje: «¿Windsurf, surf o algo de eso? Activa alertas y cuando el mar
+esté brutal lo sabrás primero» — titular genérico, sin asumir deporte; la
+elección de deporte viene después. Con aviso honesto de que las alertas push
+están próximamente y aún no se envía nada.
 
 ## Umbrales propuestos por deporte (solo condiciones excepcionales)
 

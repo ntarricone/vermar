@@ -368,8 +368,11 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   assert.deepStrictEqual(ALERT_SPORTS, ["windsurf", "kitesurf", "surf", "sup", "buceo"]);
   for (const code of ["es", "en", "de"]) {
     assert.ok(T[code].alertSoon.length > 20, "aviso próximamente " + code);
-    assert.ok(T[code].alertTitle(T[code].sports.windsurf).includes(T[code].sports.windsurf));
   }
+  // Titular genérico: no asume un deporte; la elección viene después.
+  assert.strictEqual(T.es.alertTitle, "¿Windsurf, surf o algo de eso?");
+  assert.strictEqual(T.en.alertTitle, "Windsurfing, surfing or something like that?");
+  assert.strictEqual(T.de.alertTitle, "Windsurfen, Surfen oder so etwas?");
   assert.ok(T.es.alertText.includes("cuando el mar esté brutal lo sabrás primero"));
   assert.ok(T.es.alertSoon.includes("aún no enviamos notificaciones"));
   const waitUrl = alertWhatsAppUrl("windsurf", "La Herradura", "es");
