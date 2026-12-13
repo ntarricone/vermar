@@ -692,13 +692,16 @@ function openDetail(id, keepScroll = false) {
     </div>` : `
     <div class="scene"><span class="cam">📷 ${b.pilot ? t.camPilot : t.camSoon}</span></div>`;
   openDetailId = id;
-  document.getElementById("detailSponsorBanner").innerHTML = sponsor
+  // Franja del patrocinador justo bajo el vídeo, sin taparlo.
+  const banner = sponsor
     ? (sponsor.url
       ? `<a class="detail-banner real" href="${esc(sponsor.url)}" target="_blank" rel="noopener">${sponsor.logo ? `<img src="${esc(sponsor.logo)}" alt="">` : ""}<span>${t.sponsoredBy} <strong>${esc(sponsor.name)}</strong></span></a>`
       : `<div class="detail-banner real">${sponsor.logo ? `<img src="${esc(sponsor.logo)}" alt="">` : ""}<span>${t.sponsoredBy} <strong>${esc(sponsor.name)}</strong></span></div>`)
     : `<a class="detail-banner" href="patrocinio.html">📣 ${t.detailSponsor(b.name)}</a>`;
   document.getElementById("detailBody").innerHTML = `
     ${player}
+    ${banner}
+    <div class="detail-content">
     <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town} · ${staleIds.has(b.id) ? `${t.cached} · ` : ""}${t.updated} ${d.time.slice(11, 16)}</p></div>
     <span class="light ${l}"><span class="dot"></span>${t[l]}</span></div>
     <p class="verdict">${t.verdict[l]}</p>
@@ -714,7 +717,8 @@ function openDetail(id, keepScroll = false) {
     ${moreBlock(b, t)}
     ${sponsorBlock}
     <a class="share" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">${t.share}</a>
-    <a class="detail-sponsor" href="patrocinio.html">${t.detailSponsor(b.name)}</a>`;
+    <a class="detail-sponsor" href="patrocinio.html">${t.detailSponsor(b.name)}</a>
+    </div>`;
   document.getElementById("detail").hidden = false;
   document.body.classList.add("detail-open");
   if (!keepScroll) document.querySelector(".detail-scroll").scrollTop = 0;

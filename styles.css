@@ -138,3 +138,12 @@ body.detail-open{overflow:hidden}
   .bigmetrics{gap:9px}
   .bigmetrics b{font-size:19px}
 }
+
+/* Corrección: vídeo arriba del todo, cabecera mínima encima y franja del
+   patrocinador bajo el vídeo. Nada empuja el directo hacia abajo. */
+.detail-head{padding:calc(6px + env(safe-area-inset-top)) 12px 6px}
+.detail-scroll{padding:0}
+.detail-scroll .scene,.detail-scroll .player{border-radius:0;margin-bottom:0}
+.detail-banner{margin:0;border-radius:0;border-left:0;border-right:0;border-top:0}
+.detail-content{padding:16px 16px calc(26px + env(safe-area-inset-bottom))}
+@media(max-width:380px){.detail-content{padding-left:12px;padding-right:12px}}

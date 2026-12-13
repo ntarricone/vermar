@@ -300,7 +300,7 @@ assert.ok(llms.includes("deportes náuticos") && llms.includes("nudos"));
 // Detalle móvil: cabecera siempre visible con volver, marca, idioma y patrocinador.
 const idx = fs.readFileSync("index.html", "utf8"), css = fs.readFileSync("styles.css", "utf8");
 for (const txt of ['class="detail-head"', 'id="backLabel"', 'class="detail-brand"', "Vermar",
-  'class="langs detail-langs"', 'id="detailSponsorBanner"', 'class="detail-scroll"'])
+  'class="langs detail-langs"', 'class="detail-scroll"'])
   assert.ok(idx.includes(txt), "cabecera detalle incluye " + txt);
 assert.ok(idx.indexOf("detail-head") < idx.indexOf("detail-scroll"), "cabecera fuera del scroll");
 for (const txt of [".detail-head{flex:none", "height:100dvh", ".detail-scroll{flex:1;overflow-y:auto",
@@ -310,6 +310,12 @@ for (const [l, back] of [["es","Volver"],["en","Back"],["de","Zurück"]])
   assert.strictEqual(T[l].back, back);
 assert.ok(html.includes("detail-banner") && html.includes("closeDetail") && html.includes("openDetailId"),
   "banner patrocinador y cierre del detalle cableados");
+// El vídeo va arriba y la franja del patrocinador justo debajo, sin taparlo ni
+// una cabecera grande empujándolo: banner fuera de la cabecera, tras el player.
+const appJs = fs.readFileSync("app.js", "utf8");
+assert.ok(!idx.includes("detailSponsorBanner"), "sin banner en la cabecera");
+assert.ok(appJs.indexOf("${player}") < appJs.indexOf("${banner}"), "banner bajo el vídeo");
+assert.ok(appJs.indexOf("${banner}") < appJs.indexOf("detail-content"), "contenido tras el banner");
 
 (async () => {
   // Reintentos con backoff: falla dos veces (red y HTTP 503) y a la tercera entra.
