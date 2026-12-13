@@ -431,5 +431,12 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   assert.ok(appSrc.includes("/api/unsubscribe") && appSrc.includes("await sub.unsubscribe()"), "baja en backend y navegador");
   assert.ok(fs.existsSync("ALERTAS.md"), "ALERTAS.md existe");
 
+  const gest = fs.readFileSync("gestion.html", "utf8");
+  for (const txt of ["DEMO", "datos de ejemplo", "siempre cae en Nahuel", "nunca directo al chiringuito",
+    "Playas y cámaras", "Leads WhatsApp", "Incidencias", "Afiliados", "Alertas push",
+    "Derivar al chiringuito", "Sin datos reales de clientes", "noindex", "solo Nahuel", "Visitas por playa",
+    "Mi negocio", "demo sin credenciales reales", "WhatsApp de derivación", "Reportar incidencia", "El visitante siempre escribe primero a Nahuel"])
+    assert.ok(gest.includes(txt), "gestion incluye " + txt);
+
   console.log("vermar tests OK");
 })().catch(e => { console.error(e); process.exit(1); });

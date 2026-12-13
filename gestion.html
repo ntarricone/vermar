@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vermar Gestión — Backoffice (demo)</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#12312b;--muted:#5b726c;--line:#dce7e2;--brand:#0b6e5d;--lime:#b8e62e;--amber:#b7791f;--red:#b42318;--blue:#175cd3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:12px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+header .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.logo{font-weight:800;font-size:19px;white-space:nowrap}.logo span{color:var(--lime)}
+.demo{background:#fff4d6;color:#7a5200;border:1px solid #f0d48a;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.rule{margin:10px 0 0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4}
+.rule b{color:var(--lime)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:700;color:var(--ink);min-height:44px}
+nav button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+main{padding:12px 16px 40px;max-width:980px;margin:0 auto}
+section{display:none}section.on{display:block}
+h2{font-size:18px;margin:14px 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{font-size:26px;display:block}.kpi small{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.card h3{margin:0 0 4px;font-size:16px}.sub{color:var(--muted);font-size:13px;line-height:1.45}
+.badge{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;margin:2px 4px 2px 0}
+.ok{background:#e3f6ec;color:#067647}.warn{background:#fff4d6;color:var(--amber)}.bad{background:#fde8e5;color:var(--red)}.info{background:#e8f0fe;color:var(--blue)}.grey{background:#eef2f0;color:var(--muted)}
+.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:800;font-size:14px;min-height:44px;background:var(--brand);color:#fff}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn:disabled{opacity:.55}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+select,input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff;min-height:44px}
+.filters{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+footer{padding:0 16px 32px;max-width:980px;margin:0 auto;color:var(--muted);font-size:13px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}.filters{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><div class="logo">🌊 Vermar <span>Gestión</span></div><span class="demo">DEMO · datos de ejemplo</span></div>
+  <p class="rule">📲 Regla de negocio: el WhatsApp del visitante <b>siempre cae en Nahuel</b>, nunca directo al chiringuito. Solo nivel premium, con clics contados por Vermar.</p>
+</header>
+<nav id="tabs" aria-label="Secciones">
+  <button data-tab="resumen" class="on">Resumen</button>
+  <button data-tab="playas">Playas y cámaras</button>
+  <button data-tab="leads">Leads WhatsApp</button>
+  <button data-tab="incidencias">Incidencias</button>
+  <button data-tab="afiliados">Afiliados</button>
+  <button data-tab="alertas">Alertas push</button>
+  <button data-tab="metricas">📊 Métricas Nahuel</button>
+  <button data-tab="negocio">🏪 Mi negocio</button>
+</nav>
+<main>
+<section id="resumen" class="on">
+  <h2>Hoy en Vermar <span class="badge warn">ejemplo</span></h2>
+  <div class="kpis">
+    <div class="kpi"><b id="kCams">–</b><small>cámaras activas</small></div>
+    <div class="kpi"><b id="kLeads">–</b><small>leads por derivar</small></div>
+    <div class="kpi"><b id="kInc">–</b><small>incidencias abiertas</small></div>
+    <div class="kpi"><b>540 €</b><small>patrocinio/mes ejemplo</small></div>
+  </div>
+  <div class="card"><h3>Cola de Nahuel</h3><p class="sub">Todo lead entra primero en tu WhatsApp con playa y negocio identificados. Tú derivas y queda registrado: así demuestras reservas al renovar.</p>
+  <div class="actions"><button class="btn" onclick="go('leads')">Ver leads por derivar</button><button class="btn ghost" onclick="go('incidencias')">Ver incidencias</button></div></div>
+</section>
+
+<section id="playas">
+  <h2>Playas, cámaras y patrocinadores</h2>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Buscar playa o negocio…" aria-label="Buscar playa">
+    <select id="fCam" aria-label="Estado de cámara"><option value="">Todas las cámaras</option><option value="activa">Activa</option><option value="instalacion">En instalación</option><option value="caida">Caída</option></select>
+  </div>
+  <div id="beachList"></div>
+</section>
+
+<section id="leads">
+  <h2>Leads WhatsApp — siempre por Nahuel</h2>
+  <p class="note">El visitante escribe a Vermar. Nahuel deriva al chiringuito y el registro queda aquí. Botón directo al negocio solo en nivel premium y con clics contados.</p>
+  <div id="leadList"></div>
+</section>
+
+<section id="incidencias">
+  <h2>Incidencias de cámaras</h2>
+  <div id="incList"></div>
+</section>
+
+<section id="afiliados">
+  <h2>Afiliados por zona</h2>
+  <p class="note">Comisión 30% solo sobre patrocinio cobrado. Datos de ejemplo, sin afiliados reales todavía.</p>
+  <div class="card"><table><thead><tr><th>Zona</th><th>Afiliado</th><th>Negocios</th><th>Comisión/mes</th></tr></thead><tbody id="affBody"></tbody></table></div>
+</section>
+
+<section id="alertas">
+  <h2>Alertas push náuticas</h2>
+  <p class="note">Métricas de ejemplo. Las reales salen del backend de alertas cuando el servidor central esté fijo; hoy el push es efímero en el plan gratis.</p>
+  <div class="kpis">
+    <div class="kpi"><b>128</b><small>suscripciones ejemplo</small></div>
+    <div class="kpi"><b>14</b><small>alertas enviadas</small></div>
+    <div class="kpi"><b>61%</b><small>clics ejemplo</small></div>
+    <div class="kpi"><b>2</b><small>bajas ejemplo</small></div>
+  </div>
+  <div class="card"><h3>Por deporte (ejemplo)</h3><p class="sub">Windsurf 54 · Kitesurf 31 · Surf 22 · SUP 14 · Buceo 7. Máximo 1 alerta al día y solo condiciones excepcionales.</p></div>
+</section>
+<section id="metricas">
+  <h2>📊 Métricas generales <span class="badge bad">solo Nahuel</span></h2>
+  <p class="note">Privadas, no se enseñan a negocios ni afiliados. Datos de ejemplo; las reales necesitan analítica y servidor central.</p>
+  <div class="kpis">
+    <div class="kpi"><b>12.480</b><small>visitas/mes ejemplo</small></div>
+    <div class="kpi"><b>936</b><small>clics a negocios ejemplo</small></div>
+    <div class="kpi"><b>87</b><small>leads WhatsApp ejemplo</small></div>
+    <div class="kpi"><b>540 €</b><small>ingresos patrocinio/mes ejemplo</small></div>
+  </div>
+  <div class="card"><h3>Visitas por playa (ejemplo)</h3><table><thead><tr><th>Playa</th><th>Visitas</th><th>Clics</th><th>Leads</th></tr></thead><tbody>
+  <tr><td>La Herradura</td><td>3.210</td><td>284</td><td>31</td></tr>
+  <tr><td>San Cristóbal</td><td>2.540</td><td>176</td><td>18</td></tr>
+  <tr><td>Burriana</td><td>1.980</td><td>141</td><td>12</td></tr>
+  <tr><td>Playa Granada</td><td>1.430</td><td>118</td><td>11</td></tr>
+  <tr><td>Resto</td><td>3.320</td><td>217</td><td>15</td></tr></tbody></table></div>
+  <div class="card"><h3>Alertas y dinero (ejemplo)</h3><p class="sub">Suscripciones alertas 128 · enviadas 14 · clics 61% · bajas 2. Patrocinio: 5 negocios, 540 €/mes, comisiones afiliados 135 €, neto ejemplo 405 €.</p></div>
+</section>
+
+<section id="negocio">
+  <h2>🏪 Mi negocio <span class="badge warn">demo sin credenciales reales</span></h2>
+  <div id="bizLogin" class="card">
+    <h3>Acceso negocio de pago (demo)</h3>
+    <p class="sub">En real: enlace mágico por WhatsApp o email, sin contraseña que recordar. Aquí elige un negocio ficticio y entra.</p>
+    <select id="bizSel" aria-label="Negocio demo">
+      <option value="0">Detako Gastrobar (ejemplo) · La Herradura</option>
+      <option value="1">Chiringuito ejemplo · Velilla</option>
+      <option value="2">Beach club ejemplo · Playa Granada</option>
+    </select>
+    <div class="actions"><button class="btn" onclick="bizEnter()">Entrar (demo)</button></div>
+  </div>
+  <div id="bizPanel" hidden>
+    <div class="card"><h3 id="bizName"></h3><p class="sub" id="bizBeach"></p>
+    <span class="badge ok">Nivel Destacado ejemplo</span><span class="badge info">Leads recibidos este mes: 31 ejemplo</span>
+    <p class="sub">El visitante siempre escribe primero a Nahuel. Tú recibes la derivación en tu WhatsApp de derivación.</p></div>
+    <div class="card"><h3>Mi WhatsApp de derivación</h3>
+      <label class="sub">Número donde Nahuel te deriva reservas</label>
+      <input id="bizWa" inputmode="tel" value="+34 600 000 000">
+      <div class="actions"><button class="btn" onclick="bizSaveWa()">Guardar número</button></div>
+      <p class="sub" id="bizWaMsg"></p></div>
+    <div class="card"><h3>Mi info básica</h3>
+      <label class="sub">Nombre visible</label><input id="bizInfoName">
+      <label class="sub">Texto corto en tu playa</label><input id="bizInfoText" value="Cocina asiática frente a la bahía (ejemplo)">
+      <label class="sub">Horario</label><input id="bizInfoHours" value="12:00–23:00">
+      <div class="actions"><button class="btn" onclick="bizSaveInfo()">Guardar info</button></div>
+      <p class="sub" id="bizInfoMsg"></p></div>
+    <div class="card"><h3>Reportar incidencia</h3>
+      <select id="bizIncType"><option>Cámara caída o imagen mala</option><option>Local cerrado hoy</option><option>Horario especial</option><option>Otro</option></select>
+      <input id="bizIncText" placeholder="Cuéntanos qué pasa…" style="margin-top:8px">
+      <div class="actions"><button class="btn ghost" onclick="bizReport()">Enviar a Nahuel</button></div>
+      <p class="sub" id="bizIncMsg"></p></div>
+    <div class="actions"><button class="btn ghost" onclick="bizExit()">Salir</button></div>
+  </div>
+</section>
+</main>
+<footer>Backoffice demo de Vermar. Sin datos reales de clientes. Antes de usarlo con datos reales: login, base persistente y servidor central de cámaras.</footer>
+<script>
+"use strict";
+const DEMO = true;
+const BEACHES = [
+ {name:"La Herradura",town:"Almuñécar",cam:"instalacion",sponsor:"Detako Gastrobar (ejemplo)",level:"Destacado 90 €"},
+ {name:"San Cristóbal",town:"Almuñécar",cam:"activa",sponsor:null,level:null},
+ {name:"Velilla",town:"Almuñécar",cam:"activa",sponsor:"Chiringuito ejemplo",level:"Básico 50 €"},
+ {name:"Cantarriján",town:"Almuñécar",cam:"caida",sponsor:null,level:null},
+ {name:"Salobreña",town:"Salobreña",cam:"instalacion",sponsor:"Restaurante ejemplo",level:"Exclusivo 150 €"},
+ {name:"Playa Granada",town:"Motril",cam:"activa",sponsor:"Beach club ejemplo",level:"Destacado 90 €"},
+ {name:"Burriana",town:"Nerja",cam:"activa",sponsor:null,level:null},
+ {name:"Carchuna",town:"Motril",cam:"caida",sponsor:"Chiringuito ejemplo",level:"Básico 50 €"}
+];
+const CAM = {activa:["🟢 Cámara activa","ok"],instalacion:["🟡 En instalación","warn"],caida:["🔴 Cámara caída","bad"]};
+let leads = [
+ {id:1,beach:"La Herradura",biz:"Detako Gastrobar (ejemplo)",msg:"Mesa para 4 hoy a las 14:00",when:"hace 12 min",status:"por derivar"},
+ {id:2,beach:"Velilla",biz:"Chiringuito ejemplo",msg:"¿Tenéis hamacas libres?",when:"hace 40 min",status:"por derivar"},
+ {id:3,beach:"Playa Granada",biz:"Beach club ejemplo",msg:"Reserva sábado, 6 personas",when:"ayer",status:"derivado"}
+];
+let incidents = [
+ {id:1,beach:"Cantarriján",what:"Sin señal desde las 09:12",prio:"alta",status:"abierta"},
+ {id:2,beach:"Carchuna",what:"Imagen borrosa, posible sal en lente",prio:"media",status:"abierta"},
+ {id:3,beach:"San Cristóbal",what:"Reinicio automático OK",prio:"baja",status:"resuelta"}
+];
+const AFFILIATES = [
+ ["La Herradura","Afiliada ejemplo A","2","54 €"],["Almuñécar","— libre —","0","0 €"],
+ ["Motril","Afiliado ejemplo B","3","81 €"],["Nerja","— libre —","0","0 €"],["Salobreña","— libre —","0","0 €"]
+];
+const $ = s => document.querySelector(s);
+function go(tab){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+ document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id===tab));window.scrollTo({top:0});}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderBeaches(){
+ const q=$("#q").value.toLowerCase(), f=$("#fCam").value;
+ const rows=BEACHES.filter(b=>(!f||b.cam===f)&&(!q||(b.name+" "+b.town+" "+(b.sponsor||"")).toLowerCase().includes(q)));
+ $("#beachList").innerHTML=rows.length?rows.map(b=>`<article class="card"><h3>${esc(b.name)} <span class="sub">· ${esc(b.town)}</span></h3>
+ <span class="badge ${CAM[b.cam][1]}">${CAM[b.cam][0]}</span>
+ ${b.sponsor?`<span class="badge info">Patrocinador: ${esc(b.sponsor)}</span><span class="badge grey">${esc(b.level)}</span>`:`<span class="badge grey">Sin patrocinador · hueco 50 €/mes</span>`}
+ <p class="sub">WhatsApp del visitante → Nahuel → derivación registrada.</p></article>`).join("")
+ :`<div class="card">Sin playas con ese filtro.</div>`;
+}
+function renderLeads(){
+ $("#leadList").innerHTML=leads.map(l=>`<article class="card"><h3>${esc(l.beach)} → ${esc(l.biz)}</h3>
+ <p class="sub">“${esc(l.msg)}” · ${esc(l.when)} · entró por el WhatsApp de Nahuel</p>
+ <span class="badge ${l.status==="derivado"?"ok":"warn"}">${l.status==="derivado"?"✓ Derivado y registrado":"⏳ Por derivar"}</span>
+ ${l.status!=="derivado"?`<div class="actions"><button class="btn" onclick="derive(${l.id})">Derivar al chiringuito</button></div>`:""}</article>`).join("");
+ $("#kLeads").textContent=leads.filter(l=>l.status!=="derivado").length;
+}
+function derive(id){const l=leads.find(x=>x.id===id);if(l)l.status="derivado";renderLeads();}
+function renderInc(){
+ $("#incList").innerHTML=incidents.map(i=>`<article class="card"><h3>${esc(i.beach)}</h3><p class="sub">${esc(i.what)}</p>
+ <span class="badge ${i.prio==="alta"?"bad":i.prio==="media"?"warn":"grey"}">Prioridad ${i.prio}</span>
+ <span class="badge ${i.status==="resuelta"?"ok":"info"}">${i.status}</span>
+ ${i.status!=="resuelta"?`<div class="actions"><button class="btn ghost" onclick="resolveInc(${i.id})">Marcar resuelta</button></div>`:""}</article>`).join("");
+ $("#kInc").textContent=incidents.filter(i=>i.status!=="resuelta").length;
+}
+function resolveInc(id){const i=incidents.find(x=>x.id===id);if(i)i.status="resuelta";renderInc();}
+$("#affBody").innerHTML=AFFILIATES.map(a=>`<tr>${a.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+$("#kCams").textContent=BEACHES.filter(b=>b.cam==="activa").length+" / "+BEACHES.length;
+$("#q").addEventListener("input",renderBeaches);$("#fCam").addEventListener("change",renderBeaches);
+
+const BIZ=[{name:"Detako Gastrobar (ejemplo)",beach:"La Herradura"},{name:"Chiringuito ejemplo",beach:"Velilla"},{name:"Beach club ejemplo",beach:"Playa Granada"}];
+function bizEnter(){const b=BIZ[Number($("#bizSel").value)];$("#bizName").textContent=b.name;$("#bizBeach").textContent="Tu playa: "+b.beach+" · cámara en instalación ejemplo";$("#bizInfoName").value=b.name;$("#bizLogin").hidden=true;$("#bizPanel").hidden=false;}
+function bizExit(){$("#bizPanel").hidden=true;$("#bizLogin").hidden=false;}
+function bizSaveWa(){$("#bizWaMsg").textContent="✓ Guardado (demo): Nahuel derivará a "+$("#bizWa").value+". El visitante sigue cayendo en Nahuel.";}
+function bizSaveInfo(){$("#bizInfoMsg").textContent="✓ Info guardada (demo), pendiente de revisión de Nahuel antes de publicarse.";}
+function bizReport(){incidents.unshift({id:Date.now(),beach:BIZ[Number($("#bizSel").value)].beach,what:$("#bizIncType").value+": "+($("#bizIncText").value||"sin detalle"),prio:"media",status:"abierta"});renderInc();$("#bizIncMsg").textContent="✓ Incidencia enviada a Nahuel y registrada en Incidencias (demo).";}
+renderBeaches();renderLeads();renderInc();
+const h=location.hash.replace("#","");if(h&&document.getElementById(h))go(h);
+</script>
+</body>
+</html>
