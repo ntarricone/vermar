@@ -431,22 +431,32 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   assert.ok(appSrc.includes("/api/unsubscribe") && appSrc.includes("await sub.unsubscribe()"), "baja en backend y navegador");
   assert.ok(fs.existsSync("ALERTAS.md"), "ALERTAS.md existe");
 
-  // Acceso negocios discreto en el pie público, a Mi negocio del backoffice.
-  assert.ok(indexSrc.includes('id="bizLink"') && indexSrc.includes('href="gestion.html#negocio"'), "enlace Acceso negocios en el pie");
+  // Acceso negocios discreto en el pie público, al panel de negocios separado.
+  assert.ok(indexSrc.includes('id="bizLink"') && indexSrc.includes('href="negocio.html"'), "enlace Acceso negocios en el pie");
+  assert.ok(!indexSrc.includes('gestion.html#negocio'), "pie ya no apunta al admin");
   assert.strictEqual(T.es.bizLink, "Acceso negocios");
   assert.strictEqual(T.en.bizLink, "Business access");
   assert.strictEqual(T.de.bizLink, "Zugang für Betriebe");
 
+  // Paneles separados: gestion.html solo admin, negocio.html solo chiringuitos.
   const gest = fs.readFileSync("gestion.html", "utf8");
+  for (const txt of ["DEMO", "datos de ejemplo", "siempre cae en Nahuel", "nunca directo al chiringuito",
+    "Resumen", "Playas y cámaras", "Leads WhatsApp", "Incidencias", "Afiliados", "Alertas push",
+    "Derivar al chiringuito", "Sin datos reales de clientes", "noindex", "solo Nahuel", "Visitas por playa",
+    "Métricas Nahuel", "Panel admin"])
+    assert.ok(gest.includes(txt), "gestion admin incluye " + txt);
+  for (const txt of ["Mi negocio", "Mi foto / banner", "bizBannerFile", "bizEnter", "Acceso negocio de pago"])
+    assert.ok(!gest.includes(txt), "gestion admin ya no incluye " + txt);
+  const neg = fs.readFileSync("negocio.html", "utf8");
   for (const txt of ["Mi foto / banner", "recorte seguro", "Pendiente de revisión de Nahuel",
     "no se guarda ningún archivo en el servidor", 'accept="image/jpeg,image/png,image/webp"',
-    "URL.createObjectURL", "object-fit:cover"])
-    assert.ok(gest.includes(txt), "gestion banner incluye " + txt);
-  for (const txt of ["DEMO", "datos de ejemplo", "siempre cae en Nahuel", "nunca directo al chiringuito",
-    "Playas y cámaras", "Leads WhatsApp", "Incidencias", "Afiliados", "Alertas push",
-    "Derivar al chiringuito", "Sin datos reales de clientes", "noindex", "solo Nahuel", "Visitas por playa",
-    "Mi negocio", "demo sin credenciales reales", "WhatsApp de derivación", "Reportar incidencia", "El visitante siempre escribe primero a Nahuel"])
-    assert.ok(gest.includes(txt), "gestion incluye " + txt);
+    "URL.createObjectURL", "object-fit:cover", "DEMO", "datos de ejemplo", "noindex",
+    "Mi negocio", "demo sin credenciales reales", "WhatsApp de derivación", "Mi info básica",
+    "Reportar incidencia", "El visitante siempre escribe primero a Nahuel", "Tu playa:",
+    "Sin datos reales de clientes"])
+    assert.ok(neg.includes(txt), "negocio incluye " + txt);
+  for (const txt of ["Métricas Nahuel", "Visitas por playa", "Afiliados por zona", "Derivar al chiringuito", "Cola de Nahuel"])
+    assert.ok(!neg.includes(txt), "negocio no incluye admin " + txt);
 
   console.log("vermar tests OK");
 })().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vermar Negocios — Mi panel (demo)</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#12312b;--muted:#5b726c;--line:#dce7e2;--brand:#0b6e5d;--lime:#b8e62e;--amber:#b7791f;--red:#b42318;--blue:#175cd3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:12px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+header .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.logo{font-weight:800;font-size:19px;white-space:nowrap}.logo span{color:var(--lime)}
+.demo{background:#fff4d6;color:#7a5200;border:1px solid #f0d48a;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.rule{margin:10px 0 0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4}
+.rule b{color:var(--lime)}
+main{padding:12px 16px 40px;max-width:720px;margin:0 auto}
+h2{font-size:18px;margin:14px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.card h3{margin:0 0 4px;font-size:16px}.sub{color:var(--muted);font-size:13px;line-height:1.45}
+.badge{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;margin:2px 4px 2px 0}
+.ok{background:#e3f6ec;color:#067647}.warn{background:#fff4d6;color:var(--amber)}.info{background:#e8f0fe;color:var(--blue)}
+.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:800;font-size:14px;min-height:44px;background:var(--brand);color:#fff}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn:disabled{opacity:.55}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+select,input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff;min-height:44px}
+label.sub{display:block;margin:10px 0 4px}
+footer{padding:0 16px 32px;max-width:720px;margin:0 auto;color:var(--muted);font-size:13px}
+.banner-prev{aspect-ratio:16/9;border:1px dashed var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#dcefe8,#f4f7f5);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center;padding:12px}
+.banner-prev img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><div class="logo">🌊 Vermar <span>Negocios</span></div><span class="demo">DEMO · datos de ejemplo</span></div>
+  <p class="rule">📲 El visitante siempre escribe primero a <b>Nahuel</b>. Tú recibes la derivación en tu WhatsApp.</p>
+</header>
+<main>
+<h2>🏪 Mi negocio <span class="badge warn">demo sin credenciales reales</span></h2>
+<div id="bizLogin" class="card">
+  <h3>Acceso negocio de pago (demo)</h3>
+  <p class="sub">En real: enlace mágico por WhatsApp o email, sin contraseña que recordar. Aquí elige un negocio ficticio y entra.</p>
+  <select id="bizSel" aria-label="Negocio demo">
+    <option value="0">Detako Gastrobar (ejemplo) · La Herradura</option>
+    <option value="1">Chiringuito ejemplo · Velilla</option>
+    <option value="2">Beach club ejemplo · Playa Granada</option>
+  </select>
+  <div class="actions"><button class="btn" onclick="bizEnter()">Entrar (demo)</button></div>
+</div>
+<div id="bizPanel" hidden>
+  <div class="card"><h3 id="bizName"></h3><p class="sub" id="bizBeach"></p>
+  <span class="badge ok">Nivel Destacado ejemplo</span><span class="badge info">Leads recibidos este mes: 31 ejemplo</span>
+  <p class="sub">El visitante siempre escribe primero a Nahuel. Tú recibes la derivación en tu WhatsApp de derivación.</p></div>
+  <div class="card"><h3>Mi WhatsApp de derivación</h3>
+    <label class="sub" for="bizWa">Número donde Nahuel te deriva reservas</label>
+    <input id="bizWa" inputmode="tel" value="+34 600 000 000">
+    <div class="actions"><button class="btn" onclick="bizSaveWa()">Guardar número</button></div>
+    <p class="sub" id="bizWaMsg"></p></div>
+  <div class="card"><h3>Mi info básica</h3>
+    <label class="sub" for="bizInfoName">Nombre visible</label><input id="bizInfoName">
+    <label class="sub" for="bizInfoText">Texto corto en tu playa</label><input id="bizInfoText" value="Cocina asiática frente a la bahía (ejemplo)">
+    <label class="sub" for="bizInfoHours">Horario</label><input id="bizInfoHours" value="12:00–23:00">
+    <div class="actions"><button class="btn" onclick="bizSaveInfo()">Guardar info</button></div>
+    <p class="sub" id="bizInfoMsg"></p></div>
+  <div class="card"><h3>Mi foto / banner</h3>
+    <p class="sub">Así se verá en tu playa (16:9, recorte seguro centrado: deja lo importante en el centro). Horizontal, mínimo 1200×675 recomendado, máximo 8 MB.</p>
+    <div class="banner-prev" id="bizBannerPrev"><span>Sin foto todavía · sube una imagen de tu local o terraza</span></div>
+    <label class="sub" for="bizBannerFile">Elegir imagen</label>
+    <input id="bizBannerFile" type="file" accept="image/jpeg,image/png,image/webp">
+    <div class="actions"><button class="btn" id="bizBannerSend" onclick="bizSendBanner()" disabled>Enviar a revisión</button></div>
+    <p class="sub" id="bizBannerMsg">Demo: la imagen solo se previsualiza en tu navegador, no se guarda ningún archivo en el servidor.</p></div>
+  <div class="card"><h3>Reportar incidencia</h3>
+    <select id="bizIncType" aria-label="Tipo de incidencia"><option>Cámara caída o imagen mala</option><option>Local cerrado hoy</option><option>Horario especial</option><option>Otro</option></select>
+    <input id="bizIncText" placeholder="Cuéntanos qué pasa…" style="margin-top:8px">
+    <div class="actions"><button class="btn ghost" onclick="bizReport()">Enviar a Nahuel</button></div>
+    <p class="sub" id="bizIncMsg"></p></div>
+  <div class="actions"><button class="btn ghost" onclick="bizExit()">Salir</button></div>
+</div>
+</main>
+<footer>Panel de negocios demo de Vermar. Sin datos reales de clientes. Antes de usarlo con datos reales: enlace mágico, base persistente y revisión de Nahuel.</footer>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const BIZ=[{name:"Detako Gastrobar (ejemplo)",beach:"La Herradura"},{name:"Chiringuito ejemplo",beach:"Velilla"},{name:"Beach club ejemplo",beach:"Playa Granada"}];
+function bizEnter(){const b=BIZ[Number($("#bizSel").value)];$("#bizName").textContent=b.name;$("#bizBeach").textContent="Tu playa: "+b.beach+" · cámara en instalación ejemplo";$("#bizInfoName").value=b.name;$("#bizLogin").hidden=true;$("#bizPanel").hidden=false;window.scrollTo({top:0});}
+function bizExit(){$("#bizPanel").hidden=true;$("#bizLogin").hidden=false;window.scrollTo({top:0});}
+function bizSaveWa(){$("#bizWaMsg").textContent="✓ Guardado (demo): Nahuel derivará a "+$("#bizWa").value+". El visitante sigue cayendo en Nahuel.";}
+function bizSaveInfo(){$("#bizInfoMsg").textContent="✓ Info guardada (demo), pendiente de revisión de Nahuel antes de publicarse.";}
+function bizReport(){$("#bizIncMsg").textContent="✓ Incidencia enviada a Nahuel (demo): "+$("#bizIncType").value+($("#bizIncText").value?": "+$("#bizIncText").value:"")+".";}
+let bizBannerUrl=null;
+$("#bizBannerFile").addEventListener("change",e=>{
+ const f=e.target.files[0],msg=$("#bizBannerMsg"),btn=$("#bizBannerSend");
+ btn.disabled=true;
+ if(!f)return;
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type)){msg.textContent="⚠ Formato no válido: usa JPG, PNG o WebP.";return;}
+ if(f.size>8*1024*1024){msg.textContent="⚠ Imagen demasiado grande: máximo 8 MB.";return;}
+ if(bizBannerUrl)URL.revokeObjectURL(bizBannerUrl);
+ bizBannerUrl=URL.createObjectURL(f);
+ const img=new Image();
+ img.onload=()=>{const warn=img.naturalWidth<1200||img.naturalHeight<675?" Ojo: es pequeña ("+img.naturalWidth+"×"+img.naturalHeight+"), puede verse borrosa.":"";
+  $("#bizBannerPrev").innerHTML="";const el=document.createElement("img");el.src=bizBannerUrl;el.alt="Vista previa de tu banner";$("#bizBannerPrev").appendChild(el);
+  btn.disabled=false;msg.textContent="Vista previa lista con recorte seguro centrado."+warn+" Demo: no se guarda ningún archivo en el servidor.";};
+ img.onerror=()=>{msg.textContent="⚠ No se pudo leer esa imagen.";};
+ img.src=bizBannerUrl;
+});
+function bizSendBanner(){$("#bizBannerSend").disabled=true;$("#bizBannerMsg").innerHTML='<span class="badge warn">⏳ Pendiente de revisión de Nahuel</span> Tu foto no se publica hasta que Nahuel la apruebe. Demo: ningún archivo salió de tu navegador.';}
+</script>
+</body>
+</html>
