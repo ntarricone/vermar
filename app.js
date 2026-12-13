@@ -234,6 +234,9 @@ function render() {
 
 function openDetail(id) {
   const t = T[lang], b = BEACHES.find(x => x.id === id), d = data[id];
+  if (!b || !d) return;
+  // URL estable por playa (la que publica playas.json): /#playa-<slug>
+  if (location.hash !== `#playa-${id}`) history.replaceState(null, "", `#playa-${id}`);
   const l = light(d.wave, d.wind);
   const share = encodeURIComponent(t.shareText(b.name, t[l]) + " " + location.href);
   const sponsor = sponsorFor(b.id);
@@ -274,7 +277,15 @@ if (typeof document !== "undefined") {
   document.querySelectorAll(".langs button").forEach(b => b.onclick = () => {
     lang = b.dataset.lang; localStorage.setItem("vermar-lang", lang); render();
   });
-  document.getElementById("close").onclick = () => document.getElementById("detail").hidden = true;
+  document.getElementById("close").onclick = () => {
+    document.getElementById("detail").hidden = true;
+    history.replaceState(null, "", location.pathname);
+  };
+  // Enlace profundo /#playa-<slug>: abrir el detalle en cuanto haya datos de esa playa.
+  const hashBeach = () => {
+    const m = location.hash.match(/^#playa-(.+)$/);
+    if (m && data[m[1]]) openDetail(m[1]);
+  };
   document.getElementById("detail").addEventListener("click", e => {
     if (e.target.id === "detail") e.target.hidden = true;
   });
@@ -282,6 +293,7 @@ if (typeof document !== "undefined") {
   const cached = loadCache(localStorage);
   if (cached) { data = cached.data; for (const id of Object.keys(data)) staleIds.add(id); }
   render();
+  hashBeach();
   // 2) Refrescar playa a playa: un fallo no tumba al resto ni borra la caché de esa playa.
   let fresh = 0;
   Promise.all(BEACHES.map(async b => {
@@ -293,7 +305,7 @@ if (typeof document !== "undefined") {
       render();
     } catch { /* se queda la lectura en caché de esta playa, si la había */ }
   })).then(() => {
-    if (fresh > 0) render();
+    if (fresh > 0) { render(); hashBeach(); }
     else if (!Object.keys(data).length)
       document.getElementById("grid").innerHTML = `<p class="loading">${T[lang].error}</p>`;
     // Si todo falló pero hay caché, el semáforo en caché se queda con su hora y etiqueta.

@@ -9,3 +9,4 @@ Playas: La Herradura (piloto cámara), San Cristóbal y Puerta del Mar (Almuñé
 - Cámaras en instalación: sin directo falso ni audiencia inventada.
 - Sitio estático, sin build. Test: `node test.js`. Despliegue: Render Static vía `render.yaml`.
 - Un proyecto de GNPT Solutions.
+- IA-friendly: `llms.txt`, `playas.json` (23 playas: slug, municipio, coordenadas, URL `#playa-<slug>`, cámara y patrocinio), `robots.txt` abierto a rastreadores IA y schema.org en index/patrocinio. `playas.json`, `llms.txt` y el JSON-LD de playas se generan desde `BEACHES`/`SPONSORS` de `app.js` con `node generate-ai.js`; no editarlos a mano.

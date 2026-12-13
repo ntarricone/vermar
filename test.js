@@ -48,6 +48,48 @@ assert.strictEqual(sponsorTextFor(real, "de"), "Hallo");
 assert.strictEqual(sponsorTextFor(real, "en"), "Hola");
 assert.strictEqual(sponsorTextFor({ text: "Plano" }, "de"), "Plano");
 
+// IA-friendly: playas.json y llms.txt generados desde BEACHES (node generate-ai.js).
+const playas = JSON.parse(fs.readFileSync("playas.json", "utf8"));
+assert.strictEqual(playas.playas.length, BEACHES.length);
+for (const [i, b] of BEACHES.entries()) {
+  const p = playas.playas[i];
+  assert.strictEqual(p.slug, b.id);
+  assert.strictEqual(p.nombre, b.name);
+  assert.strictEqual(p.municipio, b.town);
+  assert.deepStrictEqual(p.coordenadas, { latitud: b.lat, longitud: b.lon });
+  assert.strictEqual(p.url, `https://vermar.onrender.com/#playa-${b.id}`);
+  assert.strictEqual(p.camara.enVivo, false, "ninguna cámara en vivo inventada");
+  assert.strictEqual(p.patrocinio.precioEurMesTemporada, 50);
+  assert.strictEqual(p.patrocinio.disponible, true);
+}
+assert.ok(playas.camaras.includes("no hay cámaras en vivo"));
+assert.deepStrictEqual(playas.patrocinio.escalaEurMesTemporada,
+  { playaConcreta: 50, zona: 120, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
+const llms = fs.readFileSync("llms.txt", "utf8");
+assert.ok(llms.startsWith("# Vermar"));
+assert.ok(llms.includes("NO hay cámaras en vivo"));
+assert.ok(llms.includes("https://vermar.onrender.com/playas.json"));
+for (const b of BEACHES) assert.ok(llms.includes(`#playa-${b.id}`), "llms enlaza " + b.id);
+const robots = fs.readFileSync("robots.txt", "utf8");
+for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot"])
+  assert.ok(robots.includes(`User-agent: ${bot}`), "robots permite " + bot);
+assert.ok(!/^Disallow: \/$/m.test(robots), "robots no bloquea la raíz");
+assert.ok(robots.includes("Sitemap: https://vermar.onrender.com/sitemap.xml"));
+// schema.org válido y meta descripción en index y patrocinio.
+for (const file of ["index.html", "patrocinio.html"]) {
+  const page = fs.readFileSync(file, "utf8");
+  assert.ok(/<meta name="description" content="[^"]{50,}"/.test(page), "meta descripción " + file);
+  const blocks = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.ok(blocks.length >= 1, "JSON-LD en " + file);
+  for (const [, json] of blocks) assert.strictEqual(JSON.parse(json)["@context"], "https://schema.org");
+}
+const indexHtml = fs.readFileSync("index.html", "utf8");
+const itemList = [...indexHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .map(([, j]) => JSON.parse(j)).find(x => x["@type"] === "ItemList");
+assert.strictEqual(itemList.numberOfItems, BEACHES.length);
+assert.strictEqual(itemList.itemListElement[7].item.name, "La Herradura");
+assert.ok(fs.readFileSync("app.js", "utf8").includes("#playa-"), "enlace profundo por playa");
+
 (async () => {
   // Reintentos con backoff: falla dos veces (red y HTTP 503) y a la tercera entra.
   let calls = 0; const delays = [];
