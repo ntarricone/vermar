@@ -238,6 +238,27 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
 .extra-row .ex-price{font-weight:800;color:var(--brand2);white-space:nowrap}
 .extra-row.exclusivo{background:var(--sand)}
 .slot .who2{line-height:1.45;overflow-wrap:break-word}
+
+/* Un solo camino para vender: botón principal + hoja única */
+.sell-head{width:auto;white-space:nowrap}
+@media(max-width:559px){.sell-head .sell-long{display:none}}
+.sell-cta{width:100%;font-size:17px;padding:16px 18px;border-radius:16px;margin:6px 0 14px;box-shadow:0 6px 20px rgba(10,125,140,.28)}
+#sellOverlay{display:none;position:fixed;inset:0;z-index:50;background:rgba(13,43,51,.55);backdrop-filter:blur(3px)}
+#sellOverlay.on{display:flex;align-items:flex-end;justify-content:center}
+.sell-sheet{overflow-x:hidden;background:#fff;width:100%;max-width:640px;max-height:94dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+@media(min-width:760px){#sellOverlay.on{align-items:center;padding:20px}.sell-sheet{border-radius:22px}}
+.sell-sheet h2{margin:0 0 4px;font-size:22px}
+.sell-context{background:#e2f2f4;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;line-height:1.5;margin:10px 0 4px}
+.sell-close{float:right;border:1px solid var(--line);background:#fff;border-radius:999px;width:42px;height:42px;font-size:18px;font-weight:800;color:var(--muted)}
+.sell-grid{display:grid;gap:0}
+@media(min-width:760px){.sell-grid{grid-template-columns:1fr 1fr;gap:0 14px}}
+.sell-sheet details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.sell-sheet summary{font-weight:800;cursor:pointer;padding:8px 0}
+.slot-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.slot-summary.free{border-style:dashed}
+.slot-summary .ss-main{flex:1;min-width:200px;line-height:1.5;font-size:14.5px}
+.advanced{margin-top:14px}
+.advanced summary{font-weight:800;cursor:pointer;color:var(--muted);padding:8px 0}
 </style>
 </head>
 <body>
@@ -272,6 +293,7 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
   <div class="logo">🌊 Vermar <span>admin</span></div>
   <span class="demo-pill">DEMO<span class="demo-long"> · datos de ejemplo</span></span>
   <div class="spacer"></div>
+  <button class="btn small sell-head" onclick="openSell()">＋ Vender<span class="sell-long"> / dar de alta negocio</span></button>
   <div class="who" id="whoBox"></div>
   <button class="logout" id="logoutBtn">Salir</button>
 </div></header>
@@ -293,6 +315,7 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
 <section id="general" class="on">
   <h1 class="hello" id="helloTxt">Hola, Nahuel</h1>
   <p class="hello-sub" id="helloSub">Pantallazo general de Vermar.</p>
+  <button class="btn sell-cta" onclick="openSell()">＋ Vender / dar de alta negocio</button>
   <div class="kpis">
     <div class="kpi"><div class="n" id="kCams">–</div><div class="l">cámaras en vivo</div></div>
     <div class="kpi" id="kDownBox"><div class="n" id="kDown">–</div><div class="l">cámaras caídas</div></div>
@@ -303,12 +326,11 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
   <p class="sec-sub">Solo lo que requiere que hagas algo. Si está vacío, día tranquilo.</p>
   <div id="attnList"></div>
   <h2 class="sec" style="margin-top:22px">Oportunidades</h2>
-  <p class="sec-sub">Huecos libres y dinero potencial por vender. Toca para gestionar cada hueco.</p>
+  <p class="sec-sub">Huecos libres y dinero potencial por vender. Toca «Vender» y el formulario sale con playa, cámara y nivel ya puestos.</p>
   <div class="kpis" id="oppKpis"></div>
   <div id="oppTop"></div>
   <h2 class="sec" style="margin-top:22px">Pantallazo por zona</h2>
   <p class="sec-sub">Venta por zona: pack Principal de todas las playas de la zona con 20&nbsp;% de descuento frente a venderlas sueltas.</p>
-  <p class="sec-sub">Dónde se vende: <a href="patrocinio.html#zonas" target="_blank" rel="noopener">patrocinio.html · Pack zona</a> (CTA WhatsApp por zona). Dónde se ve: franja discreta en la home del tramo y bloque «Patrocinador de zona» en el detalle de cada playa de la zona sin Principal propio; nunca tapa a un Principal.</p>
   <p class="sec-sub">Toca una zona para ver sus playas, o una playa para abrir su ficha.</p>
   <div class="zone-grid" id="zoneGrid"></div>
   <div class="rule">📲 Regla de negocio: el WhatsApp del visitante <b>siempre cae en Nahuel</b>,
@@ -341,8 +363,7 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
 
   <div class="card">
     <h3>➕ Dar de alta una cámara</h3>
-    <p class="sub">Demo: se guarda solo en este navegador. En producción esto creará el directo
-    en el servidor central y la playa pasará a «en vivo» en vermar.live.</p>
+<p class="sub">Nueva playa con su primera cámara. Para vender su hueco, usa el botón «Vender».</p>
     <div class="form-grid">
       <div><label class="f" for="newBeach">Playa</label><input id="newBeach" placeholder="Ej.: La Herradura"></div>
       <div><label class="f" for="newZone">Zona</label>
@@ -364,8 +385,7 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
 <!-- HUECOS / OPORTUNIDADES -->
 <section id="huecos">
   <h2 class="sec">Huecos y oportunidades</h2>
-  <p class="sec-sub">Gestiona cada hueco directo: negocio, categoría, estado, texto e imagen del banner.
-  Demo: se guarda solo en este navegador (localStorage) hasta conectar la base de datos del servidor central.</p>
+<p class="sec-sub">Cada hueco, un botón: «Vender» abre el único formulario, con playa, cámara y nivel ya puestos.</p>
   <div class="kpis" id="slotKpis"></div>
   <div class="filters">
     <input id="qSlot" type="search" placeholder="Buscar playa, negocio o zona…" aria-label="Buscar hueco">
@@ -378,18 +398,16 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
   <div id="slotList"></div>
   <div class="card">
     <h3>🔎 Búsquedas sin resultado</h3>
-    <p class="sub">Lo que la gente busca en vermar.live y no encuentra: candidatas a agregar como playa o zona.
-    Hoy se registra solo en el navegador de cada visitante; al conectar la base de datos llegará aquí agregado.
-    Abajo ves lo registrado en <b>este</b> navegador, más ejemplos etiquetados.</p>
+<p class="sub">Lo que la gente busca en vermar.live y no encuentra: candidatas a agregar como playa o zona.</p>
     <div id="searchMissList"></div>
   </div>
-  <div class="card">
-    <h3>🗄️ Base de datos</h3>
-    <p class="sub">Esquema mínimo listo para el servidor central en <b>servidor/schema.sql</b> y
-    <b>BASE-DE-DATOS.md</b>: zonas, playas, camaras, negocios, huecos, leads, busquedas e incidencias.
-    Hasta desplegarlo, esta demo persiste en localStorage y no contiene datos reales.</p>
+  <details class="card advanced">
+    <summary>Avanzado</summary>
+    <p class="sub">Base de datos preparada en <b>servidor/schema.sql</b> y <b>BASE-DE-DATOS.md</b>
+    (zonas, playas, camaras, negocios, huecos, leads, busquedas, incidencias).
+    Los datos de esta vista son de ejemplo.</p>
     <div class="actions"><button class="btn small danger-ghost" id="resetDemoBtn">Restablecer datos demo</button></div>
-  </div>
+  </details>
 </section>
 
 <!-- NEGOCIOS -->
@@ -404,30 +422,8 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
       <option value="secundario">Secundario 50 €</option><option value="exclusivo">Exclusivo 130 €</option>
     </select>
   </div>
-  <div class="card">
-    <h3>➕ Alta de negocio</h3>
-    <p class="sub">Crea el negocio y asígnalo a un hueco. Demo: se guarda en este navegador hasta la base de datos.</p>
-    <div class="slot-form">
-      <div><label class="f" for="nbName">Negocio</label><input id="nbName" placeholder="Nombre"></div>
-      <div><label class="f" for="nbCat">Categoría</label><input id="nbCat" placeholder="Chiringuito, hotel…"></div>
-      <div><label class="f" for="nbBeach">Playa</label><select id="nbBeach"></select></div>
-      <div><label class="f" for="nbTier">Nivel</label><select id="nbTier">
-        <option value="principal">Principal 90 €</option><option value="secundario">Secundario 50 €</option>
-        <option value="exclusivo">Exclusivo 130 €</option></select></div>
-      <div><label class="f" for="nbPhone">Móvil WhatsApp</label><input id="nbPhone" type="tel" placeholder="+34 6xx xxx xxx"></div>
-      <div><label class="f" for="nbEmail">Email</label><input id="nbEmail" type="email" placeholder="hola@negocio.es"></div>
-      <div><label class="f" for="nbPayStatus">Estado pago</label><select id="nbPayStatus">
-        <option value="al día">Al día</option><option value="pendiente">Pendiente</option>
-        <option value="primer mes gratis">Primer mes gratis</option><option value="impagado">Impagado</option></select></div>
-      <div><label class="f" for="nbAmount">Importe €/mes</label><input id="nbAmount" type="number" min="0" step="1" placeholder="90"></div>
-      <div><label class="f" for="nbNext">Próximo cobro</label><input id="nbNext" type="date"></div>
-      <div><label class="f" for="nbMethod">Método</label><select id="nbMethod">
-        <option>Stripe / tarjeta</option><option>Transferencia</option><option>Bizum</option><option>Efectivo</option></select></div>
-      <div><label class="f" for="nbText">Texto del banner</label><input id="nbText" placeholder="Abierto ahora · Reservar"></div>
-      <div><label class="f" for="nbImg">Imagen del banner (apaisada 3:1)</label><input id="nbImg" type="file" accept="image/*"></div>
-    </div>
-    <div class="actions"><button class="btn" onclick="createBiz()">Dar de alta negocio</button></div>
-  </div>
+  <button class="btn sell-cta" onclick="openSell()">＋ Vender / dar de alta negocio</button>
+  <p class="sec-sub">Un solo formulario para todo: eliges playa, cámara y nivel, y queda vendido.</p>
   <div id="bizList"></div>
   <div class="card">
     <h3>Huecos libres para vender</h3>
@@ -446,8 +442,7 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
 <!-- INCIDENCIAS -->
 <section id="incidencias">
   <h2 class="sec">Incidencias</h2>
-  <p class="sec-sub">Cámaras caídas o con problemas, con su playa e ID. En producción el servidor
-  central avisará solo; hoy son de ejemplo.</p>
+<p class="sec-sub">Cámaras caídas o con problemas, con su playa e ID.</p>
   <div id="incList"></div>
 </section>
 
@@ -472,8 +467,7 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
   </div>
   <div class="card">
     <h3>📊 Métricas Nahuel <span class="badge bad">solo Nahuel</span></h3>
-    <p class="sub">Privadas: no se enseñan a negocios ni afiliados. Datos de ejemplo;
-    las reales llegan con analítica y servidor central.</p>
+<p class="sub">Privadas: no se enseñan a negocios ni afiliados.</p>
     <div class="kpis">
       <div class="kpi"><div class="n">12.480</div><div class="l">visitas/mes ejemplo</div></div>
       <div class="kpi"><div class="n">936</div><div class="l">clics a negocios ejemplo</div></div>
@@ -497,18 +491,55 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
   </div>
   <div class="card">
     <h3>🔔 Alertas push</h3>
-    <p class="sub">Ejemplo: 128 suscripciones · 14 enviadas · 61&nbsp;% clics · 2 bajas.
-    Máximo 1 al día y solo con el mar brutal. Hoy el push es efímero en el plan gratis;
-    las cifras reales saldrán del servidor central.</p>
+<p class="sub">Ejemplo: 128 suscripciones · 14 enviadas · 61&nbsp;% clics · 2 bajas. Máximo 1 al día y solo con el mar brutal.</p>
   </div>
 </section>
 </main>
 
-<footer>Panel admin de Vermar, solo Nahuel. Los negocios tienen su propio panel en negocio.html.
-Sin datos reales de clientes: todo lo que ves es DEMO con datos de ejemplo hasta conectar
-el servidor central de cámaras, la base de datos y la analítica.</footer>
+<footer>Panel admin de Vermar, solo Nahuel. Sin datos reales de clientes: datos de ejemplo.</footer>
 </div>
 </div>
+</div>
+
+<!-- ============ VENDER / ALTA NEGOCIO: único formulario ============ -->
+<div id="sellOverlay" role="dialog" aria-modal="true" aria-labelledby="sellTitle">
+  <div class="sell-sheet">
+    <button class="sell-close" onclick="closeSell()" aria-label="Cerrar">✕</button>
+    <h2 id="sellTitle">Vender / dar de alta negocio</h2>
+    <p class="sub">Rellena el negocio y queda vendido en su hueco. Nada más que tocar.</p>
+    <div class="sell-context" id="sellContext"></div>
+    <div class="sell-grid">
+      <div><label class="f" for="sellName">Negocio</label><input id="sellName" placeholder="Nombre del negocio"></div>
+      <div><label class="f" for="sellCat">Categoría</label><input id="sellCat" placeholder="Chiringuito, hotel…"></div>
+      <div><label class="f" for="sellBeach">Playa</label><select id="sellBeach"></select></div>
+      <div id="sellCamWrap"><label class="f" for="sellCam">Cámara</label><select id="sellCam"></select></div>
+      <div><label class="f" for="sellTier">Nivel</label><select id="sellTier">
+        <option value="principal">Principal · 90 €/mes · bajo su cámara</option>
+        <option value="secundario">Secundario · 50 €/mes · otra categoría</option>
+        <option value="exclusivo">Exclusivo · 130 €/mes · nadie más en la playa</option></select></div>
+      <div><label class="f" for="sellStatus">Estado</label><select id="sellStatus">
+        <option value="vendido">Vendido</option><option value="reservado">Reservado</option>
+        <option value="libre">Libre (quitar negocio)</option></select></div>
+      <div><label class="f" for="sellText">Texto del banner</label><input id="sellText" placeholder="Abierto ahora · a 40 m · Reservar"></div>
+      <div><label class="f" for="sellImg">Imagen del banner (apaisada)</label><input id="sellImg" type="file" accept="image/*"></div>
+      <div><label class="f" for="sellPhone">Móvil WhatsApp</label><input id="sellPhone" type="tel" placeholder="+34 6xx xxx xxx"></div>
+      <div><label class="f" for="sellEmail">Email</label><input id="sellEmail" type="email" placeholder="hola@negocio.es"></div>
+    </div>
+    <details>
+      <summary>Pagos (opcional)</summary>
+      <div class="sell-grid">
+        <div><label class="f" for="sellPayStatus">Estado pago</label><select id="sellPayStatus">
+          <option value="al día">Al día</option><option value="pendiente">Pendiente</option>
+          <option value="primer mes gratis">Primer mes gratis</option><option value="impagado">Impagado</option></select></div>
+        <div><label class="f" for="sellAmount">Importe €/mes</label><input id="sellAmount" type="number" min="0" step="1"></div>
+        <div><label class="f" for="sellNext">Próximo cobro</label><input id="sellNext" type="date"></div>
+        <div><label class="f" for="sellMethod">Método</label><select id="sellMethod">
+          <option>Stripe / tarjeta</option><option>Transferencia</option><option>Bizum</option><option>Efectivo</option></select></div>
+      </div>
+    </details>
+    <p class="sub" id="sellMsg" role="alert"></p>
+    <div class="actions"><button class="btn" id="sellSaveBtn" onclick="saveSell()">Guardar y vender</button></div>
+  </div>
 </div>
 
 <script>
@@ -636,7 +667,7 @@ function bannerHtml(b,key){
   if(b.sponsors.exclusivo && key!=="exclusivo")
     return `<div class="banner blocked"><span>Banner ${t.label.toLowerCase()} bloqueado por el exclusivo</span></div>`;
   if(!s)
-    return `<div class="banner empty"><span>Banner ${t.label.toLowerCase()} libre · ${t.price} €/mes</span><button class="btn small ghost" onclick="go('negocios')">Vender hueco</button></div>`;
+    return `<div class="banner empty"><span>Banner ${t.label.toLowerCase()} libre · ${t.price} €/mes</span><button class="btn small" onclick="openSell({beachId:'${b.id}',tier:'${key}'})">Vender este hueco</button></div>`;
   const main = key!=="secundario";
   return `<div class="banner ${main?"main":"second"}">
     ${s.img?`<div class="banner-photo"><img src="${s.img}" alt=""></div>`:`<div class="banner-photo" aria-hidden="true">🏖️</div>`}
@@ -657,10 +688,12 @@ function camRow(b,c,i,total){
     : pr
     ? `<div class="cam-principal"><span class="cp-label">Principal</span>
        <span class="cp-who"><b>${esc(pr.biz)}</b> · ${esc(pr.cat)}${pr.status&&pr.status!=="vendido"?` · ${esc(pr.status)}`:""}</span>
-       <span class="cp-price">90 €/mes</span></div>`
+       <span class="cp-price">90 €/mes</span>
+       <button class="btn small ghost" onclick="openSell({beachId:'${b.id}',camIndex:${i},tier:'principal'})">Editar</button></div>`
     : `<div class="cam-principal free"><span class="cp-label">Principal</span>
        <span class="cp-who">Hueco libre para vender</span>
-       <span class="cp-price">90 €/mes</span></div>`;
+       <span class="cp-price">90 €/mes</span>
+       <button class="btn small" onclick="openSell({beachId:'${b.id}',camIndex:${i},tier:'principal'})">Vender</button></div>`;
   return `<div class="cam-row">
     <div class="cam-main">
       <span class="level-tag camara">Cámara ${i+1}/${total}</span>
@@ -682,7 +715,8 @@ function beachBlock(b){
     : `<div class="extra-row"><span class="level-tag secundario">Playa</span>
        <span class="ex-label">Secundario</span>
        <span class="ex-who">${sec?`<b>${esc(sec.biz)}</b> · ${esc(sec.cat)}`:"Hueco libre · otra categoría, no cambia al pasar de cámara"}</span>
-       <span class="ex-price">50 €/mes</span></div>`;
+       <span class="ex-price">50 €/mes</span>
+       <button class="btn small ${sec?"ghost":""}" onclick="openSell({beachId:'${b.id}',tier:'secundario'})">${sec?"Editar":"Vender"}</button></div>`;
   return `<article class="beach-block">
     <div class="beach-row-head">
       <h4><span class="level-tag playa">Playa</span>🏖️ ${esc(b.name)}</h4>
@@ -715,7 +749,7 @@ function renderGeneral(){
     ...caidas.map(b=>({cls:"",txt:`🔴 <b>${esc(b.name)}</b> (${esc(b.camId)}) está caída — ${esc(b.since)}.`,act:`openBeach('${b.id}')`,btn:"Abrir ficha"})),
     ...pend.map(l=>({cls:"warn",txt:`💬 Lead en <b>${esc(l.beach)}</b> por derivar a ${esc(l.biz)} (${esc(l.when)}).`,act:"go('leads')",btn:"Derivar"})),
     ...beaches.filter(b=>b.cam==="viva"&&!Object.keys(b.sponsors).length)
-      .map(b=>({cls:"warn",txt:`💶 <b>${esc(b.name)}</b> emite en vivo sin patrocinador: hueco Principal de 90 € libre.`,act:`openBeach('${b.id}')`,btn:"Ver playa"}))
+      .map(b=>({cls:"warn",txt:`💶 <b>${esc(b.name)}</b> emite en vivo sin patrocinador: hueco Principal de 90 € libre.`,act:`openSell({beachId:'${b.id}',tier:'principal'})`,btn:"Vender"}))
   ];
   $("#attnList").innerHTML = items.length ? items.map(a=>`<div class="card attn ${a.cls}"><div class="row">
       <div class="grow">${a.txt}</div>
@@ -731,7 +765,7 @@ function renderGeneral(){
   const top=freeMain.slice().sort((a,b2)=>(b2.b.cam==="viva")-(a.b.cam==="viva")).slice(0,3);
   $("#oppTop").innerHTML=top.length?top.map(x=>`<div class="card attn warn"><div class="row">
     <div class="grow">🎯 <b>${esc(x.b.name)}</b> (${esc(x.b.zone)})${x.b.cam==="viva"?" emite en vivo":""}: Principal libre, <span class="potential">90 €/mes</span>.</div>
-    <button class="btn small ghost" onclick="openBeach('${x.b.id}')">Gestionar</button></div></div>`).join(""):"";
+    <button class="btn small" onclick="openSell({beachId:'${x.b.id}',tier:'principal'})">Vender</button></div></div>`).join(""):"";
   $("#zoneGrid").innerHTML = ZONES.map(z=>{
     const bs=beaches.filter(b=>b.zone===z);if(!bs.length)return "";
     const v=bs.filter(b=>b.cam==="viva").length,c=bs.filter(b=>b.cam==="caida").length;
@@ -743,7 +777,7 @@ function renderGeneral(){
       <p class="sub">Vendido <b>${sold} €/mes</b> · Potencial libre <span class="potential">${pot} €/mes</span></p>
       <div class="opp-bar" aria-label="Ocupación ${pct}%"><i style="width:${pct}%"></i></div>
       <p class="sub">${pct}% vendido · Pack zona Principal: <b>${pack.pack} €/mes</b> <s>${pack.full} €</s> (−20%)</p>
-      <p class="sub">Se vende en patrocinio.html#zonas · se ve en home del tramo + detalle sin Principal</p>
+      <p class="sub">El hotel zonal se ve en todo el tramo, sin tapar al negocio de cada cámara.</p>
       <div class="zone-beaches">${bs.map(b=>`<button class="chip" onclick="openBeach('${b.id}')"><span class="dot ${CAM[b.cam].dot}"></span>${esc(b.name)}</button>`).join("")}</div>
       <div class="actions"><button class="btn small ghost" onclick="filterSlotsByZone('${esc(z)}')">Ver huecos de la zona</button></div>
     </article>`;
@@ -788,10 +822,10 @@ $("#fCam").addEventListener("change",renderZones);
 $("#fZone").addEventListener("change",renderZones);
 $("#fZone").innerHTML='<option value="">Todas las zonas</option>'+ZONES.map(z=>`<option>${esc(z)}</option>`).join("");
 
-function setCam(id,st){const b=byId(id);if(!b)return;b.cam=st;saveDemo();b.since=st==="viva"?"en vivo (demo)":"marcada caída (demo)";renderAll();renderDetail(id);}
+function setCam(id,st){const b=byId(id);if(!b)return;b.cam=st;saveDemo();b.since=st==="viva"?"en vivo":"marcada caída";renderAll();renderDetail(id);}
 function removeCam(id){
   const b=byId(id);if(!b)return;
-  if(!confirm("¿Dar de baja la cámara de "+b.name+"? (demo, solo en este navegador)"))return;
+  if(!confirm("¿Dar de baja la cámara de "+b.name+"?"))return;
   beaches=beaches.filter(x=>x.id!==id);saveDemo();renderAll();go("zonas");
 }
 $("#addCamBtn").addEventListener("click",()=>{
@@ -800,14 +834,15 @@ $("#addCamBtn").addEventListener("click",()=>{
   const id=name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"playa";
   beaches.unshift({id,camId:"CAM-"+id.slice(0,2).toUpperCase()+"-"+String(beaches.length+1).padStart(2,"0"),
     name,town:zone.split(" ·")[0],zone,cam:url?"viva":"instalacion",
-    since:url?"en vivo (demo): "+url:"en instalación (demo)",sponsors:{}});
+    since:url?"en vivo":"en instalación",sponsors:{}});
   $("#newBeach").value=$("#newStream").value="";
-  $("#addCamMsg").textContent="✓ "+name+" dada de alta en la demo con ID playa/"+id+".";
+  $("#addCamMsg").textContent="✓ "+name+" dada de alta. Vende su hueco con el botón «Vender».";
   renderAll();
 });
 
 /* ---------- Detalle por ID ---------- */
 function renderDetail(id){
+  sellDetailId=id;
   const b=byId(id);if(!b){$("#detailBox").innerHTML=`<div class="card">Playa no encontrada: ${esc(id)}</div>`;return;}
   const inc=incidents.filter(i=>i.beachId===id), ld=leads.filter(l=>l.beachId===id);
   const biz=Object.entries(b.sponsors);
@@ -823,7 +858,7 @@ function renderDetail(id){
       <div class="card">
         <h3>📷 Cámara</h3>
         <div class="cam-preview ${b.cam}">${b.cam==="viva"?"🔴 EN VIVO (simulado)":b.cam==="caida"?"🔴 Sin señal":b.cam==="instalacion"?"🟡 En instalación":"⚪ Sin cámara"}</div>
-        <p class="sub">En producción aquí se verá el directo real y su estado lo marcará el servidor central.</p>
+        <p class="sub">Vista previa de la cámara.</p>
         <div class="actions">
           ${b.cam!=="viva"?`<button class="btn small ghost" onclick="setCam('${b.id}','viva')">Marcar en vivo</button>`:""}
           ${b.cam==="viva"?`<button class="btn small ghost" onclick="setCam('${b.id}','caida')">Marcar caída</button>`:""}
@@ -835,31 +870,25 @@ function renderDetail(id){
         <p class="sub">Cada cámara es un punto (ej. frente a un chiringuito) con su
         Principal propio. En la app se pasa de una a otra con flechas y miniaturas;
         secundario y zona quedan fijos.</p>
-        ${camList(b).map((c,i)=>`<div class="slot ${c.principal?"filled":""}">
-          <span class="tier">${i+1}/${camList(b).length}</span>
-          <span class="who2"><b>${esc(c.point||b.name)}</b> · ${esc(c.id)} · ${esc(c.cam||b.cam)}<br>
-          Principal: ${c.principal?esc(c.principal.biz)+" · "+esc(c.principal.cat):"hueco libre 90 €"}</span>
-          <span class="price">90 €</span></div>
-          ${i>0?`<div class="slot-form">
-            <div><label class="f">Negocio Principal</label><input id="cambiz-${b.id}-${i}" value="${esc(c.principal?.biz||"")}" placeholder="Nombre"></div>
-            <div><label class="f">Categoría</label><input id="camcat-${b.id}-${i}" value="${esc(c.principal?.cat||"")}" placeholder="Chiringuito"></div>
-            <div><label class="f">Estado</label><select id="camst-${b.id}-${i}">
-              ${["libre","reservado","vendido"].map(x=>`<option value="${x}"${x===(c.principal?(c.principal.status||"vendido"):"libre")?" selected":""}>${x}</option>`).join("")}</select></div>
-            <button class="btn small" onclick="saveCamPrincipal('${b.id}',${i})">Guardar</button>
-            <button class="btn small danger-ghost" onclick="removeCamera('${b.id}',${i})">Dar de baja</button>
-          </div>`:""}`).join("")}
-        <h3 style="margin-top:14px">Alta de cámara</h3>
+        ${camList(b).map((c,i)=>`<div class="slot-summary ${c.principal||b.sponsors.exclusivo?"":"free"}" style="margin:8px 0">
+          <span class="tier">📷 ${i+1}/${camList(b).length}</span>
+          <span class="ss-main"><b>${esc(c.point||b.name)}</b> · ${esc(c.id)}<br>
+          Principal: ${b.sponsors.exclusivo?"bloqueado por el Exclusivo":c.principal?esc(c.principal.biz)+" · "+esc(c.principal.cat):"hueco libre"}</span>
+          <span class="price">90 €/mes</span>
+          ${b.sponsors.exclusivo?"":`<button class="btn small ${c.principal?"ghost":""}" onclick="openSell({beachId:'${b.id}',camIndex:${i},tier:'principal'})">${c.principal?"Editar":"Vender"}</button>`}
+          ${i>0?`<button class="btn small danger-ghost" onclick="removeCamera('${b.id}',${i})">Dar de baja</button>`:""}
+        </div>`).join("")}
+        <details class="advanced"><summary>＋ Añadir otra cámara a esta playa</summary>
         <div class="slot-form">
           <div><label class="f" for="newCamPoint">Punto (ej. Frente a Bambú)</label><input id="newCamPoint" placeholder="Frente a …"></div>
           <div><label class="f" for="newCamStream">Stream embed YouTube (opcional)</label><input id="newCamStream" placeholder="https://www.youtube.com/embed/…"></div>
           <button class="btn small" onclick="addCamera('${b.id}')">Dar de alta cámara</button>
         </div>
-        <p class="sub" id="addCameraMsg"></p>
+        <p class="sub" id="addCameraMsg"></p></details>
       </div>
       <div class="card">
         <h3>Banners en la página de la playa</h3>
-        <p class="sub">Así se ven bajo la cámara: principal protagonista y secundario discreto,
-        apaisados y sin competir con el vídeo. La foto la sube el negocio en su panel y tú la revisas.</p>
+<p class="sub">Así se ven bajo la cámara. Para vender o cambiar uno, toca su botón.</p>
         ${bannerHtml(b,"principal")}${bannerHtml(b,"secundario")}${b.sponsors.exclusivo?bannerHtml(b,"exclusivo"):""}
       </div>
     </div>
@@ -870,8 +899,7 @@ function renderDetail(id){
           <span class="who2"><b>${esc(s.biz)}</b><br>${esc(s.cat)} · pago ${esc(s.pay||"—")}</span>
           <span class="price">${TIERS[k].price} €/mes</span></div>`).join("")
           :`<p class="sub">Ningún negocio todavía. Hueco Principal de 90 € libre.</p>`}
-        <div class="slot-row" style="margin-top:10px">${(b.sponsors.exclusivo?["exclusivo"]:["principal","secundario"]).map(k=>slotEditHtml(b,k)).join("")}</div>
-        <p class="sub">Edita negocio, estado y banner directo aquí. Demo local hasta la base de datos.</p>
+        <div class="slot-row" style="margin-top:10px">${(b.sponsors.exclusivo?["exclusivo"]:["principal","secundario"]).map(k=>slotSummaryHtml(b,k)).join("")}</div>
       </div>
       <div class="card">
         <h3>Incidencias de esta playa</h3>
@@ -895,95 +923,118 @@ function addCamera(beachId){
   if(!point){$("#addCameraMsg").textContent="Pon el punto de la cámara (ej. Frente a Bambú).";return;}
   const n=camList(b).length+1;
   b.cameras.push({id:b.camId.replace(/-\d+$/,"")+"-"+String(n).padStart(2,"0"),point,
-    cam:stream?"viva":"instalacion",since:stream?"en vivo (demo)":"en instalación (demo)",
+    cam:stream?"viva":"instalacion",since:stream?"en vivo":"en instalación",
     stream:stream||"",principal:null});
   saveDemo();renderAll();renderDetail(beachId);
 }
 function removeCamera(beachId,i){
   const b=byId(beachId);if(!b||!b.cameras[i])return;
-  if(!confirm("¿Dar de baja la cámara "+(b.cameras[i].point||b.cameras[i].id)+"? (demo)"))return;
+  if(!confirm("¿Dar de baja la cámara "+(b.cameras[i].point||b.cameras[i].id)+"?"))return;
   b.cameras.splice(i,1);saveDemo();renderAll();renderDetail(beachId);
-}
-function saveCamPrincipal(beachId,i){
-  const b=byId(beachId),c=b&&b.cameras[i];if(!c)return;
-  const biz=$("#cambiz-"+beachId+"-"+i).value.trim(),cat=$("#camcat-"+beachId+"-"+i).value.trim(),
-        st=$("#camst-"+beachId+"-"+i).value;
-  c.principal=(st==="libre"&&!biz)?null:{biz:biz||"(sin nombre)",cat:cat||"Negocio",status:st,pay:c.principal?.pay||"—"};
-  saveDemo();renderAll();renderDetail(beachId);
 }
 
 /* ---------- Huecos ---------- */
 function filterSlotsByZone(z){$("#fSlotZone").value=z;location.hash="huecos";go("huecos");renderSlots();}
-function slotEditHtml(b,key){
-  const sp=b.sponsors[key]||{}, st=slotStatus(b,key), t=TIERS[key];
-  const uid=b.id+"-"+key;
-  if(st==="bloqueado")return `<div class="slot-edit"><div class="head"><b>${t.label} · ${t.price} €/mes</b>
-    <span class="badge status-bloqueado">Bloqueado por exclusivo</span></div></div>`;
-  return `<div class="slot-edit">
-    <div class="head"><b>${t.label} · ${t.price} €/mes</b><span class="badge status-${st}">${st}</span></div>
-    <div class="slot-form">
-      <div><label class="f" for="biz-${uid}">Negocio</label><input id="biz-${uid}" value="${esc(sp.biz||"")}" placeholder="Nombre del negocio"></div>
-      <div><label class="f" for="cat-${uid}">Categoría</label><input id="cat-${uid}" value="${esc(sp.cat||"")}" placeholder="Chiringuito, hotel…"></div>
-      <div><label class="f" for="st-${uid}">Estado</label><select id="st-${uid}">
-        ${["libre","reservado","vendido"].map(x=>`<option value="${x}"${x===st?" selected":""}>${x[0].toUpperCase()+x.slice(1)}</option>`).join("")}
-      </select></div>
-      <button class="btn small" onclick="saveSlot('${b.id}','${key}')">Guardar</button>
-    </div>
-    <label class="f" for="txt-${uid}">Texto del banner</label>
-    <input id="txt-${uid}" value="${esc(sp.text||"")}" placeholder="Ej.: Abierto ahora · a 40 m · Reservar">
-    <label class="f" for="img-${uid}">Imagen del banner (foto/logo, recorte apaisado 3:1)</label>
-    ${sp.img?`<img class="banner-preview" src="${sp.img}" alt="Banner de ${esc(sp.biz||"")}">`:""}
-    <input id="img-${uid}" type="file" accept="image/*" onchange="uploadBannerImg('${b.id}','${key}',this)">
-    ${sp.img?`<button class="btn small ghost" onclick="removeBannerImg('${b.id}','${key}')">Quitar imagen</button>`:""}
-    <p class="sub">Demo: la imagen se recorta apaisada y se guarda en este navegador (localStorage). En producción subirá al servidor central y su URL irá en huecos.banner_foto_url.</p>
+/* Resumen de hueco: sin formulario. Vender/editar abre la hoja única. */
+function slotSummaryHtml(b,key){
+  const sp=b.sponsors[key], st=slotStatus(b,key), t=TIERS[key];
+  if(st==="bloqueado")return `<div class="slot-summary"><span class="tier">${t.label}</span>
+    <span class="ss-main">Bloqueado por el Exclusivo de la playa</span>
+    <span class="badge status-bloqueado">Bloqueado</span></div>`;
+  return `<div class="slot-summary ${sp?"":"free"}">
+    <span class="tier">${t.label} · ${t.price} €/mes</span>
+    <span class="ss-main">${sp?`<b>${esc(sp.biz)}</b> · ${esc(sp.cat)}`:"Hueco libre para vender"}</span>
+    <span class="badge status-${st}">${st}</span>
+    <button class="btn small ${sp?"ghost":""}" onclick="openSell({beachId:'${b.id}',tier:'${key}'})">${sp?"Editar":"Vender"}</button>
   </div>`;
 }
-function saveSlot(id,key){
-  const b=byId(id);if(!b)return;
-  const uid=id+"-"+key;
-  const biz=$("#biz-"+uid).value.trim(),cat=$("#cat-"+uid).value.trim(),
-        st=$("#st-"+uid).value,text=$("#txt-"+uid).value.trim();
-  if(key==="exclusivo"||st==="libre"&&!biz){ if(st==="libre")delete b.sponsors[key]; }
-  if(st!=="libre"||biz){
-    b.sponsors[key]={biz:biz||"(sin nombre)",cat:cat||"Negocio",status:st,text,img:b.sponsors[key]?.img||null,pay:b.sponsors[key]?.pay||"—"};
-    if(key==="principal"&&st==="vendido"&&confirm("¿Marcar como EXCLUSIVO 130 €? Bloquea el hueco secundario.")){
-      b.sponsors.exclusivo={...b.sponsors.principal};delete b.sponsors.principal;delete b.sponsors.secundario;
+
+/* ============ VENDER / ALTA NEGOCIO: único formulario ============
+   Se abre desde cualquier hueco con playa, cámara y nivel precargados,
+   o desde el botón principal eligiendo playa/cámara/nivel aquí. */
+let sellDetailId=null;
+function sellExisting(b,tier,camIndex){
+  if(tier==="principal"&&camIndex>0)return camList(b)[camIndex]?.principal||null;
+  return b.sponsors[tier]||null;
+}
+function sellFillCams(beachId,sel){
+  const b=byId(beachId);
+  $("#sellCam").innerHTML=camList(b).map((c,i)=>
+    `<option value="${i}">📷 ${i+1}/${camList(b).length} · ${esc(c.point||b.name)}${c.principal?" · "+esc(c.principal.biz):" · libre"}</option>`).join("");
+  $("#sellCam").value=String(sel||0);
+}
+function sellContext(){
+  const b=byId($("#sellBeach").value), tier=$("#sellTier").value, t=TIERS[tier];
+  const camIndex=Number($("#sellCam").value||0), c=camList(b)[camIndex];
+  $("#sellCam").disabled=tier!=="principal";
+  $("#sellCamWrap").style.display=tier==="principal"?"":"none";
+  $("#sellContext").textContent = tier==="principal"
+    ? `${b.name} · cámara ${camIndex+1}/${camList(b).length}${c&&c.point?" ("+c.point+")":""} · Principal ${t.price} €/mes`
+    : `${b.name} · ${t.label} ${t.price} €/mes${tier==="exclusivo"?" · nadie más en la playa":" · no cambia al pasar de cámara"}`;
+  if(!$("#sellAmount").value)$("#sellAmount").value=t.price;
+}
+function openSell(opts){
+  opts=opts||{};
+  const beachId=opts.beachId||beaches[0].id, tier=opts.tier||"principal", camIndex=opts.camIndex||0;
+  $("#sellBeach").innerHTML=beaches.map(b=>`<option value="${b.id}">${esc(b.name)} · ${esc(b.zone)}</option>`).join("");
+  $("#sellBeach").value=beachId;
+  sellFillCams(beachId,camIndex);
+  $("#sellTier").value=tier;
+  const sp=sellExisting(byId(beachId),tier,camIndex);
+  $("#sellTitle").textContent=sp?"Editar negocio":"Vender / dar de alta negocio";
+  $("#sellSaveBtn").textContent=sp?"Guardar cambios":"Guardar y vender";
+  $("#sellName").value=sp?.biz||"";$("#sellCat").value=sp?.cat||"";
+  $("#sellStatus").value=sp?(sp.status||"vendido"):"vendido";
+  $("#sellText").value=sp?.text||"";$("#sellImg").value="";
+  $("#sellPhone").value=sp?.phone||"";$("#sellEmail").value=sp?.email||"";
+  $("#sellPayStatus").value=sp?.payStatus||"al día";
+  $("#sellAmount").value=sp?.amount??TIERS[tier].price;
+  $("#sellNext").value=sp?.nextCharge||"";$("#sellMethod").value=sp?.method||"Stripe / tarjeta";
+  $("#sellMsg").textContent="";
+  sellContext();
+  $("#sellOverlay").classList.add("on");
+  setTimeout(()=>$("#sellName").focus(),50);
+}
+function closeSell(){$("#sellOverlay").classList.remove("on");}
+$("#sellOverlay").addEventListener("click",e=>{if(e.target.id==="sellOverlay")closeSell();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSell();});
+$("#sellBeach").addEventListener("change",()=>{sellFillCams($("#sellBeach").value,0);sellContext();});
+$("#sellCam").addEventListener("change",sellContext);
+$("#sellTier").addEventListener("change",()=>{$("#sellAmount").value="";sellContext();});
+function saveSell(){
+  const b=byId($("#sellBeach").value), tier=$("#sellTier").value, st=$("#sellStatus").value;
+  const camIndex=Number($("#sellCam").value||0), name=$("#sellName").value.trim();
+  if(st!=="libre"&&!name){$("#sellMsg").textContent="Pon el nombre del negocio.";$("#sellName").focus();return;}
+  const prev=sellExisting(b,tier,camIndex);
+  if(st!=="libre"&&prev&&prev.biz!==name&&!confirm(b.name+" ya tiene "+TIERS[tier].label+" ("+prev.biz+"). ¿Sustituirlo?"))return;
+  cropBanner($("#sellImg").files[0],img=>{
+    if(st==="libre"){
+      if(tier==="principal"&&camIndex>0)camList(b)[camIndex].principal=null;
+      else{delete b.sponsors[tier];if(tier==="principal"&&camList(b)[0])camList(b)[0].principal=null;}
+    }else{
+      const sp={biz:name,cat:$("#sellCat").value.trim()||"Negocio",status:st,
+        text:$("#sellText").value.trim(),img:img||prev?.img||null,
+        phone:$("#sellPhone").value.trim(),email:$("#sellEmail").value.trim(),
+        payStatus:$("#sellPayStatus").value,amount:Number($("#sellAmount").value)||TIERS[tier].price,
+        nextCharge:$("#sellNext").value,method:$("#sellMethod").value,pay:$("#sellPayStatus").value};
+      if(tier==="exclusivo"){b.sponsors.exclusivo=sp;delete b.sponsors.principal;delete b.sponsors.secundario;
+        if(camList(b)[0])camList(b)[0].principal=null;}
+      else if(tier==="principal"&&camIndex>0)camList(b)[camIndex].principal=sp;
+      else{b.sponsors[tier]=sp;if(tier==="principal"&&camList(b)[0])camList(b)[0].principal=sp;}
     }
-  }
-  saveDemo();renderAll();if(document.getElementById("detalle").classList.contains("on"))renderDetail(id);
-}
-/* Imagen de banner: recorte apaisado 3:1 en el navegador, demo en
-   localStorage como dataURL. Producción: subida al servidor central,
-   URL en huecos.banner_foto_url (ver BASE-DE-DATOS.md). */
-function uploadBannerImg(id,key,input){
-  const file=input.files&&input.files[0];if(!file)return;
-  const img=new Image();
-  img.onload=()=>{
-    const W=1200,H=400,c=document.createElement("canvas");c.width=W;c.height=H;
-    const scale=Math.max(W/img.width,H/img.height),w=img.width*scale,h=img.height*scale;
-    c.getContext("2d").drawImage(img,(W-w)/2,(H-h)/2,w,h);
-    const dataUrl=c.toDataURL("image/jpeg",0.82);
-    const b=byId(id);if(!b)return;
-    if(!b.sponsors[key])b.sponsors[key]={biz:"(sin nombre)",cat:"Negocio",status:"reservado",text:"",pay:"—"};
-    b.sponsors[key].img=dataUrl;
     try{localStorage.setItem(DEMO_KEY,JSON.stringify({beaches,leads,incidents}));}
-    catch(e){alert("Imagen demasiado grande para la demo local. Prueba una más pequeña.");delete b.sponsors[key].img;}
-    URL.revokeObjectURL(img.src);renderAll();
-    if(document.getElementById("detalle").classList.contains("on"))renderDetail(id);
-  };
-  img.src=URL.createObjectURL(file);
+    catch(e){alert("Imagen demasiado grande. Prueba una más pequeña.");}
+    closeSell();renderAll();
+    if(document.getElementById("detalle").classList.contains("on")&&sellDetailId)renderDetail(sellDetailId);
+  });
 }
-function removeBannerImg(id,key){
-  const b=byId(id);if(!b||!b.sponsors[key])return;
-  delete b.sponsors[key].img;saveDemo();renderAll();
-  if(document.getElementById("detalle").classList.contains("on"))renderDetail(id);
-}
+/* Imagen de banner: recorte apaisado 3:1 en el navegador. */
 function renderSlots(){
   const free=allSlots().filter(x=>x.status==="libre");
   $("#slotKpis").innerHTML=`
     <div class="kpi"><div class="n">${potential()} €</div><div class="l">potencial libre / mes</div></div>
     <div class="kpi"><div class="n">${free.length}</div><div class="l">huecos libres</div></div>
-    <div class="kpi"><div class="n">${money()} €</div><div class="l">vendido / mes (demo)</div></div>
+    <div class="kpi"><div class="n">${money()} €</div><div class="l">vendido / mes</div></div>
     <div class="kpi"><div class="n">${money()+potential()} €</div><div class="l">techo total / mes</div></div>`;
   const q=$("#qSlot").value.toLowerCase(),fs=$("#fSlotStatus").value,fz=$("#fSlotZone").value;
   const bs=beaches.filter(b=>(!fz||b.zone===fz)&&(!q||(b.name+" "+b.zone+" "+Object.values(b.sponsors).map(x=>x.biz).join(" ")).toLowerCase().includes(q)));
@@ -993,7 +1044,7 @@ function renderSlots(){
     return `<article class="card">
       <div class="beach-head"><h3><button class="linklike" onclick="openBeach('${b.id}')">${esc(b.name)}</button></h3>${CAM[b.cam].badge}</div>
       <p class="sub">${esc(b.zone)} · vendido ${money([b])} €/mes · potencial libre <span class="potential">${potential([b])} €/mes</span></p>
-      <div class="slot-row" style="margin-top:10px">${keys.map(k=>slotEditHtml(b,k)).join("")}</div>
+      <div class="slot-row" style="margin-top:10px">${keys.map(k=>slotSummaryHtml(b,k)).join("")}</div>
     </article>`;}).join("")||`<div class="card">Ningún hueco con ese filtro.</div>`
     :`<div class="card">Ninguna playa con ese filtro.</div>`;
   renderSearchMisses();
@@ -1015,13 +1066,6 @@ $("#fSlotZone").innerHTML='<option value="">Todas las zonas</option>'+ZONES.map(
 $("#resetDemoBtn").addEventListener("click",()=>{localStorage.removeItem(DEMO_KEY);location.reload();});
 
 /* ---------- Negocios ---------- */
-function saveBiz(id,key){
-  const b=byId(id),s=b&&b.sponsors[key];if(!s)return;
-  const v=x=>document.getElementById(x+"-"+id+"-"+key).value.trim();
-  s.phone=v("bp");s.email=v("be");s.payStatus=v("bs");s.amount=Number(v("ba"))||TIERS[key].price;
-  s.nextCharge=v("bn");s.method=v("bm");s.pay=s.payStatus;
-  saveDemo();renderAll();
-}
 function cropBanner(file,cb){
   if(!file)return cb(null);
   const img=new Image();
@@ -1031,23 +1075,7 @@ function cropBanner(file,cb){
     URL.revokeObjectURL(img.src);cb(c.toDataURL("image/jpeg",0.82));};
   img.src=URL.createObjectURL(file);
 }
-function createBiz(){
-  const name=$("#nbName").value.trim();if(!name){alert("Pon el nombre del negocio.");return;}
-  const b=byId($("#nbBeach").value),key=$("#nbTier").value;if(!b)return;
-  if(b.sponsors[key]&&!confirm(b.name+" ya tiene "+TIERS[key].label+" ("+b.sponsors[key].biz+"). ¿Sustituirlo?"))return;
-  cropBanner($("#nbImg").files[0],img=>{
-    b.sponsors[key]={biz:name,cat:$("#nbCat").value.trim()||"Negocio",status:"vendido",
-      text:$("#nbText").value.trim(),img,phone:$("#nbPhone").value.trim(),email:$("#nbEmail").value.trim(),
-      payStatus:$("#nbPayStatus").value,amount:Number($("#nbAmount").value)||TIERS[key].price,
-      nextCharge:$("#nbNext").value,method:$("#nbMethod").value,pay:$("#nbPayStatus").value};
-    if(key==="exclusivo"){delete b.sponsors.principal;delete b.sponsors.secundario;}
-    try{localStorage.setItem(DEMO_KEY,JSON.stringify({beaches,leads,incidents}));}
-    catch(e){alert("Imagen demasiado grande para la demo local.");b.sponsors[key].img=null;saveDemo();}
-    renderAll();
-  });
-}
 function renderBiz(){
-  const nb=$("#nbBeach");if(nb&&!nb.options.length)nb.innerHTML=beaches.map(b=>`<option value="${b.id}">${esc(b.name)} · ${esc(b.zone)}</option>`).join("");
   const q=$("#qBiz").value.toLowerCase(), f=$("#fTier").value;
   const rows=[];
   for(const b of beaches)for(const k in b.sponsors){
@@ -1070,29 +1098,19 @@ function renderBiz(){
           ${s.phone?`<a class="btn small" target="_blank" rel="noopener" href="https://wa.me/${String(s.phone).replace(/[^0-9]/g,"")}?text=${encodeURIComponent("Hola, soy Nahuel de Vermar. Te escribo por tu patrocinio en "+b.name+".")}">WhatsApp a la marca</a>`:""}
           ${s.email?`<a class="btn small ghost" href="mailto:${esc(s.email)}">Email</a>`:""}
         </div>
-        <details><summary>Editar ficha y pagos</summary>
-        <div class="slot-form">
-          <div><label class="f">Móvil WhatsApp</label><input id="bp-${b.id}-${k}" value="${esc(s.phone||"")}" placeholder="+34 6xx xxx xxx"></div>
-          <div><label class="f">Email</label><input id="be-${b.id}-${k}" value="${esc(s.email||"")}" placeholder="hola@negocio.es"></div>
-          <div><label class="f">Estado pago</label><select id="bs-${b.id}-${k}">
-            ${["al día","pendiente","primer mes gratis","impagado"].map(x=>`<option${x===(s.payStatus||"")?" selected":""}>${x}</option>`).join("")}</select></div>
-          <div><label class="f">Importe €/mes</label><input id="ba-${b.id}-${k}" type="number" min="0" value="${s.amount??TIERS[k].price}"></div>
-          <div><label class="f">Próximo cobro</label><input id="bn-${b.id}-${k}" type="date" value="${esc(s.nextCharge||"")}"></div>
-          <div><label class="f">Método</label><select id="bm-${b.id}-${k}">
-            ${["Stripe / tarjeta","Transferencia","Bizum","Efectivo"].map(x=>`<option${x===(s.method||"")?" selected":""}>${x}</option>`).join("")}</select></div>
-        </div>
-        <div class="actions"><button class="btn small" onclick="saveBiz('${b.id}','${k}')">Guardar ficha</button></div>
-        </details>
+        <div class="actions"><button class="btn small ghost" onclick="openSell({beachId:'${b.id}',tier:'${k}'})">Editar negocio y pagos</button></div>
       </div>
     </article>`).join("")}</div>`
     :`<div class="card">Ningún negocio con ese filtro.</div>`;
   const free=[];
   for(const b of beaches){
     if(b.sponsors.exclusivo)continue;
-    if(!b.sponsors.principal)free.push(`${b.name}: Principal 90 €`);
-    if(!b.sponsors.secundario)free.push(`${b.name}: Secundario 50 €`);
+    if(!b.sponsors.principal)free.push({b,key:"principal"});
+    if(!b.sponsors.secundario)free.push({b,key:"secundario"});
   }
-  $("#freeSlots").textContent=free.length?free.join(" · ")+".":"Todos los huecos vendidos (ejemplo).";
+  $("#freeSlots").innerHTML=free.length?free.map(x=>
+    `<button class="chip" onclick="openSell({beachId:'${x.b.id}',tier:'${x.key}'})">＋ ${esc(x.b.name)} · ${TIERS[x.key].label} ${TIERS[x.key].price} €</button>`).join(" ")
+    :"Todos los huecos vendidos.";
 }
 $("#qBiz").addEventListener("input",renderBiz);
 $("#fTier").addEventListener("change",renderBiz);

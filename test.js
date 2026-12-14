@@ -608,8 +608,11 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
 
   // Backoffice: zonas, huecos gestionables, oportunidades, búsquedas y BBDD.
   for (const txt of ["Pantallazo por zona","Pack zona Principal","Huecos y oportunidades",
-    "potencial libre","Gestionar","Búsquedas sin resultado","vermar-search-misses",
-    "vermar-admin-demo-v1","Restablecer datos demo","slotEditHtml","saveSlot",
+    "potencial libre","Búsquedas sin resultado","vermar-search-misses",
+    "vermar-admin-demo-v1","Restablecer datos demo",
+    // Un solo camino para vender: botón principal + hoja única precargada.
+    "Vender / dar de alta negocio","openSell","saveSell","slotSummaryHtml","sellOverlay",
+    "Vender este hueco","playa, cámara y nivel",
     "servidor/schema.sql","BASE-DE-DATOS.md"])
     assert.ok(gest.includes(txt), "gestion incluye " + txt);
   const mig001 = fs.readFileSync("servidor/migraciones/001_inicial.sql","utf8");
@@ -626,6 +629,9 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
     "Hueco libre para vender","no cambia al pasar de cámara","ZONE_BEACH_COUNT","beachBlock","camRow"])
     assert.ok(gest.includes(txt), "gestion zonas jerarquía incluye " + txt);
   assert.ok(!gest.includes("beachCard"), "gestion zonas sin tarjetas estrechas beachCard");
+  // Sin formularios duplicados ni textos técnicos en la vista principal.
+  for (const txt of ["slotEditHtml","saveSlot","createBiz","nbName","banner_foto_url","Alta de negocio</h3>"])
+    assert.ok(!gest.includes(txt), "gestion sin duplicado/técnico " + txt);
 
   console.log("vermar tests OK");
 })().catch(e => { console.error(e); process.exit(1); });
