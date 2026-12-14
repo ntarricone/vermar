@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, sponsorsFor, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -15,14 +15,16 @@ assert.ok(html.includes("sin directo falso"));
 assert.ok(html.includes("gnpt-solutions.onrender.com"));
 assert.ok(html.includes("wa.me"));
 const pat = fs.readFileSync("patrocinio.html", "utf8");
-for (const price of ['"50"', '"90"', '"150"', '"120"', '"250"', '"500"']) assert.ok(pat.includes(price), "escala " + price);
+for (const price of ['"90"', '"50"', '"130"', '"120"', '"250"', '"500"']) assert.ok(pat.includes(price), "escala " + price);
+assert.ok(!pat.includes('"150"'), "sin precio viejo 150");
+assert.ok(!pat.includes("logo sobre la imagen de la cámara cuando exista"), "sin logo sobre la cámara");
 // Una escala principal (niveles) y alcance secundario en tabla, sin QR ni audiencia inventada.
-for (const txt of ["Básico", "Destacado", "Exclusivo", "Basic", "Featured", "Exclusive", "Basis", "Plus", "Exklusiv",
+for (const txt of ["Principal", "Secundario", "Exclusivo", "Main", "Secondary", "Exclusive", "Haupt", "Zweit", "Exklusiv",
   "Patrocina tu playa", "Elige tu nivel", "¿Quieres más alcance?",
   "Sponsor your beach", "Pick your level", "Want more reach?",
   "Sponsern Sie Ihren Strand", "Wählen Sie Ihr Level", "Mehr Reichweite?",
-  "logo sobre la imagen de la cámara cuando exista", "exclusividad de tu categoría en esa playa",
-  "informe mensual de visitas y clics", "tu foto y texto destacado en el detalle de tu playa",
+  "Sin logo sobre la cámara", "otra categoría que no compita", "130 en vez de 140",
+  "franja discreta más abajo en móvil y lateral en escritorio", "botón de reservas por WhatsApp",
   'class="reach"'])
   assert.ok(pat.includes(txt), "patrocinio incluye " + txt);
 assert.ok(!pat.includes("QR"), "sin QR en patrocinio");
@@ -34,9 +36,12 @@ assert.ok(!pat.includes("Nuestros valores"), "sin sección de valores duplicada"
 assert.ok(html.includes("patrocinio.html"), "enlazada desde home y detalle");
 
 
-// Patrocinio por playa: un hueco por slug, sin negocios inventados (todos null).
+// Patrocinio por playa: dos huecos por slug (principal/secundario), sin
+// negocios inventados en producción (ambos null en todas las playas).
+assert.deepStrictEqual(SPONSOR_TIERS, { principal: 90, secundario: 50, exclusivo: 130 });
+assert.ok(SPONSOR_TIERS.exclusivo < SPONSOR_TIERS.principal + SPONSOR_TIERS.secundario, "exclusivo con descuento");
 assert.deepStrictEqual(Object.keys(SPONSORS).sort(), BEACHES.map(b => b.id).sort());
-assert.ok(Object.values(SPONSORS).every(s => s === null), "sin patrocinadores inventados");
+assert.ok(Object.values(SPONSORS).every(s => s.principal === null && s.secundario === null), "sin patrocinadores inventados");
 assert.strictEqual(SPONSOR_WHATSAPP, "34652238918");
 for (const b of BEACHES) {
   assert.strictEqual(sponsorFor(b.id), null);
@@ -51,10 +56,20 @@ assert.ok(T.en.sponsorBeachTitle("Burriana").includes("Burriana"));
 assert.ok(T.de.sponsorBeachTitle("Burriana").includes("Burriana"));
 assert.strictEqual(T.es.demoTag, "Patrocinador demo");
 assert.strictEqual(T.es.sponsorCard, "Patrocina esta playa");
-assert.ok(html.includes("beach-sponsor") && html.includes("sponsor-slot"));
+assert.ok(html.includes("sponsor-slot") && !html.includes("beach-sponsor"), "sin tarjeta demo de patrocinador en producción");
 // Carga de patrocinador real: nombre/texto/enlace/logo, texto por idioma con fallback.
 const real = { name: "Ejemplo", text: { es: "Hola", de: "Hallo" }, url: "https://example.com", logo: "https://example.com/logo.png" };
 assert.strictEqual(sponsorFor("la-herradura", { "la-herradura": real }), real);
+// Dos huecos: principal + secundario de otra categoría; exclusivo ocupa ambos.
+const dos = { "la-herradura": { principal: real, secundario: { name: "Escuela", category: "SUP" } } };
+assert.strictEqual(sponsorsFor("la-herradura", dos).principal, real);
+assert.strictEqual(sponsorsFor("la-herradura", dos).secundario.name, "Escuela");
+assert.strictEqual(sponsorsFor("la-herradura", dos).exclusivo, false);
+const excl = sponsorsFor("la-herradura", { "la-herradura": { principal: { ...real, exclusivo: true }, secundario: { name: "Otro" } } });
+assert.strictEqual(excl.exclusivo, true);
+assert.strictEqual(excl.secundario.name, "Ejemplo", "exclusivo bloquea al secundario ajeno");
+assert.deepStrictEqual(sponsorsFor("la-herradura"), { principal: null, secundario: null, exclusivo: false });
+assert.ok(html.includes("sponsor-secondary") && html.includes("detail-has-secondary"), "estructura secundario/lateral");
 assert.strictEqual(sponsorTextFor(real, "de"), "Hallo");
 assert.strictEqual(sponsorTextFor(real, "en"), "Hola");
 assert.strictEqual(sponsorTextFor({ text: "Plano" }, "de"), "Plano");
@@ -78,16 +93,19 @@ assert.deepStrictEqual(playas.patrocinio.escalaEurMesTemporada,
   { playaConcreta: 50, zona: 120, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
 assert.deepStrictEqual(playas.patrocinio.escalaPorAlcanceEurMesTemporada,
   { playaConcreta: 50, zona: 120, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
-assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.basico.precio, 50);
-assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.destacado.precio, 90);
-assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.exclusivo.precio, 150);
-for (const p of playas.playas)
-  assert.deepStrictEqual(p.patrocinio.nivelesEurMesTemporada, { basico: 50, destacado: 90, exclusivo: 150 });
+assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.principal.precio, 90);
+assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.secundario.precio, 50);
+assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.exclusivo.precio, 130);
+for (const p of playas.playas) {
+  assert.deepStrictEqual(p.patrocinio.nivelesEurMesTemporada, { principal: 90, secundario: 50, exclusivo: 130 });
+  assert.strictEqual(p.patrocinio.huecos.principal.disponible, true);
+  assert.strictEqual(p.patrocinio.huecos.secundario.disponible, true);
+}
 const llms = fs.readFileSync("llms.txt", "utf8");
 assert.ok(llms.startsWith("# Vermar"));
 assert.ok(llms.includes("NO hay cámaras en vivo"));
 assert.ok(llms.includes("https://vermar.live/playas.json"));
-for (const txt of ["Básico 50", "Destacado 90", "Exclusivo 150", "playa concreta 50", "zona 120", "patrocinador"])
+for (const txt of ["Principal 90", "Secundario 50", "Exclusivo 130", "playa concreta desde 50", "zona 120", "patrocinador", "sin logo sobre la cámara"])
   assert.ok(llms.includes(txt), "llms incluye " + txt);
 for (const b of BEACHES) assert.ok(llms.includes(`/playa/${b.id}`), "llms enlaza " + b.id);
 const robots = fs.readFileSync("robots.txt", "utf8");

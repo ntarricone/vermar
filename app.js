@@ -44,10 +44,23 @@ const beachIdFromHash = hash => {
   return BEACHES.some(b => b.id === slug) ? slug : null;
 };
 
-// Patrocinador específico por playa, por slug. null = hueco libre (se muestra el demo).
-// Para cargar uno real: { name: "Nombre", text: { es: "...", en: "...", de: "..." },
-//   url: "https://...", logo: "https://..." }  (logo opcional, text puede ser string)
-const SPONSORS = Object.fromEntries(BEACHES.map(b => [b.id, null]));
+// Patrocinadores por playa, por slug. Dos huecos que no compiten:
+//   principal  (90 €/mes): franja apaisada bajo la cámara, botón de reservas.
+//   secundario (50 €/mes): otra categoría; franja discreta abajo en móvil y
+//                          lateral en escritorio ≥1280px.
+//   exclusivo  (130 €/mes, en vez de 140): el principal ocupa ambos huecos
+//                          y nadie más entra en esa playa.
+// Sin logo sobre la cámara: el logo va en la franja, grande y clicable.
+// Hueco sin patrocinador real = null; en producción no se inventa ninguno,
+// solo se muestra un CTA discreto único. Para cargar uno real:
+//   SPONSORS["la-herradura"] = {
+//     principal: { name: "Nombre", category: "Chiringuito", text: { es: "..." },
+//       url: "https://...", logo: "https://...", photo: "https://..." },
+//     secundario: { name: "Otro negocio", category: "Escuela de SUP", ... },
+//   };
+// Exclusivo: { principal: { ..., exclusivo: true, secondaryText: { es: "..." } } }
+const SPONSOR_TIERS = { principal: 90, secundario: 50, exclusivo: 130 };
+const SPONSORS = Object.fromEntries(BEACHES.map(b => [b.id, { principal: null, secundario: null }]));
 const SPONSOR_WHATSAPP = "34652238918";
 
 // Expansión por tramos de costa, de oeste a este. Solo la Costa Tropical está
@@ -326,7 +339,8 @@ const T = {
     cached: "Última lectura guardada",
     sponsorLink: "Patrocina tu playa: desde 50 €/mes →",
     affiliateLink: "¿Conoces tu zona? Sé afiliado Vermar: 30% de lo cobrado →",
-    detailSponsor: b => `Patrocina ${b} desde 50 €/mes →`,
+    detailSponsor: b => `Patrocina ${b}: Principal ${SPONSOR_TIERS.principal} €/mes →`,
+    sponsorPrincipal: "Patrocinador principal", sponsorSecondary: "Patrocinador", sponsorReserve: "Reservar", sponsorSee: "Ver ›",
     whereAreYou: "¿Dónde estás?", changeZone: "cambiar", filters: "Filtros", back: "Volver", searchPh: "Buscar playa o pueblo…", bestToday: "Mejores hoy",
     bestNote: "Según el semáforo de ahora mismo, sin ranking inventado.", comingSoon: "Este tramo aún no tiene playas en Vermar. Estamos empezando por la Costa Tropical.",
     noResults: "Ninguna playa encaja con ese filtro.", moreAbout: "Más sobre esta playa", parking: "Aparcamiento",
@@ -377,7 +391,8 @@ const T = {
     cached: "Last saved reading",
     sponsorLink: "Sponsor your beach: from €50/month →",
     affiliateLink: "Know your area? Be a Vermar affiliate: 30% of what is collected →",
-    detailSponsor: b => `Sponsor ${b} from €50/month →`,
+    detailSponsor: b => `Sponsor ${b}: Main €${SPONSOR_TIERS.principal}/month →`,
+    sponsorPrincipal: "Main sponsor", sponsorSecondary: "Sponsor", sponsorReserve: "Book", sponsorSee: "View ›",
     whereAreYou: "Where are you?", changeZone: "change", filters: "Filters", back: "Back", searchPh: "Search beach or town…", bestToday: "Best today",
     bestNote: "By the current traffic light, no invented ranking.", comingSoon: "This stretch has no beaches on Vermar yet. We are starting with the Costa Tropical.",
     noResults: "No beach matches that filter.", moreAbout: "More about this beach", parking: "Parking",
@@ -428,7 +443,8 @@ const T = {
     cached: "Letzte gespeicherte Messung",
     sponsorLink: "Sponsern Sie Ihren Strand: ab 50 €/Monat →",
     affiliateLink: "Kennen Sie Ihre Zone? Vermar-Partner werden: 30 % vom Eingezogenen →",
-    detailSponsor: b => `${b} sponsern ab 50 €/Monat →`,
+    detailSponsor: b => `${b} sponsern: Haupt ${SPONSOR_TIERS.principal} €/Monat →`,
+    sponsorPrincipal: "Hauptsponsor", sponsorSecondary: "Sponsor", sponsorReserve: "Reservieren", sponsorSee: "Ansehen ›",
     whereAreYou: "Wo sind Sie?", changeZone: "ändern", filters: "Filter", back: "Zurück", searchPh: "Strand oder Ort suchen…", bestToday: "Heute am besten",
     bestNote: "Nach der aktuellen Ampel, kein erfundenes Ranking.", comingSoon: "Dieser Abschnitt hat noch keine Strände auf Vermar. Wir starten mit der Costa Tropical.",
     noResults: "Kein Strand passt zu diesem Filter.", moreAbout: "Mehr über diesen Strand", parking: "Parken",
@@ -593,7 +609,20 @@ function buildForecast(marineDaily, weatherDaily, todayIso, hourly) {
   return out;
 }
 
-const sponsorFor = (id, sponsors = SPONSORS) => sponsors[id] || null;
+// Normaliza los dos huecos de una playa. Acepta el formato viejo (un solo
+// objeto = principal). Si el principal es exclusivo ocupa también el hueco
+// secundario y bloquea a cualquier otro negocio en esa playa.
+function sponsorsFor(id, sponsors = SPONSORS) {
+  const raw = sponsors && sponsors[id];
+  if (!raw) return { principal: null, secundario: null, exclusivo: false };
+  const principal = raw.name ? raw : (raw.principal || null);
+  let secundario = raw.name ? null : (raw.secundario || null);
+  const exclusivo = !!(raw.exclusivo || (principal && (principal.exclusivo || principal.tier === "exclusivo")));
+  if (exclusivo && principal)
+    secundario = { ...principal, text: principal.secondaryText || principal.text, exclusivoSlot: true };
+  return { principal, secundario, exclusivo };
+}
+const sponsorFor = (id, sponsors = SPONSORS) => sponsorsFor(id, sponsors).principal;
 
 function sponsorWhatsAppUrl(beach, langCode = lang) {
   const t = T[langCode] || T.es;
@@ -769,7 +798,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
+if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, sponsorsFor, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -1077,21 +1106,21 @@ function openDetail(id, keepScroll = false) {
   if (ogUrl) ogUrl.content = location.origin + beachPath(id);
   const l = light(d.wave, d.wind);
   const share = encodeURIComponent(t.shareText(b.name, t[l]) + " " + location.href);
-  const sponsor = sponsorFor(b.id);
-  const sponsorBlock = sponsor ? `
-    <section class="beach-sponsor real">
-      <span class="demo real">${t.sponsoredBy}</span>
-      ${sponsor.logo ? `<img class="sponsor-logo" src="${esc(sponsor.logo)}" alt="${esc(sponsor.name)}">` : ""}
-      <strong>${esc(sponsor.name)}</strong>
-      ${sponsorTextFor(sponsor) ? `<p>${esc(sponsorTextFor(sponsor))}</p>` : ""}
-      ${sponsor.url ? `<a class="sponsor-cta" href="${esc(sponsor.url)}" target="_blank" rel="noopener">${t.sponsorVisit}</a>` : ""}
-    </section>` : `
-    <section class="beach-sponsor">
-      <span class="demo">${t.demoTag}</span>
-      <strong>${t.sponsorBeachTitle(b.name)}</strong>
-      <p>${t.sponsorBeachText(b.name)}</p>
-      <a class="sponsor-cta" href="${sponsorWhatsAppUrl(b)}" target="_blank" rel="noopener">${t.sponsorCta}</a>
-    </section>`;
+  // Dos huecos: principal bajo la cámara y secundario discreto (abajo en
+  // móvil, lateral en escritorio ≥1280px). Sin patrocinador real no se
+  // inventa ninguno: un único CTA discreto en la franja del principal.
+  const { principal, secundario, exclusivo } = sponsorsFor(b.id);
+  const sponsorImg = s => s.photo || s.logo
+    ? `<img src="${esc(s.photo || s.logo)}" alt="" loading="lazy">` : "";
+  const sponsorSub = s => [s.category, sponsorTextFor(s)].filter(Boolean).join(" · ");
+  const secondaryBlock = secundario ? `
+    <aside class="sponsor-secondary${exclusivo ? " exclusivo" : ""}" aria-label="${t.sponsorSecondary}">
+      ${sponsorImg(secundario)}
+      <span class="sponsor-secondary-txt"><small>${exclusivo ? t.sponsorPrincipal : t.sponsorSecondary}</small>
+      <strong>${esc(secundario.name)}</strong>
+      ${sponsorSub(secundario) ? `<span>${esc(sponsorSub(secundario))}</span>` : ""}</span>
+      ${secundario.url ? `<a href="${esc(secundario.url)}" target="_blank" rel="noopener">${t.sponsorSee}</a>` : ""}
+    </aside>` : "";
   const stream = streamFor(b.id);
   const player = stream ? `
     <div class="player"><span class="cam live">${t.camLive}</span>
@@ -1101,11 +1130,19 @@ function openDetail(id, keepScroll = false) {
     </div>` : `
     <div class="scene scene-empty"><span class="cam">📷 ${b.pilot ? t.camPilot : t.camSoon}</span></div>`;
   openDetailId = id;
-  // Franja del patrocinador justo bajo el vídeo, sin taparlo.
-  const banner = sponsor
-    ? (sponsor.url
-      ? `<a class="detail-banner real" href="${esc(sponsor.url)}" target="_blank" rel="noopener">${sponsor.logo ? `<img src="${esc(sponsor.logo)}" alt="">` : ""}<span>${t.sponsoredBy} <strong>${esc(sponsor.name)}</strong></span></a>`
-      : `<div class="detail-banner real">${sponsor.logo ? `<img src="${esc(sponsor.logo)}" alt="">` : ""}<span>${t.sponsoredBy} <strong>${esc(sponsor.name)}</strong></span></div>`)
+  document.body.classList.toggle("detail-has-secondary", !!secundario);
+  // Franja apaisada del principal justo bajo la cámara, sin taparla y sin
+  // competir con ella: foto/logo pequeño, nombre y botón de reservas.
+  const bannerInner = principal ? `
+      ${sponsorImg(principal)}
+      <span class="detail-banner-txt"><small>${t.sponsorPrincipal}</small>
+      <strong>${esc(principal.name)}</strong>
+      ${sponsorSub(principal) ? `<span>${esc(sponsorSub(principal))}</span>` : ""}</span>
+      ${principal.url ? `<span class="detail-banner-cta">${t.sponsorReserve}</span>` : ""}` : "";
+  const banner = principal
+    ? (principal.url
+      ? `<a class="detail-banner real principal" href="${esc(principal.url)}" target="_blank" rel="noopener">${bannerInner}</a>`
+      : `<div class="detail-banner real principal">${bannerInner}</div>`)
     : `<a class="detail-banner" href="patrocinio.html">📣 ${t.detailSponsor(b.name)}</a>`;
   document.getElementById("detailBody").innerHTML = `
     ${player}
@@ -1122,12 +1159,13 @@ function openDetail(id, keepScroll = false) {
       <div><b>${d.sunrise}</b><span>🌅 ${t.sunrise}</span></div>
       <div><b>${d.sunset}</b><span>🌇 ${t.sunset}</span></div>
     </div>
+    </div>
+    ${secondaryBlock}
+    <div class="detail-content detail-rest">
     ${forecastBlock(d, t)}
     ${athleteBlock(b, d, t)}
     ${moreBlock(b, t)}
-    ${sponsorBlock}
     <a class="share" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">${t.share}</a>
-    <a class="detail-sponsor" href="patrocinio.html">${t.detailSponsor(b.name)}</a>
     </div>`;
   // Tocar un día del pronóstico abre su popup simple, como el de
   // notificaciones, con el tramo según la intención (baño o deporte).

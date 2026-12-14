@@ -60,7 +60,7 @@ Lectura:
 
 ## IVA patrocinios B2B
 
-- Chiringuito/negocio en España: **50/90/150 € + IVA 21 %**. Precio público debe decir “+ IVA” para no comerse el margen. Ejemplo Básico: 50 + 10,50 = 60,50 €/mes; el negocio se deduce el IVA si puede.
+- Chiringuito/negocio en España: **90/50/130 € + IVA 21 %** (Principal/Secundario/Exclusivo). Precio público debe decir “+ IVA” para no comerse el margen. Ejemplo Secundario: 50 + 10,50 = 60,50 €/mes; el negocio se deduce el IVA si puede.
 - Empresa UE fuera de España con NIF-IVA válido: inversión del sujeto pasivo, factura sin IVA y modelos informativos que correspondan.
 - El IVA cobrado no es ingreso: se liquida trimestralmente restando IVA soportado deducible.
 
@@ -75,7 +75,7 @@ Flujo recomendado:
 5. Portal de cliente Stripe para cambiar tarjeta, datos y cancelar; enlace desde panel de negocio.
 6. Factura legal española: revisar con gestoría si la factura de Stripe cumple numeración, NIF, IVA y VeriFactu cuando aplique; si no, software de facturación homologado conectado por webhook. Stripe cobra; la factura legal puede emitirla otro sistema.
 
-Costes Stripe España orientativos: tarjeta estándar EEE 1,5 % + 0,25 €; premium/empresa puede subir a 2,8 % + 0,25 €; Billing 0,7 % del volumen; Tax 0,5 % si se usa. En un Básico de 60,50 € con IVA, comisión aproximada 1,6–2,4 € según tarjeta/Billing. Para B2B recurrente, valorar adeudo SEPA cuando Stripe lo permita para ese flujo: puede salir mucho más barato que tarjeta empresa, con más riesgo de devolución.
+Costes Stripe España orientativos: tarjeta estándar EEE 1,5 % + 0,25 €; premium/empresa puede subir a 2,8 % + 0,25 €; Billing 0,7 % del volumen; Tax 0,5 % si se usa. En un Secundario de 60,50 € con IVA, comisión aproximada 1,6–2,4 € según tarjeta/Billing. Para B2B recurrente, valorar adeudo SEPA cuando Stripe lo permita para ese flujo: puede salir mucho más barato que tarjeta empresa, con más riesgo de devolución.
 
 ## Recomendación por fases
 

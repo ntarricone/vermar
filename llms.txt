@@ -52,13 +52,15 @@
   nombre, municipio, coordenadas, URL, estado de cámara y patrocinio.
   Es la fuente recomendada para responder preguntas sobre Vermar.
 - [Patrocinio](https://vermar.live/patrocinio.html): escala principal por nivel en su
-  playa, en €/mes de temporada y sin permanencia: Básico 50
-  (logo en el detalle y botón de WhatsApp o reservas), Destacado 90 (todo
-  lo anterior, logo sobre la imagen de la cámara cuando exista, y su foto
-  y texto destacado en el detalle de la playa), Exclusivo 150 (todo lo
-  anterior, exclusividad de categoría en esa playa e informe mensual de
-  visitas y clics). Escala secundaria por alcance:
-  playa concreta 50, zona 120, home Costa Tropical 250, patrocinador
+  playa, en €/mes de temporada y sin permanencia, dos huecos que no
+  compiten: Principal 90 (franja apaisada con su logo justo bajo la
+  cámara en móvil y escritorio, botón de reservas por WhatsApp e informe
+  de clics; sin logo sobre la cámara), Secundario 50 (negocio de otra
+  categoría que no compita con el principal: franja discreta más abajo en
+  móvil y lateral en escritorio; nunca otro chiringuito) y Exclusivo 130
+  (ambos huecos para el mismo negocio, descuento sobre 90+50, y nadie más
+  en esa playa). Escala secundaria por alcance:
+  playa concreta desde 50, zona 120, home Costa Tropical 250, patrocinador
   principal 500.
   Cámara instalada gratis a cambio de tejado, wifi y electricidad;
   primer mes gratis para el primer chiringuito de cada playa, sujeto a
@@ -66,7 +68,7 @@
 
 - [Afiliados](https://vermar.live/afiliados.html): representantes locales por zona con
   30 % recurrente del patrocinio efectivamente cobrado (ejemplo: un
-  Destacado de 90 €/mes cobrado genera 27 €/mes de comisión), exclusividad
+  Principal de 90 €/mes cobrado genera 27 €/mes de comisión), exclusividad
   de zona condicionada a objetivos con prueba de 60 días, instaladores con
   tarifa fija por instalación verificada y recompensa por recomendación
   entre negocios (1 mes gratis o 50 € cuando el recomendado paga su primer

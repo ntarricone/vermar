@@ -4,9 +4,9 @@ Documento interno de trabajo. Define cómo crece la red de cámaras de Vermar
 con ayuda de terceros sin perder el control de los acuerdos, de las cámaras
 ni de la relación con los negocios.
 
-Precios de referencia vigentes (ver `patrocinio.html`): en su playa Básico
-50 €/mes de temporada, Destacado 90 €/mes, Exclusivo 150 €/mes; por alcance
-playa 50, zona 120, home Costa Tropical 250, patrocinador principal
+Precios de referencia vigentes (ver `patrocinio.html`): en su playa Principal
+90 €/mes de temporada, Secundario 50 €/mes (otra categoría) y Exclusivo
+130 €/mes (ambos huecos); por alcance playa desde 50, zona 120, home Costa Tropical 250, patrocinador principal
 500 €/mes. Sin permanencia para el patrocinador.
 
 **Ninguna cifra de este documento es una promesa de ingresos.** Las
@@ -35,7 +35,7 @@ playa, con cámaras instaladas y patrocinios renovados.
    cámara, botón de WhatsApp/reservas, informe si es Exclusivo) y que
    puede cancelar sin permanencia.
 6. **Sin QR en mesas ni atribución inventada.** La atribución que se
-   enseña al patrocinador es logo en cámara, visitas a su playa y clics a
+   enseña al patrocinador es franja bajo la cámara, visitas a su playa y clics a
    reservas/WhatsApp. No se prometen clientes ni ventas.
 
 ## 2. Perfiles de afiliado
@@ -58,7 +58,7 @@ desde fuera cuestan meses.
 - **Comisión propuesta:** **30 % recurrente del patrocinio cobrado** de los
   negocios que captó, mientras el patrocinador siga pagando y el
   representante siga activo en su zona (ver §6, baja por inactividad).
-  Ejemplo sin promesa: un Destacado de 90 €/mes cobrado genera 27 €/mes de
+  Ejemplo sin promesa: un Principal de 90 €/mes cobrado genera 27 €/mes de
   comisión ese mes; si el patrocinador cancela, la comisión cesa.
 - **Exclusividad:** condicionada a objetivos (§4).
 
@@ -204,7 +204,7 @@ sin frases de folleto):
 > la Costa Tropical con el estado del mar, para que la gente mire cómo
 > está la playa antes de bajar. Los chiringuitos ponen el tejado, el wifi
 > y la luz, yo pongo la cámara, y el negocio sale como patrocinador de su
-> playa: logo en la imagen y botón de reservas. Cuesta entre 50 y 150 €
+> playa: franja bajo la cámara y botón de reservas. Cuesta entre 50 y 130 €
 > al mes en temporada, sin permanencia.
 >
 > Busco a alguien de [zona] que conozca a los dueños y quiera abrir esas

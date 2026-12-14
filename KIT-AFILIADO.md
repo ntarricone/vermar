@@ -13,7 +13,7 @@ frases de folleto):
 > la Costa Tropical con el estado del mar, para que la gente mire cómo
 > está la playa antes de bajar. Los chiringuitos ponen el tejado, el wifi
 > y la luz, yo pongo la cámara, y el negocio sale como patrocinador de su
-> playa: logo en la imagen y botón de reservas. Cuesta entre 50 y 150 €
+> playa: franja bajo la cámara y botón de reservas. Cuesta entre 50 y 130 €
 > al mes en temporada, sin permanencia.
 >
 > Busco a alguien de [zona] que conozca a los dueños y quiera abrir esas
@@ -35,7 +35,7 @@ Para un negocio socio que puede recomendar a otro:
 
 1. Vermar en el móvil: su playa, semáforo y, si ya hay cámara en la zona,
    el directo real. Nunca un directo falso.
-2. La página de patrocinio: niveles 50 / 90 / 150 €/mes de temporada, sin
+2. La página de patrocinio: niveles Principal 90 / Secundario 50 / Exclusivo 130 €/mes de temporada, sin
    permanencia, cámara gratis a cambio de tejado, wifi y electricidad.
 3. La frase de cierre: «El primer chiringuito de cada playa tiene el
    primer mes gratis. Si no te trae clientes, te vas.»
@@ -55,7 +55,7 @@ En la visita:
 - [ ] Confirmar punto de cámara: tejado o terraza con vista a la bahía,
       plano general, sin mesas ni caras en primer plano, sin audio.
 - [ ] Confirmar wifi y electricidad disponibles todo el año en ese punto.
-- [ ] Acordar nivel de patrocinio (50 / 90 / 150) sin prometer audiencia
+- [ ] Acordar nivel de patrocinio (Principal 90 / Secundario 50 / Exclusivo 130) sin prometer audiencia
       ni clientes; sin permanencia, primer mes gratis si es el primero de
       su playa.
 - [ ] No cobrar nada ni firmar nada en nombre de Vermar.

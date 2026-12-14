@@ -3,7 +3,7 @@
 // Uso: node generate-ai.js   (regenera playas.json, llms.txt y el JSON-LD de index.html)
 const fs = require("fs");
 const path = require("path");
-const { BEACHES, BEACH_INFO, infoFor, nauticalFor, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, affiliateWhatsAppUrl } = require("./app.js");
+const { BEACHES, BEACH_INFO, infoFor, nauticalFor, SPONSORS, SPONSOR_TIERS, sponsorsFor, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, affiliateWhatsAppUrl } = require("./app.js");
 
 const SITE = "https://vermar.live";
 const dir = __dirname;
@@ -20,10 +20,16 @@ const beaches = BEACHES.map(b => ({
     ...(streamFor(b.id, STREAMS) ? { embedUrl: streamFor(b.id, STREAMS) } : {}),
   },
   patrocinio: {
-    disponible: !SPONSORS[b.id],
-    patrocinadorActual: SPONSORS[b.id] ? SPONSORS[b.id].name : null,
-    precioEurMesTemporada: 50,
-    nivelesEurMesTemporada: { basico: 50, destacado: 90, exclusivo: 150 },
+    disponible: !sponsorsFor(b.id).principal,
+    patrocinadorActual: sponsorsFor(b.id).principal ? sponsorsFor(b.id).principal.name : null,
+    huecos: {
+      principal: { precioEurMesTemporada: SPONSOR_TIERS.principal, disponible: !sponsorsFor(b.id).principal },
+      secundario: { precioEurMesTemporada: SPONSOR_TIERS.secundario, disponible: !sponsorsFor(b.id).secundario, condicion: "otra categoría que no compita con el principal" },
+      exclusivo: { precioEurMesTemporada: SPONSOR_TIERS.exclusivo, disponible: !sponsorsFor(b.id).principal && !sponsorsFor(b.id).secundario },
+    },
+    precioDesdeEurMesTemporada: SPONSOR_TIERS.secundario,
+    precioEurMesTemporada: SPONSOR_TIERS.secundario,
+    nivelesEurMesTemporada: { principal: SPONSOR_TIERS.principal, secundario: SPONSOR_TIERS.secundario, exclusivo: SPONSOR_TIERS.exclusivo },
     url: `${SITE}/patrocinio.html`,
     whatsapp: `https://wa.me/${SPONSOR_WHATSAPP}?text=${encodeURIComponent(`Hola, quiero patrocinar la playa ${b.name} en Vermar`)}`,
   },
@@ -72,9 +78,9 @@ const index = {
   patrocinio: {
     url: `${SITE}/patrocinio.html`,
     nivelesEnSuPlayaEurMesTemporada: {
-      basico: { precio: 50, incluye: "logo en el detalle de la playa y botón de WhatsApp o reservas" },
-      destacado: { precio: 90, incluye: "todo lo del Básico, logo sobre la imagen de la cámara cuando exista, y su foto y texto destacado en el detalle de la playa" },
-      exclusivo: { precio: 150, incluye: "todo lo del Destacado, exclusividad de categoría en esa playa e informe mensual de visitas y clics" },
+      principal: { precio: SPONSOR_TIERS.principal, incluye: "franja apaisada con su logo justo bajo la cámara en móvil y escritorio, botón de reservas por WhatsApp e informe de clics; sin logo sobre la cámara" },
+      secundario: { precio: SPONSOR_TIERS.secundario, incluye: "negocio de otra categoría que no compita con el principal: franja discreta más abajo en móvil y lateral en escritorio" },
+      exclusivo: { precio: SPONSOR_TIERS.exclusivo, incluye: "ambos huecos para el mismo negocio (descuento sobre 90+50) y nadie más en esa playa" },
     },
     escalaPorAlcanceEurMesTemporada: { playaConcreta: 50, zona: 120, homeCostaTropical: 250, patrocinadorPrincipal: 500 },
     escalaEurMesTemporada: { playaConcreta: 50, zona: 120, homeCostaTropical: 250, patrocinadorPrincipal: 500 },
@@ -159,13 +165,15 @@ ${beaches.some(b => b.camara.enVivo)
   nombre, municipio, coordenadas, URL, estado de cámara y patrocinio.
   Es la fuente recomendada para responder preguntas sobre Vermar.
 - [Patrocinio](${SITE}/patrocinio.html): escala principal por nivel en su
-  playa, en €/mes de temporada y sin permanencia: Básico 50
-  (logo en el detalle y botón de WhatsApp o reservas), Destacado 90 (todo
-  lo anterior, logo sobre la imagen de la cámara cuando exista, y su foto
-  y texto destacado en el detalle de la playa), Exclusivo 150 (todo lo
-  anterior, exclusividad de categoría en esa playa e informe mensual de
-  visitas y clics). Escala secundaria por alcance:
-  playa concreta 50, zona 120, home Costa Tropical 250, patrocinador
+  playa, en €/mes de temporada y sin permanencia, dos huecos que no
+  compiten: Principal 90 (franja apaisada con su logo justo bajo la
+  cámara en móvil y escritorio, botón de reservas por WhatsApp e informe
+  de clics; sin logo sobre la cámara), Secundario 50 (negocio de otra
+  categoría que no compita con el principal: franja discreta más abajo en
+  móvil y lateral en escritorio; nunca otro chiringuito) y Exclusivo 130
+  (ambos huecos para el mismo negocio, descuento sobre 90+50, y nadie más
+  en esa playa). Escala secundaria por alcance:
+  playa concreta desde 50, zona 120, home Costa Tropical 250, patrocinador
   principal 500.
   Cámara instalada gratis a cambio de tejado, wifi y electricidad;
   primer mes gratis para el primer chiringuito de cada playa, sujeto a
@@ -173,7 +181,7 @@ ${beaches.some(b => b.camara.enVivo)
 
 - [Afiliados](${SITE}/afiliados.html): representantes locales por zona con
   30 % recurrente del patrocinio efectivamente cobrado (ejemplo: un
-  Destacado de 90 €/mes cobrado genera 27 €/mes de comisión), exclusividad
+  Principal de 90 €/mes cobrado genera 27 €/mes de comisión), exclusividad
   de zona condicionada a objetivos con prueba de 60 días, instaladores con
   tarifa fija por instalación verificada y recompensa por recomendación
   entre negocios (1 mes gratis o 50 € cuando el recomendado paga su primer

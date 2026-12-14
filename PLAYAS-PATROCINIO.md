@@ -1,5 +1,26 @@
 # Vermar — playas y candidatos a patrocinio
 
+## Modelo de patrocinio por playa (aprobado 2026-12-14)
+
+Dos huecos que no compiten, precios €/mes de temporada, sin permanencia:
+
+- **Principal 90 €/mes**: dueño de la primera pantalla. Franja apaisada con
+  su logo justo bajo la cámara en móvil y escritorio, botón de reservas por
+  WhatsApp e informe de clics. **Sin logo sobre la cámara**: el directo
+  limpio vende más y embeberlo es complejo.
+- **Secundario 50 €/mes**: segundo negocio de **otra categoría** que no
+  compita con el principal (hotel, escuela, tienda; nunca otro chiringuito).
+  Franja discreta más abajo en móvil y lateral en escritorio ≥1280px.
+- **Exclusivo 130 €/mes**: ambos huecos para el mismo negocio y nadie más en
+  esa playa. 130 en vez de 140 (90+50): descuento por quedarse la playa
+  entera.
+
+Orden de venta: primero el Principal al chiringuito; el Secundario se vende
+después, con la cámara en vivo y datos de visitas. En producción no hay
+patrocinadores inventados: hueco libre = un único CTA discreto, sin laterales
+vacíos. Datos en `SPONSORS` de `app.js` (`principal` / `secundario` por slug;
+`exclusivo: true` en el principal ocupa ambos huecos).
+
 Criterio: solo playas con chiringuito, restaurante de playa, escuela náutica o negocio
 patrocinable con nombre verificable en fuente pública. Coordenadas = centroide
 aproximado de la playa para Open-Meteo, no la puerta del negocio. Ningún negocio
