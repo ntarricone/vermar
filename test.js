@@ -41,6 +41,7 @@ assert.strictEqual(T.de.advertiseHere, "Hier werben");
 assert.ok(indexOnly.includes('id="advertiseLink"'), "anúnciate en home");
 assert.ok(html.includes('patrocinio.html?playa=${encodeURIComponent(b.id)}'), "anúnciate detalle con playa");
 assert.ok(!/advertiseHere[^\n]*€/.test(html), "anúnciate sin precio");
+assert.ok(/\.advertise-here\{[^}]*background:#fff8e6[^}]*border:1\.5px dashed #e8c96a/.test(fs.readFileSync("styles.css","utf8")), "anúnciate cajita amarillita punteada");
 assert.ok(pat.includes('get("playa")'), "patrocinio recibe la playa");
 assert.ok(html.indexOf("${player}") < html.indexOf('class="verdict"') &&
   html.indexOf('class="verdict"') < html.indexOf("${banner}"), "detalle cámara→veredicto→principal");

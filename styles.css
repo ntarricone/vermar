@@ -463,10 +463,10 @@ header{padding:10px 16px 2px}
   body.detail-page .detail-scroll .player{border-radius:20px}
 }
 
-/* «Anúnciate aquí»: visible para clientes potenciales, sin precio ni
-   competir con playas/cámara. Solo un enlace discreto bajo el contenido. */
-.advertise-home{max-width:1100px;margin:8px auto 0;padding:0 16px;text-align:center}
-.advertise-detail{margin:2px 16px 0;text-align:center}
-.advertise-here{display:inline-block;padding:9px 14px;color:var(--mut);font-size:13px;font-weight:800;text-decoration:none}
-.advertise-here:hover,.advertise-here:focus-visible{color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+/* «Anúnciate aquí»: cajita amarillita punteada de antes, limpia y clara,
+   sin precio ni competir con playas/cámara. */
+.advertise-home{max-width:1100px;margin:14px auto 0;padding:0 16px}
+.advertise-detail{margin:10px 16px 0}
+.advertise-here{display:block;padding:12px 16px;background:#fff8e6;border:1.5px dashed #e8c96a;border-radius:14px;color:var(--deep);font-size:13.5px;font-weight:800;text-align:center;text-decoration:none}
+.advertise-here:hover,.advertise-here:focus-visible{background:#fff2d2;border-color:#d9b84a}
 @media(min-width:900px){.advertise-detail{margin:2px 2px 0}}
