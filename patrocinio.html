@@ -209,12 +209,19 @@ const T = {
 };
 
 let lang = localStorage.getItem("vermar-lang") || "es";
+// Llegada desde «Anúnciate aquí» de una playa: el WhatsApp ya lleva la playa.
+const beachSlug = new URLSearchParams(location.search).get("playa");
+let beachName = beachSlug ? beachSlug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") : "";
+if (beachSlug) fetch("playas.json").then(r => r.json()).then(j => {
+  const found = (j.playas || []).find(x => x.slug === beachSlug);
+  if (found) { beachName = found.nombre; render(); }
+}).catch(() => {});
 function render() {
   const t = T[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(el => el.textContent = t[el.dataset.i]);
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
-  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(t.waText)}`;
+  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(t.waText + (beachName ? beachName + "." : ""))}`;
   document.getElementById("ctaTop").href = wa;
   document.getElementById("ctaBottom").href = wa;
   document.getElementById("hotelLine").href = `https://wa.me/${WA}?text=${encodeURIComponent(t.hotelMsg)}`;

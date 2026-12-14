@@ -34,6 +34,14 @@ for (const txt of ["desde 50", "Tu chiringuito aquí", "Sé afiliado", 'class="s
   assert.ok(!indexOnly.includes(txt), "home sin B2B " + txt);
 assert.ok(indexOnly.includes('href="patrocinio.html">Para negocios'), "enlace negocios discreto en pie");
 assert.ok(!html.includes("detailSponsor(b.name)"), "detalle sin CTA patrocina");
+// «Anúnciate aquí» sutil en home y detalle, sin precios, con playa al llegar.
+assert.strictEqual(T.es.advertiseHere, "Anúnciate aquí");
+assert.strictEqual(T.en.advertiseHere, "Advertise here");
+assert.strictEqual(T.de.advertiseHere, "Hier werben");
+assert.ok(indexOnly.includes('id="advertiseLink"'), "anúnciate en home");
+assert.ok(html.includes('patrocinio.html?playa=${encodeURIComponent(b.id)}'), "anúnciate detalle con playa");
+assert.ok(!/advertiseHere[^\n]*€/.test(html), "anúnciate sin precio");
+assert.ok(pat.includes('get("playa")'), "patrocinio recibe la playa");
 assert.ok(html.indexOf("${player}") < html.indexOf('class="verdict"') &&
   html.indexOf('class="verdict"') < html.indexOf("${banner}"), "detalle cámara→veredicto→principal");
 
