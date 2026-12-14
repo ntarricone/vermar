@@ -2,7 +2,7 @@
 
 Lo mínimo para que un representante nuevo cierre su primer acuerdo sin
 improvisar. Sistema completo en `AFILIADOS.md`; contrato en
-`CONTRATO-AFILIADO.md`; página pública en vermar.onrender.com/afiliados.html.
+`CONTRATO-AFILIADO.md`; página pública en vermar.live/afiliados.html.
 
 ## 1. Guion de captación del representante
 

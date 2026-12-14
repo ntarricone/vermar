@@ -11,7 +11,7 @@ discreto «🔔 Alertas» en el pie abre el popup en estado suscrito
 (comprobado contra la suscripción real del navegador) con
 «Desactivar alertas», que da de baja en navegador y backend y confirma
 «Alertas desactivadas. Ya no te avisaremos.» ES/EN/DE. También con
-`https://vermar.onrender.com/?alertas=1`.
+`https://vermar.live/?alertas=1`.
 En iPhone el push exige PWA instalada en pantalla de inicio (iOS 16.4+);
 el popup lo dice y desactiva el botón. Android/Chrome: en navegador.
 
@@ -62,7 +62,7 @@ Notas:
 
 ## Arquitectura web push (PWA) con servidor central
 
-1. **PWA**: manifest + service worker en vermar.onrender.com (o dominio
+1. **PWA**: manifest + service worker en vermar.live (o dominio
    propio cuando exista). Instalable, icono, y el service worker recibe el
    push y abre la playa. Ojo iOS: web push solo en PWA instalada en pantalla
    de inicio (iOS 16.4+); en Android/Chrome funciona en navegador.

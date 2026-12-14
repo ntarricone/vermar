@@ -11,7 +11,7 @@ Cámara Tapo (chiringuito/casa)
 Servidor central (Hetzner CX22, ~4,5–6 €/mes, 20 TB de tráfico)
    │  ffmpeg por cámara (systemd vermar-cam@<slug>, reinicio automático)
    ▼
-YouTube Live (un directo por playa) → embed en vermar.onrender.com
+YouTube Live (un directo por playa) → embed en vermar.live
 ```
 
 ## La verdad sobre el túnel (importante)

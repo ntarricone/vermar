@@ -1,6 +1,6 @@
 # Vermar — rastreo permitido, incluidos asistentes y buscadores con IA.
-# Resumen para modelos de lenguaje: https://vermar.onrender.com/llms.txt
-# Datos estructurados de playas:   https://vermar.onrender.com/playas.json
+# Resumen para modelos de lenguaje: https://vermar.live/llms.txt
+# Datos estructurados de playas:   https://vermar.live/playas.json
 
 User-agent: *
 Allow: /
@@ -38,4 +38,4 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
-Sitemap: https://vermar.onrender.com/sitemap.xml
+Sitemap: https://vermar.live/sitemap.xml

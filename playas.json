@@ -1,7 +1,7 @@
 {
   "nombre": "Vermar",
   "descripcion": "Estado del mar de 23 playas de la Costa Tropical (de Nerja a La Rábita): oleaje, viento y temperatura del agua, con semáforo verde/amarillo/rojo orientativo.",
-  "url": "https://vermar.onrender.com/",
+  "url": "https://vermar.live/",
   "idiomas": [
     "es",
     "en",
@@ -16,7 +16,7 @@
     "rojo": "resto de casos: mejor no bañarse"
   },
   "patrocinio": {
-    "url": "https://vermar.onrender.com/patrocinio.html",
+    "url": "https://vermar.live/patrocinio.html",
     "nivelesEnSuPlayaEurMesTemporada": {
       "basico": {
         "precio": 50,
@@ -47,13 +47,13 @@
     "whatsapp": "https://wa.me/34652238918"
   },
   "afiliados": {
-    "url": "https://vermar.onrender.com/afiliados.html",
+    "url": "https://vermar.live/afiliados.html",
     "representantePorZona": "30% recurrente del patrocinio efectivamente cobrado de los negocios captados, mientras sigan pagando; exclusividad de zona condicionada a objetivos (prueba de 60 días)",
     "instaladores": "tarifa fija por instalación verificada, cerrada por escrito antes de la primera",
     "recomendacionEntreNegocios": "1 mes gratis o 50 € de descuento cuando el negocio recomendado firma y paga su primer mes",
     "promesasDeIngresos": "ninguna: sin cobro no hay comisión",
     "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20%5Bzona%5D",
-    "zonasUrl": "https://vermar.onrender.com/afiliados.html#zonas",
+    "zonasUrl": "https://vermar.live/afiliados.html#zonas",
     "zonasLibresCostaTropical": 23,
     "expansionPorTramos": [
       {
@@ -104,7 +104,7 @@
         "latitud": 36.74268,
         "longitud": -3.89569
       },
-      "url": "https://vermar.onrender.com/#playa-el-playazo",
+      "url": "https://vermar.live/#playa-el-playazo",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -118,7 +118,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20El%20Playazo%20en%20Vermar"
       },
       "visitante": {
@@ -144,7 +144,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20El%20Playazo"
       }
     },
@@ -156,7 +156,7 @@
         "latitud": 36.74164,
         "longitud": -3.8827
       },
-      "url": "https://vermar.onrender.com/#playa-la-torrecilla",
+      "url": "https://vermar.live/#playa-la-torrecilla",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -170,7 +170,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Torrecilla%20en%20Vermar"
       },
       "visitante": {
@@ -193,7 +193,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20La%20Torrecilla"
       }
     },
@@ -205,7 +205,7 @@
         "latitud": 36.74484,
         "longitud": -3.87509
       },
-      "url": "https://vermar.onrender.com/#playa-calahonda-nerja",
+      "url": "https://vermar.live/#playa-calahonda-nerja",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -219,7 +219,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Calahonda%20en%20Vermar"
       },
       "visitante": {
@@ -240,7 +240,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Calahonda"
       }
     },
@@ -252,7 +252,7 @@
         "latitud": 36.744,
         "longitud": -3.868
       },
-      "url": "https://vermar.onrender.com/#playa-burriana",
+      "url": "https://vermar.live/#playa-burriana",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -266,7 +266,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Burriana%20en%20Vermar"
       },
       "visitante": {
@@ -296,7 +296,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Burriana"
       }
     },
@@ -308,7 +308,7 @@
         "latitud": 36.75369,
         "longitud": -3.83432
       },
-      "url": "https://vermar.onrender.com/#playa-maro",
+      "url": "https://vermar.live/#playa-maro",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -322,7 +322,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Maro%20en%20Vermar"
       },
       "visitante": {
@@ -352,7 +352,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Maro"
       }
     },
@@ -364,7 +364,7 @@
         "latitud": 36.74484,
         "longitud": -3.78994
       },
-      "url": "https://vermar.onrender.com/#playa-canuelo",
+      "url": "https://vermar.live/#playa-canuelo",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -378,7 +378,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Cala%20del%20Ca%C3%B1uelo%20en%20Vermar"
       },
       "visitante": {
@@ -404,7 +404,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Cala%20del%20Ca%C3%B1uelo"
       }
     },
@@ -416,7 +416,7 @@
         "latitud": 36.73722,
         "longitud": -3.77583
       },
-      "url": "https://vermar.onrender.com/#playa-cantarrijan",
+      "url": "https://vermar.live/#playa-cantarrijan",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -430,7 +430,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Cantarrij%C3%A1n%20en%20Vermar"
       },
       "visitante": {
@@ -462,7 +462,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Cantarrij%C3%A1n"
       }
     },
@@ -474,7 +474,7 @@
         "latitud": 36.732,
         "longitud": -3.743
       },
-      "url": "https://vermar.onrender.com/#playa-la-herradura",
+      "url": "https://vermar.live/#playa-la-herradura",
       "camara": {
         "enVivo": false,
         "estado": "piloto en instalación"
@@ -488,7 +488,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Herradura%20en%20Vermar"
       },
       "visitante": {
@@ -521,7 +521,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20La%20Herradura"
       }
     },
@@ -533,7 +533,7 @@
         "latitud": 36.73327,
         "longitud": -3.71525
       },
-      "url": "https://vermar.onrender.com/#playa-cotobro",
+      "url": "https://vermar.live/#playa-cotobro",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -547,7 +547,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Cotobro%20en%20Vermar"
       },
       "visitante": {
@@ -572,7 +572,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Cotobro"
       }
     },
@@ -584,7 +584,7 @@
         "latitud": 36.728,
         "longitud": -3.694
       },
-      "url": "https://vermar.onrender.com/#playa-san-cristobal",
+      "url": "https://vermar.live/#playa-san-cristobal",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -598,7 +598,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20San%20Crist%C3%B3bal%20en%20Vermar"
       },
       "visitante": {
@@ -621,7 +621,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20San%20Crist%C3%B3bal"
       }
     },
@@ -633,7 +633,7 @@
         "latitud": 36.729,
         "longitud": -3.687
       },
-      "url": "https://vermar.onrender.com/#playa-puerta-del-mar",
+      "url": "https://vermar.live/#playa-puerta-del-mar",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -647,7 +647,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Puerta%20del%20Mar%20en%20Vermar"
       },
       "visitante": {
@@ -672,7 +672,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Puerta%20del%20Mar"
       }
     },
@@ -684,7 +684,7 @@
         "latitud": 36.73861,
         "longitud": -3.66861
       },
-      "url": "https://vermar.onrender.com/#playa-velilla",
+      "url": "https://vermar.live/#playa-velilla",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -698,7 +698,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Velilla%20en%20Vermar"
       },
       "visitante": {
@@ -730,7 +730,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Velilla"
       }
     },
@@ -742,7 +742,7 @@
         "latitud": 36.74355,
         "longitud": -3.66293
       },
-      "url": "https://vermar.onrender.com/#playa-tesorillo",
+      "url": "https://vermar.live/#playa-tesorillo",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -756,7 +756,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20El%20Tesorillo%20en%20Vermar"
       },
       "visitante": {
@@ -782,7 +782,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20El%20Tesorillo"
       }
     },
@@ -794,7 +794,7 @@
         "latitud": 36.7405,
         "longitud": -3.59608
       },
-      "url": "https://vermar.onrender.com/#playa-la-guardia",
+      "url": "https://vermar.live/#playa-la-guardia",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -808,7 +808,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Guardia%20en%20Vermar"
       },
       "visitante": {
@@ -834,7 +834,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20La%20Guardia"
       }
     },
@@ -846,7 +846,7 @@
         "latitud": 36.739,
         "longitud": -3.59
       },
-      "url": "https://vermar.onrender.com/#playa-salobrena",
+      "url": "https://vermar.live/#playa-salobrena",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -860,7 +860,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Playa%20de%20Salobre%C3%B1a%20en%20Vermar"
       },
       "visitante": {
@@ -885,7 +885,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Playa%20de%20Salobre%C3%B1a"
       }
     },
@@ -897,7 +897,7 @@
         "latitud": 36.71879,
         "longitud": -3.54271
       },
-      "url": "https://vermar.onrender.com/#playa-poniente-motril",
+      "url": "https://vermar.live/#playa-poniente-motril",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -911,7 +911,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Poniente%20en%20Vermar"
       },
       "visitante": {
@@ -935,7 +935,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Poniente"
       }
     },
@@ -947,7 +947,7 @@
         "latitud": 36.718,
         "longitud": -3.522
       },
-      "url": "https://vermar.onrender.com/#playa-playa-granada",
+      "url": "https://vermar.live/#playa-playa-granada",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -961,7 +961,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Playa%20Granada%20en%20Vermar"
       },
       "visitante": {
@@ -993,7 +993,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Playa%20Granada"
       }
     },
@@ -1005,7 +1005,7 @@
         "latitud": 36.69544,
         "longitud": -3.44112
       },
-      "url": "https://vermar.onrender.com/#playa-carchuna",
+      "url": "https://vermar.live/#playa-carchuna",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -1019,7 +1019,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Carchuna%20en%20Vermar"
       },
       "visitante": {
@@ -1043,7 +1043,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Carchuna"
       }
     },
@@ -1055,7 +1055,7 @@
         "latitud": 36.69877,
         "longitud": -3.41596
       },
-      "url": "https://vermar.onrender.com/#playa-calahonda-granada",
+      "url": "https://vermar.live/#playa-calahonda-granada",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -1069,7 +1069,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Calahonda%20en%20Vermar"
       },
       "visitante": {
@@ -1100,7 +1100,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Calahonda"
       }
     },
@@ -1112,7 +1112,7 @@
         "latitud": 36.72184,
         "longitud": -3.35777
       },
-      "url": "https://vermar.onrender.com/#playa-castell-de-ferro",
+      "url": "https://vermar.live/#playa-castell-de-ferro",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -1126,7 +1126,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Castell%20de%20Ferro%20en%20Vermar"
       },
       "visitante": {
@@ -1156,7 +1156,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Castell%20de%20Ferro"
       }
     },
@@ -1168,7 +1168,7 @@
         "latitud": 36.74565,
         "longitud": -3.28008
       },
-      "url": "https://vermar.onrender.com/#playa-la-mamola",
+      "url": "https://vermar.live/#playa-la-mamola",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -1182,7 +1182,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Mamola%20en%20Vermar"
       },
       "visitante": {
@@ -1208,7 +1208,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20La%20Mamola"
       }
     },
@@ -1220,7 +1220,7 @@
         "latitud": 36.75119,
         "longitud": -3.23572
       },
-      "url": "https://vermar.onrender.com/#playa-melicena",
+      "url": "https://vermar.live/#playa-melicena",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -1234,7 +1234,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Melicena%20en%20Vermar"
       },
       "visitante": {
@@ -1258,7 +1258,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20Melicena"
       }
     },
@@ -1270,7 +1270,7 @@
         "latitud": 36.74698,
         "longitud": -3.17117
       },
-      "url": "https://vermar.onrender.com/#playa-la-rabita",
+      "url": "https://vermar.live/#playa-la-rabita",
       "camara": {
         "enVivo": false,
         "estado": "en instalación"
@@ -1284,7 +1284,7 @@
           "destacado": 90,
           "exclusivo": 150
         },
-        "url": "https://vermar.onrender.com/patrocinio.html",
+        "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20R%C3%A1bita%20en%20Vermar"
       },
       "visitante": {
@@ -1307,7 +1307,7 @@
         "zona": "libre",
         "tramo": "costa-tropical",
         "tramoNombre": "Costa Tropical",
-        "url": "https://vermar.onrender.com/afiliados.html#zonas",
+        "url": "https://vermar.live/afiliados.html#zonas",
         "whatsapp": "https://wa.me/34652238918?text=Quiero%20ser%20afiliado%20Vermar%20en%20la%20zona%20de%20La%20R%C3%A1bita"
       }
     }

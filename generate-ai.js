@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const { BEACHES, BEACH_INFO, infoFor, nauticalFor, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, affiliateWhatsAppUrl } = require("./app.js");
 
-const SITE = "https://vermar.onrender.com";
+const SITE = "https://vermar.live";
 const dir = __dirname;
 
 const beaches = BEACHES.map(b => ({

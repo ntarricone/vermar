@@ -68,7 +68,7 @@ for (const [i, b] of BEACHES.entries()) {
   assert.strictEqual(p.nombre, b.name);
   assert.strictEqual(p.municipio, b.town);
   assert.deepStrictEqual(p.coordenadas, { latitud: b.lat, longitud: b.lon });
-  assert.strictEqual(p.url, `https://vermar.onrender.com/#playa-${b.id}`);
+  assert.strictEqual(p.url, `https://vermar.live/#playa-${b.id}`);
   assert.strictEqual(p.camara.enVivo, false, "ninguna cámara en vivo inventada");
   assert.strictEqual(p.patrocinio.precioEurMesTemporada, 50);
   assert.strictEqual(p.patrocinio.disponible, true);
@@ -86,7 +86,7 @@ for (const p of playas.playas)
 const llms = fs.readFileSync("llms.txt", "utf8");
 assert.ok(llms.startsWith("# Vermar"));
 assert.ok(llms.includes("NO hay cámaras en vivo"));
-assert.ok(llms.includes("https://vermar.onrender.com/playas.json"));
+assert.ok(llms.includes("https://vermar.live/playas.json"));
 for (const txt of ["Básico 50", "Destacado 90", "Exclusivo 150", "playa concreta 50", "zona 120", "patrocinador"])
   assert.ok(llms.includes(txt), "llms incluye " + txt);
 for (const b of BEACHES) assert.ok(llms.includes(`#playa-${b.id}`), "llms enlaza " + b.id);
@@ -94,7 +94,7 @@ const robots = fs.readFileSync("robots.txt", "utf8");
 for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot"])
   assert.ok(robots.includes(`User-agent: ${bot}`), "robots permite " + bot);
 assert.ok(!/^Disallow: \/$/m.test(robots), "robots no bloquea la raíz");
-assert.ok(robots.includes("Sitemap: https://vermar.onrender.com/sitemap.xml"));
+assert.ok(robots.includes("Sitemap: https://vermar.live/sitemap.xml"));
 // schema.org válido y meta descripción en index y patrocinio.
 for (const file of ["index.html", "patrocinio.html"]) {
   const page = fs.readFileSync(file, "utf8");
@@ -160,7 +160,7 @@ assert.ok(!afi.includes("Cómo empezar"), "sin pasos duplicados en afiliados");
 assert.ok(indexHtml.includes("afiliados.html"), "afiliados enlazada desde home");
 assert.ok(pat.includes("afiliados.html"), "afiliados enlazada desde patrocinio");
 assert.ok(fs.readFileSync("sitemap.xml", "utf8").includes("afiliados.html"));
-assert.strictEqual(playas.afiliados.url, "https://vermar.onrender.com/afiliados.html");
+assert.strictEqual(playas.afiliados.url, "https://vermar.live/afiliados.html");
 assert.ok(playas.afiliados.representantePorZona.includes("30%"));
 assert.ok(llms.includes("afiliados.html") && llms.includes("27 €/mes"));
 const contrato = fs.readFileSync("CONTRATO-AFILIADO.md", "utf8");
@@ -204,7 +204,7 @@ for (const txt of ["Elige tu zona", "Pick your area", "Wählen Sie Ihre Zone",
   assert.ok(afi.includes(txt), "afiliados zonas incluye " + txt);
 // playas.json y llms.txt con zonas y expansión.
 assert.strictEqual(playas.afiliados.zonasLibresCostaTropical, 23);
-assert.strictEqual(playas.afiliados.zonasUrl, "https://vermar.onrender.com/afiliados.html#zonas");
+assert.strictEqual(playas.afiliados.zonasUrl, "https://vermar.live/afiliados.html#zonas");
 assert.deepStrictEqual(playas.afiliados.expansionPorTramos.map(x => [x.tramo, x.estado]), [
   ["cadiz", "próximamente"], ["costa-del-sol-occidental", "próximamente"],
   ["costa-del-sol-oriental", "próximamente"], ["costa-tropical", "en marcha"],

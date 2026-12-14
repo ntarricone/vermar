@@ -1,7 +1,7 @@
 # Instalación de la cámara Vermar — Tapo C320WS
 
 Objetivo: el martes, enchufar y emitir La Herradura en directo en
-[vermar.onrender.com](https://vermar.onrender.com). Todo se hace desde el móvil
+[vermar.live](https://vermar.live). Todo se hace desde el móvil
 salvo el servidor central que emite (paso 5).
 
 ## Antes de que llegue (déjalo listo el lunes)
@@ -128,7 +128,7 @@ si el ID cambia, es cambiar una línea en `STREAMS`.
 - [ ] Emisión corriendo (servidor central `vermar-cam@la-herradura` o PC temporal con `emitir.sh`); directo visible en YouTube
       (primero oculto, luego público).
 - [ ] `STREAMS["la-herradura"]` relleno, tests verdes, push hecho.
-- [ ] vermar.onrender.com en el móvil: tarjeta «🔴 En vivo» y reproductor
+- [ ] vermar.live en el móvil: tarjeta «🔴 En vivo» y reproductor
       en el detalle de La Herradura.
 - [ ] Dejarlo 24 h y revisar: ¿se cortó? ¿reconectó solo? ¿se ve de noche
       sin focos encendidos molestando? (focos/IR se ajustan en la app Tapo).

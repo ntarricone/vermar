@@ -8,7 +8,7 @@ En [ciudad], a [fecha].
 
 **De una parte,** [nombre y apellidos / razón social], con NIF/CIF [ ], en
 adelante **«Vermar»**, titular del proyecto Vermar (cámaras en vivo y estado
-del mar de playas, vermar.onrender.com).
+del mar de playas, vermar.live).
 
 **De otra parte,** [nombre y apellidos], con DNI/NIE [ ], domicilio en
 [ ], correo [ ], teléfono [ ], en adelante el **«Afiliado»**.
@@ -28,7 +28,7 @@ fiscal y de sus impuestos.
 
 Puede visitar negocios, enseñar el servicio, proponer la instalación de la
 cámara y el patrocinio según la tarifa publicada en
-vermar.onrender.com/patrocinio.html, y acompañar la instalación.
+vermar.live/patrocinio.html, y acompañar la instalación.
 
 No puede firmar acuerdos en nombre de Vermar, cobrar dinero a los
 negocios, prometer precios, audiencia, clientes o condiciones fuera de la
