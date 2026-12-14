@@ -1099,7 +1099,7 @@ function openDetail(id, keepScroll = false) {
         allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>` : `
-    <div class="scene"><span class="cam">📷 ${b.pilot ? t.camPilot : t.camSoon}</span></div>`;
+    <div class="scene scene-empty"><span class="cam">📷 ${b.pilot ? t.camPilot : t.camSoon}</span></div>`;
   openDetailId = id;
   // Franja del patrocinador justo bajo el vídeo, sin taparlo.
   const banner = sponsor

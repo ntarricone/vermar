@@ -312,3 +312,59 @@ body.detail-page .detail-scroll{overflow:visible}
   body.detail-page .bigmetrics{grid-template-columns:repeat(6,1fr)}
   body.detail-page .bigmetrics b{font-size:22px;white-space:nowrap}
 }
+
+/* Sin cámara no se finge un vídeo gigante: banda panorámica baja y cuidada,
+   con el aviso integrado. El 16:9 grande queda solo para el directo real
+   (.player). Así título, semáforo y métricas entran en la primera pantalla. */
+body.detail-page .detail-scroll .scene-empty{
+  height:132px;aspect-ratio:auto;max-height:none;overflow:hidden;
+  background:
+    linear-gradient(180deg,#d7f0fa 0%,#eefafc 42%,#8fd0e2 50%,#379fbe 76%,#f2dfae 84%,#f8ead0 100%);
+}
+body.detail-page .scene-empty::before{font-size:34px;top:16px;right:24px;filter:drop-shadow(0 2px 6px #e8a81255)}
+body.detail-page .scene-empty::after{
+  content:"∿∿∿∿∿";left:50%;top:40%;transform:translateX(-50%);
+  color:#ffffffd9;font-size:26px;letter-spacing:14px;opacity:.75;white-space:nowrap;
+}
+body.detail-page .scene-empty .cam{
+  left:50%;top:auto;bottom:14px;transform:translateX(-50%);white-space:nowrap;
+  background:#064e66b8;backdrop-filter:blur(6px);font-size:13px;font-weight:700;
+  padding:7px 16px;box-shadow:0 4px 14px #064e6633;
+}
+@media(min-width:900px){
+  body.detail-page{padding-top:20px}
+  body.detail-page .detail-scroll .scene-empty{height:208px}
+  body.detail-page .scene-empty::before{font-size:44px;top:24px;right:40px}
+  body.detail-page .scene-empty::after{font-size:32px;letter-spacing:20px;top:52%}
+  body.detail-page .scene-empty .cam{bottom:18px;font-size:14px;padding:8px 18px}
+  body.detail-page .detail-content{padding-top:22px}
+  body.detail-page .bigmetrics{margin:16px 0}
+}
+
+/* Escritorio como web profesional, no móvil enmarcado: navbar fija a todo
+   ancho pegada arriba, contenido centrado debajo sobre el fondo, sin tarjeta
+   flotante. La escena/directo y la franja forman un bloque redondeado. */
+@media(min-width:900px){
+  body.detail-page{padding:0}
+  body.detail-page .sheet{
+    max-width:none;min-height:100dvh;margin:0;border-radius:0;
+    background:transparent;box-shadow:none;overflow:visible;
+  }
+  body.detail-page .detail-head{
+    position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blur(10px);
+    border-bottom:1px solid #dcebf0;box-shadow:0 2px 14px #064e6612;
+    padding:12px max(28px,calc((100vw - 1160px)/2));
+  }
+  body.detail-page .detail-scroll{max-width:1160px;margin:0 auto;padding:22px 24px 52px;width:100%}
+  body.detail-page .detail-scroll .scene-empty,
+  body.detail-page .detail-scroll .player{border-radius:20px 20px 0 0;box-shadow:0 10px 34px #064e6622}
+  body.detail-page .detail-banner{
+    border-radius:0 0 20px 20px;border-left:1.5px dashed #e8c96a;border-right:1.5px dashed #e8c96a;
+    border-bottom:1.5px dashed #e8c96a;box-shadow:0 10px 34px #064e6614;
+  }
+  body.detail-page .detail-banner.real{border-left:1px solid #cfe3ea;border-right:1px solid #cfe3ea;border-bottom:1px solid #cfe3ea}
+  body.detail-page .detail-content{padding:26px 2px 0}
+  body.detail-page .bigmetrics div{background:#fff;box-shadow:0 3px 14px #064e6614}
+  body.detail-page .more{background:#fff;border-color:#dcebf0;box-shadow:0 3px 14px #064e6610}
+  body.detail-page .more.forecast{background:#fff}
+}
