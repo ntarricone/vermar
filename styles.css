@@ -263,3 +263,52 @@ body.detail-page .detail-scroll{overflow:visible}
   body.detail-page .bigmetrics{grid-template-columns:repeat(3,1fr)}
   body.detail-page .detail-content{padding:24px 28px 34px}
 }
+
+/* Detalle en escritorio (≥900px): la cámara manda y se estira a lo ancho;
+   el resto respira en un contenedor cómodo, no en una columna de móvil.
+   Por debajo de 900px no cambia nada. */
+@media(min-width:900px){
+  body.detail-page{padding:32px 24px 56px}
+  body.detail-page .sheet{max-width:1160px;min-height:calc(100dvh - 88px);border-radius:28px;box-shadow:0 18px 60px #064e6630}
+  body.detail-page .detail-head{padding:14px 28px}
+  body.detail-page .detail-brand{font-size:24px}
+  body.detail-page .back-btn{min-height:44px;padding:10px 18px;font-size:15px}
+  body.detail-page .detail-langs button{min-width:48px;min-height:42px;padding:9px 14px;font-size:14px}
+  /* Escena/directo: ancho completo 16:9, con techo de alto para que el
+     título y el veredicto asomen sin hacer scroll en pantallas bajas. */
+  body.detail-page .detail-scroll .scene,
+  body.detail-page .detail-scroll .player{height:auto;aspect-ratio:16/9;max-height:min(652px,72dvh);width:100%}
+  body.detail-page .scene::before{font-size:54px;top:24px;right:28px}
+  body.detail-page .scene::after{font-size:34px;left:26px;letter-spacing:10px}
+  body.detail-page .scene .cam,
+  body.detail-page .player .cam{left:18px;top:18px;font-size:13.5px;padding:7px 14px}
+  body.detail-page .detail-banner{min-height:52px;padding:12px 28px;font-size:15.5px}
+  body.detail-page .detail-content{padding:30px 40px 42px}
+  body.detail-page .sheet h2{font-size:40px;letter-spacing:-.8px;line-height:1.05}
+  body.detail-page .town{font-size:15px;margin-top:4px}
+  body.detail-page .light{font-size:16.5px}
+  body.detail-page .light .dot{width:18px;height:18px}
+  body.detail-page .verdict{font-size:18px;margin-top:10px;max-width:70ch}
+  body.detail-page .bigmetrics{gap:14px;margin:22px 0}
+  body.detail-page .bigmetrics div{padding:17px 18px;border-radius:16px}
+  body.detail-page .bigmetrics b{font-size:24px;letter-spacing:-.3px}
+  body.detail-page .bigmetrics span{font-size:13px}
+  body.detail-page .more{padding:8px 22px 16px;border-radius:18px;margin-bottom:16px}
+  body.detail-page .more summary{font-size:16px;min-height:52px}
+  body.detail-page .more p{font-size:15.5px;max-width:78ch}
+  body.detail-page .more dl{grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:14px}
+  body.detail-page .more dd{font-size:15px}
+  body.detail-page .frow{font-size:14.5px;padding:11px 6px;grid-template-columns:1.4fr 1fr 1.2fr .9fr}
+  body.detail-page .frow .fday{font-size:15px}
+  body.detail-page .beach-sponsor{padding:26px 32px;border-radius:18px;margin-bottom:18px}
+  body.detail-page .beach-sponsor strong{font-size:22px}
+  body.detail-page .beach-sponsor p{font-size:15px;max-width:62ch;margin:0 auto}
+  body.detail-page .sponsor-cta{max-width:520px;margin-left:auto;margin-right:auto;padding:15px;font-size:16px}
+  body.detail-page .share{max-width:520px;margin:0 auto;padding:16px;font-size:17px;border-radius:16px}
+  body.detail-page .detail-sponsor{margin-top:18px;font-size:15.5px}
+}
+/* Con sitio de sobra, las seis métricas en una sola fila alineada. */
+@media(min-width:1100px){
+  body.detail-page .bigmetrics{grid-template-columns:repeat(6,1fr)}
+  body.detail-page .bigmetrics b{font-size:22px;white-space:nowrap}
+}
