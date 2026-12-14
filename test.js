@@ -584,7 +584,7 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   // Paneles separados: gestion.html solo admin, negocio.html solo chiringuitos.
   const gest = fs.readFileSync("gestion.html", "utf8");
   for (const txt of ["DEMO", "datos de ejemplo", "siempre cae en Nahuel", "nunca directo al chiringuito",
-    "Resumen", "Playas y cámaras", "Leads WhatsApp", "Incidencias", "Afiliados", "Alertas push",
+    "Resumen", "Zonas, playas y cámaras", "Leads WhatsApp", "Incidencias", "Afiliados", "Alertas push",
     "Derivar al chiringuito", "Sin datos reales de clientes", "noindex", "solo Nahuel", "Visitas por playa",
     "Métricas Nahuel", "Panel admin"])
     assert.ok(gest.includes(txt), "gestion admin incluye " + txt);
@@ -619,6 +619,12 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   for (const t of ["zonas","playas","camaras","negocios","huecos","leads","busquedas","incidencias"])
     assert.ok(schema.includes("create table "+t), "schema tabla " + t);
   assert.ok(fs.existsSync("BASE-DE-DATOS.md"), "BASE-DE-DATOS.md existe");
+
+  // Vista Zonas: jerarquía zona > playa > cámara en filas legibles.
+  for (const txt of ["Hotel zonal","Pack zona −20","zone-block","beach-block","cam-row",
+    "Hueco libre para vender","no cambia al pasar de cámara","ZONE_BEACH_COUNT","beachBlock","camRow"])
+    assert.ok(gest.includes(txt), "gestion zonas jerarquía incluye " + txt);
+  assert.ok(!gest.includes("beachCard"), "gestion zonas sin tarjetas estrechas beachCard");
 
   console.log("vermar tests OK");
 })().catch(e => { console.error(e); process.exit(1); });

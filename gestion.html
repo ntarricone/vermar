@@ -191,6 +191,53 @@ nav button{font-size:11px}
 nav .in{grid-template-columns:repeat(7,1fr)}
 nav button{font-size:10.5px;padding:8px 1px 6px}
 @media(min-width:760px){.slot-form{grid-template-columns:1.2fr 1fr 1fr auto;align-items:end}nav button{font-size:14.5px;padding:10px 14px}}
+
+/* Zonas: jerarquía zona > playa > cámara, filas horizontales legibles */
+.legend{display:grid;gap:8px;margin:12px 0 18px}
+.legend-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:14px;line-height:1.5}
+.legend-item b{display:block;font-size:15px}
+.legend-item span{color:var(--muted)}
+@media(min-width:760px){.legend{grid-template-columns:repeat(3,1fr)}}
+.zone-block{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);margin:0 0 18px;overflow:hidden}
+.zone-head{background:linear-gradient(90deg,var(--brand2),var(--brand));color:#fff;padding:16px 18px;display:grid;gap:12px}
+.zone-head h3{margin:0;font-size:21px}
+.zone-head .zone-stats{margin:3px 0 0;font-size:13.5px;opacity:.92;line-height:1.5}
+.level-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:3px 9px;vertical-align:2px;margin-right:8px}
+.level-tag.zona{background:rgba(255,255,255,.22);color:#fff}
+.level-tag.playa{background:#e2f2f4;color:var(--brand2)}
+.level-tag.camara{background:var(--sand);color:#7a5200}
+.level-tag.secundario{background:#eef2f0;color:var(--muted)}
+.zone-hotel{background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.55);border-radius:14px;padding:11px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14.5px;line-height:1.45}
+.zone-hotel .zh-label{font-weight:800;white-space:nowrap}
+.zone-hotel .zh-who{flex:1;min-width:220px}
+.zone-hotel .zh-price{font-weight:800;font-size:17px;white-space:nowrap}
+.zone-hotel small{display:block;opacity:.88;font-size:12.5px}
+@media(min-width:900px){.zone-head{grid-template-columns:minmax(260px,1fr) minmax(380px,1.2fr);align-items:center}}
+.beach-block{padding:16px 18px;border-top:1px solid var(--line)}
+.beach-block:first-of-type{border-top:0}
+.beach-row-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.beach-row-head h4{margin:0;font-size:18px;flex:1;min-width:160px}
+.beach-row-head .open-btn{flex:0 0 auto}
+.beach-meta{color:var(--muted);font-size:13.5px;margin:5px 0 12px;line-height:1.5}
+.cam-list{display:grid;gap:8px;margin-left:0}
+@media(min-width:760px){.cam-list{margin-left:26px;border-left:3px solid var(--line);padding-left:16px}}
+.cam-row{display:grid;gap:8px;background:#fbfefd;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.cam-main{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.cam-name{font-weight:800;font-size:15.5px}
+.cam-id{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.cam-principal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14.5px;line-height:1.5;background:var(--bg);border-radius:10px;padding:9px 12px}
+.cam-principal .cp-label{font-weight:800;white-space:nowrap}
+.cam-principal .cp-who{flex:1;min-width:160px}
+.cam-principal .cp-price{font-weight:800;color:var(--brand2);white-space:nowrap}
+.cam-principal.free{border:1px dashed #cfdde1}
+.beach-extra{display:grid;gap:8px;margin-top:8px}
+@media(min-width:760px){.beach-extra{margin-left:26px;padding-left:16px}}
+.extra-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14.5px;line-height:1.5;border-radius:10px;padding:9px 12px;background:#f7f9f9;color:var(--ink)}
+.extra-row .ex-label{font-weight:800;white-space:nowrap}
+.extra-row .ex-who{flex:1;min-width:220px;color:var(--muted)}
+.extra-row .ex-price{font-weight:800;color:var(--brand2);white-space:nowrap}
+.extra-row.exclusivo{background:var(--sand)}
+.slot .who2{line-height:1.45;overflow-wrap:break-word}
 </style>
 </head>
 <body>
@@ -270,9 +317,17 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
 
 <!-- ZONAS / PLAYAS -->
 <section id="zonas">
-  <h2 class="sec">Playas y cámaras por zona</h2>
-  <p class="sec-sub">Cada playa tiene su ID y su cámara. Toca una para abrir su ficha completa:
-  estado, negocios asociados, banners e incidencias.</p>
+  <h2 class="sec">Zonas, playas y cámaras</h2>
+  <p class="sec-sub">Tres niveles, de mayor a menor. Cada nivel se vende por separado
+  y no compiten entre sí:</p>
+  <div class="legend">
+    <div class="legend-item"><b>🗺️ 1 · Zona</b><span>El tramo entero (ej. La Herradura).
+      Lo compra un hotel: pack zona −20&nbsp;%, se ve en todo el tramo.</span></div>
+    <div class="legend-item"><b>🏖️ 2 · Playa</b><span>Una playa de la zona.
+      Secundario 50&nbsp;€ (otra categoría) o Exclusivo 130&nbsp;€ que bloquea todo.</span></div>
+    <div class="legend-item"><b>📷 3 · Cámara</b><span>Un punto frente a un negocio.
+      Principal 90&nbsp;€: cambia al pasar de cámara con las flechas.</span></div>
+  </div>
   <div class="filters">
     <input id="q" type="search" placeholder="Buscar playa, negocio o ID…" aria-label="Buscar playa">
     <select id="fZone" aria-label="Zona"><option value="">Todas las zonas</option></select>
@@ -549,7 +604,11 @@ function allSlots(){
   return out;
 }
 function potential(list){return allSlots().filter(x=>x.status==="libre"&&(!list||list.includes(x.b))).reduce((t,x)=>t+x.price,0);}
-function zonePack(z){const bs=beaches.filter(b=>b.zone===z);const full=bs.length*90;return {beaches:bs,full,pack:Math.round(full*0.8)};}
+/* Playas reales por zona (las 23 de vermar.live), para el precio del pack. */
+const ZONE_BEACH_COUNT={"Nerja":6,"La Herradura":1,"Almuñécar":6,"Salobreña":2,"Motril":4,"Castell de Ferro · La Rábita":4};
+/* Hotel zonal de ejemplo: en producción sale de la base de datos. */
+const ZONE_SPONSORS={"Almuñécar":{biz:"Hotel (ejemplo)",cat:"Hotel"}};
+function zonePack(z){const bs=beaches.filter(b=>b.zone===z);const n=ZONE_BEACH_COUNT[z]||bs.length;const full=n*90;return {beaches:bs,count:n,full,pack:Math.round(full*0.8)};}
 
 
 /* ---------- Navegación ---------- */
@@ -586,12 +645,53 @@ function bannerHtml(b,key){
     <span class="banner-tag">${t.label} · ${t.price} €</span>
   </div>`;
 }
-function beachCard(b){
-  return `<article class="card beach-card" onclick="openBeach('${b.id}')" tabindex="0" role="button" aria-label="Abrir ficha de ${esc(b.name)}">
-    <div class="beach-head"><h3><span class="dot ${CAM[b.cam].dot}"></span>${esc(b.name)}</h3>${CAM[b.cam].badge}</div>
-    <p class="sub">${esc(b.town)} · ${esc(b.since)}</p>
-    <p class="ids">playa/${esc(b.id)} · ${esc(b.camId)}${camList(b).length>1?` · ${camList(b).length} cámaras`:""}</p>
-    <div class="slots">${slotHtml(b,"principal")}${slotHtml(b,"secundario")}</div>
+/* Fila de cámara dentro de su playa: punto, estado y su Principal propio. */
+function camRow(b,c,i,total){
+  const st=c.cam||b.cam;
+  const ex=b.sponsors.exclusivo;
+  const pr=i===0?(b.sponsors.principal||c.principal):c.principal;
+  const principal=ex
+    ? `<div class="cam-principal"><span class="cp-label">Principal</span>
+       <span class="cp-who">Bloqueado por el Exclusivo de playa: <b>${esc(ex.biz)}</b></span>
+       <span class="cp-price">130 €</span></div>`
+    : pr
+    ? `<div class="cam-principal"><span class="cp-label">Principal</span>
+       <span class="cp-who"><b>${esc(pr.biz)}</b> · ${esc(pr.cat)}${pr.status&&pr.status!=="vendido"?` · ${esc(pr.status)}`:""}</span>
+       <span class="cp-price">90 €/mes</span></div>`
+    : `<div class="cam-principal free"><span class="cp-label">Principal</span>
+       <span class="cp-who">Hueco libre para vender</span>
+       <span class="cp-price">90 €/mes</span></div>`;
+  return `<div class="cam-row">
+    <div class="cam-main">
+      <span class="level-tag camara">Cámara ${i+1}/${total}</span>
+      <span class="cam-name">📷 ${esc(c.point||"Vista general")}</span>
+      <span class="cam-id">${esc(c.id)}</span>
+      ${CAM[st].badge}
+    </div>
+    ${principal}
+  </div>`;
+}
+/* Bloque de playa: cabecera + sus cámaras + secundario/exclusivo de playa. */
+function beachBlock(b){
+  const cams=camList(b), ex=b.sponsors.exclusivo, sec=b.sponsors.secundario;
+  const extra=ex
+    ? `<div class="extra-row exclusivo"><span class="level-tag playa">Playa</span>
+       <span class="ex-label">Exclusivo</span>
+       <span class="ex-who"><b>${esc(ex.biz)}</b> · ${esc(ex.cat)} — nadie más en esta playa</span>
+       <span class="ex-price">130 €/mes</span></div>`
+    : `<div class="extra-row"><span class="level-tag secundario">Playa</span>
+       <span class="ex-label">Secundario</span>
+       <span class="ex-who">${sec?`<b>${esc(sec.biz)}</b> · ${esc(sec.cat)}`:"Hueco libre · otra categoría, no cambia al pasar de cámara"}</span>
+       <span class="ex-price">50 €/mes</span></div>`;
+  return `<article class="beach-block">
+    <div class="beach-row-head">
+      <h4><span class="level-tag playa">Playa</span>🏖️ ${esc(b.name)}</h4>
+      <button class="btn small ghost open-btn" onclick="openBeach('${b.id}')">Abrir ficha</button>
+    </div>
+    <p class="beach-meta">${esc(b.town)} · ${cams.length} cámara${cams.length===1?"":"s"} ·
+      ID playa/${esc(b.id)} · ${esc(b.since)}</p>
+    <div class="cam-list">${cams.map((c,i)=>camRow(b,c,i,cams.length)).join("")}</div>
+    <div class="beach-extra">${extra}</div>
   </article>`;
 }
 
@@ -653,11 +753,33 @@ function renderGeneral(){
 /* ---------- Zonas ---------- */
 function renderZones(){
   const q=$("#q").value.toLowerCase(), f=$("#fCam").value, z=$("#fZone").value;
-  const match=b=>(!f||b.cam===f)&&(!z||b.zone===z)&&(!q||(b.name+" "+b.town+" "+b.id+" "+b.camId+" "+Object.values(b.sponsors).map(s=>s.biz).join(" ")).toLowerCase().includes(q));
+  const match=b=>(!f||b.cam===f)&&(!z||b.zone===z)&&(!q||(b.name+" "+b.town+" "+b.zone+" "+b.id+" "+b.camId+" "+
+    Object.values(b.sponsors).map(s=>s.biz).join(" ")+" "+
+    camList(b).map(c=>(c.point||"")+" "+(c.principal?c.principal.biz:"")).join(" ")).toLowerCase().includes(q));
   const html=ZONES.map(zone=>{
     const bs=beaches.filter(b=>b.zone===zone&&match(b));if(!bs.length)return "";
-    return `<h3 class="zone-title">${esc(zone)} <span class="sub">· ${bs.filter(b=>b.cam==="viva").length} en vivo · ${money(bs)} €/mes ejemplo</span></h3>
-      <div class="beach-grid">${bs.map(beachCard).join("")}</div>`;
+    const pack=zonePack(zone), hotel=ZONE_SPONSORS[zone];
+    const nCams=bs.reduce((t,b)=>t+camList(b).length,0);
+    const nLive=bs.reduce((t,b)=>t+camList(b).filter(c=>(c.cam||b.cam)==="viva").length,0);
+    return `<article class="zone-block" aria-label="Zona ${esc(zone)}">
+      <div class="zone-head">
+        <div>
+          <h3><span class="level-tag zona">Zona</span>🗺️ ${esc(zone)}</h3>
+          <p class="zone-stats">${pack.count} playa${pack.count===1?"":"s"} en la zona ·
+            ${nCams} cámara${nCams===1?"":"s"} en el panel · ${nLive} en vivo ·
+            vendido ${money(bs)} €/mes (ejemplo)</p>
+        </div>
+        <div class="zone-hotel">
+          <span class="zh-label">🏨 Hotel zonal</span>
+          <span class="zh-who">${hotel
+            ? `<b>${esc(hotel.biz)}</b> · ${esc(hotel.cat)}`
+            : "Hueco libre para vender"}
+            <small>Pack zona −20&nbsp;% · se ve en todo el tramo y en playas sin Principal propio</small></span>
+          <span class="zh-price">${pack.pack} €/mes</span>
+        </div>
+      </div>
+      ${bs.map(beachBlock).join("")}
+    </article>`;
   }).join("");
   $("#zoneList").innerHTML=html||`<div class="card">Ninguna playa con ese filtro.</div>`;
 }
