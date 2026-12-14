@@ -616,7 +616,7 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
     "Vender hueco","openSell","saveSell","slotSummaryHtml","sellOverlay",
     "Vender este hueco","playa, cámara y nivel",
     // Venta guiada: hueco primero, banner/pago opcional después.
-    "Paso 1 de 2 · hueco","El negocio ya está dado de alta","Añadir banner / pago",
+    "Paso 1 de 2 · hueco","Hueco fijado desde la ficha","Añadir banner / pago",
     "sellStep","openCam","camStep","saveCamWizard","Añadir cámara","Sin directo queda",
     "servidor/schema.sql","BASE-DE-DATOS.md"])
     assert.ok(gest.includes(txt), "gestion incluye " + txt);
@@ -634,6 +634,12 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
     "Hueco libre para vender","no cambia al pasar de cámara","ZONE_BEACH_COUNT","beachBlock","camRow"])
     assert.ok(gest.includes(txt), "gestion zonas jerarquía incluye " + txt);
   assert.ok(!gest.includes("beachCard"), "gestion zonas sin tarjetas estrechas beachCard");
+  // Venta solo desde hueco concreto: sin Vender global ni desde negocio.
+  for (const txt of ["sellBlockReason","Hueco fijado desde la ficha","Elegir playa para vender",
+    "No se puede vender dos veces","Vender desde una playa"])
+    assert.ok(gest.includes(txt), "gestion venta por hueco incluye " + txt);
+  for (const txt of ['onclick="openSell()"', "openSell({bizId"])
+    assert.ok(!gest.includes(txt), "gestion sin venta global/desde negocio " + txt);
   // Sin formularios duplicados ni textos técnicos en la vista principal.
   for (const txt of ["slotEditHtml","saveSlot","createBiz","nbName","banner_foto_url","Alta de negocio</h3>","addCamBtn","newCamPoint",
     // Alta y venta ya no van mezcladas en un solo formulario.
