@@ -618,6 +618,9 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
     // Venta guiada: hueco primero, banner/pago opcional después.
     "Paso 1 de 2 · hueco","Hueco fijado desde la ficha","Añadir banner / pago",
     "sellStep","openCam","camStep","saveCamWizard","Añadir cámara","Sin directo queda",
+    // Alta guiada zona -> playa -> cámara, sin sub-playas.
+    "＋ Zona","＋ Playa","＋ Cámara","openZone","saveZone","openBeachWizard","saveBeachWizard",
+    "Sin sub-playas","Guardar y añadir playa","Guardar y añadir cámara","fillZoneFilters",
     "servidor/schema.sql","BASE-DE-DATOS.md"])
     assert.ok(gest.includes(txt), "gestion incluye " + txt);
   const mig001 = fs.readFileSync("servidor/migraciones/001_inicial.sql","utf8");

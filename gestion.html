@@ -245,10 +245,10 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
 .cta-row{display:grid;gap:8px;margin:6px 0 14px}.cta-row .btn{width:100%;font-size:16px;padding:15px 18px;border-radius:16px}
 @media(min-width:760px){.cta-row{grid-template-columns:1fr 1fr}}
 .sell-cta{width:100%;font-size:17px;padding:16px 18px;border-radius:16px;margin:6px 0 14px;box-shadow:0 6px 20px rgba(10,125,140,.28)}
-#sellOverlay,#camOverlay,#bizOverlay{display:none;position:fixed;inset:0;z-index:50;background:rgba(13,43,51,.55);backdrop-filter:blur(3px)}
-#sellOverlay.on,#camOverlay.on,#bizOverlay.on{display:flex;align-items:flex-end;justify-content:center}
+#sellOverlay,#camOverlay,#bizOverlay,#zoneOverlay,#beachOverlay{display:none;position:fixed;inset:0;z-index:50;background:rgba(13,43,51,.55);backdrop-filter:blur(3px)}
+#sellOverlay.on,#camOverlay.on,#bizOverlay.on,#zoneOverlay.on,#beachOverlay.on{display:flex;align-items:flex-end;justify-content:center}
 .sell-sheet{overflow-x:hidden;background:#fff;width:100%;max-width:640px;max-height:94dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
-@media(min-width:760px){#sellOverlay.on,#camOverlay.on,#bizOverlay.on{align-items:center;padding:20px}.sell-sheet{border-radius:22px}}
+@media(min-width:760px){#sellOverlay.on,#camOverlay.on,#bizOverlay.on,#zoneOverlay.on,#beachOverlay.on{align-items:center;padding:20px}.sell-sheet{border-radius:22px}}
 .sell-sheet h2{margin:0 0 4px;font-size:22px}
 .sell-context{background:#e2f2f4;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;line-height:1.5;margin:10px 0 4px}
 .sell-close{float:right;border:1px solid var(--line);background:#fff;border-radius:999px;width:42px;height:42px;font-size:18px;font-weight:800;color:var(--muted)}
@@ -265,6 +265,8 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
 .step-dots .dot2{width:26px;height:6px;border-radius:999px;background:var(--line)}
 .step-dots .dot2.on{background:var(--brand)}
 .step-pane{display:none}.step-pane.on{display:block}
+.add-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.add-row .btn{width:100%;padding:14px 6px;font-size:15px;border-radius:16px}
 .step-actions{display:grid;gap:8px;margin-top:16px}
 .step-actions .btn{width:100%}
 @media(min-width:760px){.step-actions{grid-template-columns:1fr 1fr}}
@@ -359,6 +361,13 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
     <div class="legend-item"><b>📷 3 · Cámara</b><span>Un punto frente a un negocio.
       Principal 90&nbsp;€: cambia al pasar de cámara con las flechas.</span></div>
   </div>
+  <div class="add-row" aria-label="Dar de alta">
+    <button class="btn ghost" onclick="openZone()">＋ Zona</button>
+    <button class="btn ghost" onclick="openBeachWizard()">＋ Playa</button>
+    <button class="btn" onclick="openCam()">＋ Cámara</button>
+  </div>
+  <p class="sec-sub">En ese orden: primero la zona, dentro sus playas, y en cada playa sus cámaras.
+  Sin sub-playas: otro punto de la misma playa es una cámara más.</p>
   <div class="filters">
     <input id="q" type="search" placeholder="Buscar playa, negocio o ID…" aria-label="Buscar playa">
     <select id="fZone" aria-label="Zona"><option value="">Todas las zonas</option></select>
@@ -370,8 +379,6 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
   </div>
   <div id="zoneList"></div>
 
-  <button class="btn sell-cta" onclick="openCam()">📷 ＋ Añadir cámara</button>
-  <p class="sec-sub">Paso a paso: playa y punto primero, directo después si lo tienes.</p>
 </section>
 
 <!-- DETALLE PLAYA -->
@@ -566,7 +573,42 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
   </div>
 </div>
 
-<!-- ============ ALTA CÁMARA: guiado en 2 pasos ============ -->
+<!-- ============ ALTA ZONA ============ -->
+<div id="zoneOverlay" role="dialog" aria-modal="true" aria-labelledby="zoneTitle">
+  <div class="sell-sheet">
+    <button class="sell-close" onclick="closeZone()" aria-label="Cerrar">✕</button>
+    <h2 id="zoneTitle">Añadir zona</h2>
+    <p class="sub">El tramo entero, ej. Rincón de la Victoria. Dentro irán sus playas,
+    y en cada playa sus cámaras.</p>
+    <label class="f" for="zoneName">Nombre de la zona</label>
+    <input id="zoneName" placeholder="Ej.: Rincón de la Victoria">
+    <p class="sub" id="zoneMsg" role="alert"></p>
+    <div class="step-actions">
+      <button class="btn ghost" onclick="saveZone(false)">Guardar zona</button>
+      <button class="btn" onclick="saveZone(true)">Guardar y añadir playa →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ALTA PLAYA: elige zona ============ -->
+<div id="beachOverlay" role="dialog" aria-modal="true" aria-labelledby="beachTitle">
+  <div class="sell-sheet">
+    <button class="sell-close" onclick="closeBeachWizard()" aria-label="Cerrar">✕</button>
+    <h2 id="beachTitle">Añadir playa</h2>
+    <p class="sub">Una playa con nombre propio dentro de su zona. Si es otro punto
+    de una playa que ya existe (frente a otro chiringuito), no es playa nueva: es una cámara.</p>
+    <label class="f" for="beachZone">Zona</label><select id="beachZone"></select>
+    <label class="f" for="beachName">Nombre de la playa</label>
+    <input id="beachName" placeholder="Ej.: Torre de Benagalbón">
+    <p class="sub" id="beachMsg" role="alert"></p>
+    <div class="step-actions">
+      <button class="btn ghost" onclick="saveBeachWizard(false)">Guardar playa</button>
+      <button class="btn" onclick="saveBeachWizard(true)">Guardar y añadir cámara →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ALTA CÁMARA: elige playa, punto, directo opcional ============ -->
 <div id="camOverlay" role="dialog" aria-modal="true" aria-labelledby="camTitle">
   <div class="sell-sheet">
     <button class="sell-close" onclick="closeCam()" aria-label="Cerrar">✕</button>
@@ -575,10 +617,6 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
 
     <div class="step-pane on" id="camPane1">
       <label class="f" for="camBeach">Playa</label><select id="camBeach"></select>
-      <div id="camNewWrap" style="display:none">
-        <label class="f" for="camNewName">Nombre de la playa nueva</label><input id="camNewName" placeholder="Ej.: Torrox">
-        <label class="f" for="camNewZone">Zona</label><select id="camNewZone"></select>
-      </div>
       <label class="f" for="camPoint">Punto</label><input id="camPoint" placeholder="Frente a Bambú">
       <p class="sub">El punto es lo que verá el usuario al pasar de cámara.</p>
       <p class="sub" id="camMsg" role="alert"></p>
@@ -613,7 +651,7 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 
 /* ---------- Datos de ejemplo (ficticios) ---------- */
 const TIERS = {principal:{label:"Principal",price:90},secundario:{label:"Secundario",price:50},exclusivo:{label:"Exclusivo",price:130}};
-const ZONES = ["Nerja","La Herradura","Almuñécar","Salobreña","Motril","Castell de Ferro · La Rábita"];
+let ZONES = ["Nerja","La Herradura","Almuñécar","Salobreña","Motril","Castell de Ferro · La Rábita"];
 let beaches = [
  {id:"la-herradura",camId:"CAM-LH-01",name:"La Herradura",town:"La Herradura",zone:"La Herradura",cam:"instalacion",since:"llega la cámara el martes",
   sponsors:{principal:{biz:"Detako Gastrobar",cat:"Chiringuito",pay:"al día"}}},
@@ -657,13 +695,17 @@ const CAM = {
 };
 const byId = id => beaches.find(b=>b.id===id);
 
+/* Playas reales por zona (las 23 de vermar.live), para el precio del pack. */
+const ZONE_BEACH_COUNT={"Nerja":6,"La Herradura":1,"Almuñécar":6,"Salobreña":2,"Motril":4,"Castell de Ferro · La Rábita":4};
 /* Persistencia demo local: ediciones de huecos/cámaras en este navegador.
    En producción esto será la base de datos del servidor central. */
 const DEMO_KEY="vermar-admin-demo-v1";
-function saveDemo(){try{localStorage.setItem(DEMO_KEY,JSON.stringify({beaches,leads,incidents,businesses}));}catch(e){}}
+function saveDemo(){try{localStorage.setItem(DEMO_KEY,JSON.stringify({beaches,leads,incidents,businesses,zones:ZONES,zoneCounts:ZONE_BEACH_COUNT}));}catch(e){}}
 function loadDemo(){try{const d=JSON.parse(localStorage.getItem(DEMO_KEY)||"null");
   if(d&&Array.isArray(d.beaches)&&d.beaches.length){beaches=d.beaches;leads=d.leads||leads;incidents=d.incidents||incidents;
-    if(Array.isArray(d.businesses))businesses=d.businesses;}}catch(e){}}
+    if(Array.isArray(d.businesses))businesses=d.businesses;
+    if(Array.isArray(d.zones)&&d.zones.length)ZONES=d.zones;
+    if(d.zoneCounts)Object.assign(ZONE_BEACH_COUNT,d.zoneCounts);}}catch(e){}}
 loadDemo();
 /* Varias cámaras por playa: zona -> playa -> cámaras[]. Cada cámara tiene
    su hueco Principal propio; secundario/exclusivo son de la playa.
@@ -723,8 +765,6 @@ function allSlots(){
   return out;
 }
 function potential(list){return allSlots().filter(x=>x.status==="libre"&&(!list||list.includes(x.b))).reduce((t,x)=>t+x.price,0);}
-/* Playas reales por zona (las 23 de vermar.live), para el precio del pack. */
-const ZONE_BEACH_COUNT={"Nerja":6,"La Herradura":1,"Almuñécar":6,"Salobreña":2,"Motril":4,"Castell de Ferro · La Rábita":4};
 /* Hotel zonal de ejemplo: en producción sale de la base de datos. */
 const ZONE_SPONSORS={"Almuñécar":{biz:"Hotel",cat:"Hotel"}};
 function zonePack(z){const bs=beaches.filter(b=>b.zone===z);const n=ZONE_BEACH_COUNT[z]||bs.length;const full=n*90;return {beaches:bs,count:n,full,pack:Math.round(full*0.8)};}
@@ -813,7 +853,9 @@ function beachBlock(b){
     <p class="beach-meta">${esc(b.town)} · ${cams.length} cámara${cams.length===1?"":"s"} ·
       ID playa/${esc(b.id)} · ${esc(b.since)}</p>
     <div class="cam-list">${cams.map((c,i)=>camRow(b,c,i,cams.length)).join("")}</div>
-    <div class="beach-extra">${extra}</div>
+    <div class="beach-extra">${extra}
+      <div class="actions"><button class="btn small ghost" onclick="openCam({beachId:'${b.id}'})">＋ Cámara en ${esc(b.name)}</button></div>
+    </div>
   </article>`;
 }
 
@@ -854,8 +896,11 @@ function renderGeneral(){
   $("#oppTop").innerHTML=top.length?top.map(x=>`<div class="card attn warn"><div class="row">
     <div class="grow">🎯 <b>${esc(x.b.name)}</b> (${esc(x.b.zone)})${x.b.cam==="viva"?" emite en vivo":""}: Principal libre, <span class="potential">90 €/mes</span>.</div>
     <button class="btn small" onclick="openSell({beachId:'${x.b.id}',tier:'principal'})">Vender</button></div></div>`).join(""):"";
-  $("#zoneGrid").innerHTML = ZONES.map(z=>{
-    const bs=beaches.filter(b=>b.zone===z);if(!bs.length)return "";
+  $("#zoneGrid").innerHTML = ZONES.map((z,zi)=>{
+    const bs=beaches.filter(b=>b.zone===z);
+    if(!bs.length)return `<article class="card zone-card"><h3>${esc(z)}</h3>
+      <p class="sub">Zona nueva, sin playas todavía.</p>
+      <div class="actions"><button class="btn small" onclick="openBeachWizard({zoneIndex:${zi}})">＋ Playa en ${esc(z)}</button></div></article>`;
     const v=bs.filter(b=>b.cam==="viva").length,c=bs.filter(b=>b.cam==="caida").length;
     const pot=potential(bs), sold=money(bs), total=sold+pot, pct=total?Math.round(sold/total*100):0;
     const pack=zonePack(z);
@@ -878,8 +923,10 @@ function renderZones(){
   const match=b=>(!f||b.cam===f)&&(!z||b.zone===z)&&(!q||(b.name+" "+b.town+" "+b.zone+" "+b.id+" "+b.camId+" "+
     Object.values(b.sponsors).map(s=>s.biz).join(" ")+" "+
     camList(b).map(c=>(c.point||"")+" "+(c.principal?c.principal.biz:"")).join(" ")).toLowerCase().includes(q));
-  const html=ZONES.map(zone=>{
-    const bs=beaches.filter(b=>b.zone===zone&&match(b));if(!bs.length)return "";
+  const html=ZONES.map((zone,zi)=>{
+    const bs=beaches.filter(b=>b.zone===zone&&match(b));
+    const zoneEmpty=!beaches.some(b=>b.zone===zone);
+    if(!bs.length&&!(zoneEmpty&&!q&&!f&&(!z||z===zone)))return "";
     const pack=zonePack(zone), hotel=ZONE_SPONSORS[zone];
     const nCams=bs.reduce((t,b)=>t+camList(b).length,0);
     const nLive=bs.reduce((t,b)=>t+camList(b).filter(c=>(c.cam||b.cam)==="viva").length,0);
@@ -897,10 +944,13 @@ function renderZones(){
             ? `<b>${esc(hotel.biz)}</b> · ${esc(hotel.cat)}`
             : "Hueco libre para vender"}
             <small>Pack zona −20&nbsp;% · se ve en todo el tramo y en playas sin Principal propio</small></span>
-          <span class="zh-price">${pack.pack} €/mes</span>
+          <span class="zh-price">${pack.count?pack.pack+" €/mes":"—"}</span>
         </div>
       </div>
-      ${bs.map(beachBlock).join("")}
+      ${bs.length?bs.map(beachBlock).join("")
+        :`<div class="beach-block"><p class="sub">Sin playas todavía. Añade la primera:</p>
+          <div class="actions"><button class="btn small" onclick="openBeachWizard({zoneIndex:${zi}})">＋ Playa en ${esc(zone)}</button></div></div>`}
+      ${bs.length?`<div class="beach-block"><button class="btn small ghost" onclick="openBeachWizard({zoneIndex:${zi}})">＋ Playa en ${esc(zone)}</button></div>`:""}
     </article>`;
   }).join("");
   $("#zoneList").innerHTML=html||`<div class="card">Ninguna playa con ese filtro.</div>`;
@@ -908,7 +958,12 @@ function renderZones(){
 $("#q").addEventListener("input",renderZones);
 $("#fCam").addEventListener("change",renderZones);
 $("#fZone").addEventListener("change",renderZones);
-$("#fZone").innerHTML='<option value="">Todas las zonas</option>'+ZONES.map(z=>`<option>${esc(z)}</option>`).join("");
+function fillZoneFilters(){
+  const opts='<option value="">Todas las zonas</option>'+ZONES.map(z=>`<option>${esc(z)}</option>`).join("");
+  const keep=(el)=>{const v=el.value;el.innerHTML=opts;el.value=ZONES.includes(v)?v:"";};
+  keep($("#fZone"));keep($("#fSlotZone"));
+}
+fillZoneFilters();
 
 function setCam(id,st){const b=byId(id);if(!b)return;b.cam=st;saveDemo();b.since=st==="viva"?"en vivo":"marcada caída";renderAll();renderDetail(id);}
 function removeCam(id){
@@ -1150,16 +1205,57 @@ function renderSearchMisses(){
       ${local.map(row).join("")}</tbody></table>`
     :'<p class="sub">Aún nada registrado en este navegador: busca en vermar.live algo que no exista y aparecerá aquí.</p>';
 }
-function prefillBeach(term){openCam({newBeach:term.replace(/\b\w/g,c=>c.toUpperCase())});}
+function prefillBeach(term){openBeachWizard({name:term.replace(/\b\w/g,c=>c.toUpperCase())});}
 
-/* ============ ALTA CÁMARA: guiado playa -> punto -> directo ============ */
+/* ============ ALTA GUIADA: zona -> playa -> cámara, sin sub-playas ============ */
+function openZone(){
+  $("#zoneName").value="";$("#zoneMsg").textContent="";
+  $("#zoneOverlay").classList.add("on");
+  setTimeout(()=>$("#zoneName").focus(),50);
+}
+function closeZone(){$("#zoneOverlay").classList.remove("on");}
+function saveZone(thenBeach){
+  const name=$("#zoneName").value.trim();
+  if(!name){$("#zoneMsg").textContent="Pon el nombre de la zona.";$("#zoneName").focus();return;}
+  if(ZONES.some(z=>z.toLowerCase()===name.toLowerCase())){
+    $("#zoneMsg").textContent="Esa zona ya existe. Añade la playa dentro de ella.";return;}
+  ZONES.push(name);ZONE_BEACH_COUNT[name]=0;
+  saveDemo();fillZoneFilters();closeZone();renderAll();go("zonas");
+  if(thenBeach)openBeachWizard({zoneIndex:ZONES.length-1});
+}
+$("#zoneOverlay").addEventListener("click",e=>{if(e.target.id==="zoneOverlay")closeZone();});
+
+function openBeachWizard(opts){
+  opts=opts||{};
+  $("#beachZone").innerHTML=ZONES.map((z,i)=>`<option value="${i}">${esc(z)}</option>`).join("");
+  if(opts.zoneIndex!=null)$("#beachZone").value=String(opts.zoneIndex);
+  $("#beachName").value=opts.name||"";$("#beachMsg").textContent="";
+  $("#beachOverlay").classList.add("on");
+  setTimeout(()=>$("#beachName").focus(),50);
+}
+function closeBeachWizard(){$("#beachOverlay").classList.remove("on");}
+function saveBeachWizard(thenCam){
+  const zone=ZONES[Number($("#beachZone").value)], name=$("#beachName").value.trim();
+  if(!zone){$("#beachMsg").textContent="Elige una zona.";return;}
+  if(!name){$("#beachMsg").textContent="Pon el nombre de la playa.";$("#beachName").focus();return;}
+  if(beaches.some(b=>b.zone===zone&&b.name.toLowerCase()===name.toLowerCase())){
+    $("#beachMsg").textContent="Esa playa ya existe en "+zone+". Si es otro punto, añade una cámara en su ficha.";return;}
+  let id=bizSlug(name), n=2;
+  while(byId(id))id=bizSlug(name)+"-"+(n++);
+  const b={id,camId:"—",name,town:zone.split(" ·")[0],zone,
+    cam:"sin",since:"sin cámara todavía",sponsors:{},
+    cameras:[{id:"—",point:"",cam:"sin",since:"sin cámara todavía",principal:null}]};
+  beaches.push(b);ZONE_BEACH_COUNT[zone]=(ZONE_BEACH_COUNT[zone]||0)+1;
+  saveDemo();closeBeachWizard();renderAll();
+  if(thenCam)openCam({beachId:id});else openBeach(id);
+}
+$("#beachOverlay").addEventListener("click",e=>{if(e.target.id==="beachOverlay")closeBeachWizard();});
+
 function camStep(n){
   if(n===2){
-    const isNew=$("#camBeach").value==="__new";
-    if(isNew&&!$("#camNewName").value.trim()){$("#camMsg").textContent="Pon el nombre de la playa nueva.";$("#camNewName").focus();return;}
     if(!$("#camPoint").value.trim()){$("#camMsg").textContent="Pon el punto (ej. Frente a Bambú).";$("#camPoint").focus();return;}
-    const beach=isNew?$("#camNewName").value.trim():byId($("#camBeach").value).name;
-    $("#camContext").textContent=beach+" · "+$("#camPoint").value.trim();
+    const b=byId($("#camBeach").value);
+    $("#camContext").textContent=b.zone+" · "+b.name+" · "+$("#camPoint").value.trim();
   }
   $("#camPane1").classList.toggle("on",n===1);
   $("#camPane2").classList.toggle("on",n===2);
@@ -1168,12 +1264,8 @@ function camStep(n){
 }
 function openCam(opts){
   opts=opts||{};
-  $("#camBeach").innerHTML=beaches.map(b=>`<option value="${b.id}">${esc(b.name)} · ${esc(b.zone)}</option>`).join("")
-    +'<option value="__new">＋ Playa nueva…</option>';
-  $("#camNewZone").innerHTML=ZONES.map(z=>`<option>${esc(z)}</option>`).join("");
-  $("#camBeach").value=opts.newBeach?"__new":(opts.beachId||beaches[0].id);
-  $("#camNewName").value=opts.newBeach||"";
-  $("#camNewWrap").style.display=$("#camBeach").value==="__new"?"":"none";
+  $("#camBeach").innerHTML=beaches.map(b=>`<option value="${b.id}">${esc(b.zone)} · ${esc(b.name)}</option>`).join("");
+  $("#camBeach").value=opts.beachId||beaches[0].id;
   $("#camPoint").value="";$("#camStream").value="";$("#camMsg").textContent="";
   camStep(1);
   $("#camOverlay").classList.add("on");
@@ -1181,37 +1273,25 @@ function openCam(opts){
 }
 function closeCam(){$("#camOverlay").classList.remove("on");}
 $("#camOverlay").addEventListener("click",e=>{if(e.target.id==="camOverlay")closeCam();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCam();});
-$("#camBeach").addEventListener("change",()=>{
-  $("#camNewWrap").style.display=$("#camBeach").value==="__new"?"":"none";});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCam();closeZone();closeBeachWizard();}});
 function saveCamWizard(){
   const point=$("#camPoint").value.trim(), stream=$("#camStream").value.trim();
   const camState=stream?"viva":"instalacion", since=stream?"en vivo":"en instalación";
-  let b;
-  if($("#camBeach").value==="__new"){
-    const name=$("#camNewName").value.trim(), zone=$("#camNewZone").value;
-    const id=name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"playa";
-    b={id,camId:"CAM-"+id.slice(0,2).toUpperCase()+"-01",name,town:zone.split(" ·")[0],zone,
-       cam:camState,since,sponsors:{},
-       cameras:[{id:"CAM-"+id.slice(0,2).toUpperCase()+"-01",point,cam:camState,since,stream,principal:null}]};
-    beaches.unshift(b);
+  const b=byId($("#camBeach").value);if(!b)return;
+  if(b.cam==="sin"){
+    b.camId="CAM-"+b.id.slice(0,2).toUpperCase()+"-01";b.cam=camState;b.since=since;
+    b.cameras=[{id:b.camId,point,cam:camState,since,stream,principal:b.sponsors.principal||null}];
   }else{
-    b=byId($("#camBeach").value);if(!b)return;
-    if(b.cam==="sin"){
-      b.camId="CAM-"+b.id.slice(0,2).toUpperCase()+"-01";b.cam=camState;b.since=since;
-      b.cameras=[{id:b.camId,point,cam:camState,since,stream,principal:b.sponsors.principal||null}];
-    }else{
-      const n=camList(b).length+1;
-      b.cameras.push({id:b.camId.replace(/-\d+$/,"")+"-"+String(n).padStart(2,"0"),point,
-        cam:camState,since,stream,principal:null});
-    }
+    const n=camList(b).length+1;
+    b.cameras.push({id:b.camId.replace(/-\d+$/,"")+"-"+String(n).padStart(2,"0"),point,
+      cam:camState,since,stream,principal:null});
   }
   saveDemo();closeCam();renderAll();openBeach(b.id);
 }
 $("#qSlot").addEventListener("input",renderSlots);
 $("#fSlotStatus").addEventListener("change",renderSlots);
 $("#fSlotZone").addEventListener("change",renderSlots);
-$("#fSlotZone").innerHTML='<option value="">Todas las zonas</option>'+ZONES.map(z=>`<option>${esc(z)}</option>`).join("");
+fillZoneFilters();
 $("#resetDemoBtn").addEventListener("click",()=>{localStorage.removeItem(DEMO_KEY);location.reload();});
 
 
