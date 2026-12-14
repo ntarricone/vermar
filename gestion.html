@@ -113,6 +113,65 @@ nav button .cnt{display:inline-block;background:var(--red);color:#fff;border-rad
   nav button{flex:0 0 auto;padding:10px 18px;min-height:46px;font-size:14.5px}
   nav button .ic{display:inline;font-size:16px;margin-right:6px}
 }
+
+/* Desktop seamless + detalle/negocios/banners */
+.shell{max-width:1280px;margin:0 auto}
+.content{min-width:0}
+main{max-width:none}
+footer{max-width:none}
+.zone-grid{display:grid;gap:12px}
+.zone-card{margin:0}
+.zone-beaches{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13.5px;min-height:40px;color:var(--ink)}
+.chip:active{background:#e2f2f4}
+.zone-title{font-size:17px;margin:20px 0 10px}
+.beach-grid{display:grid;gap:12px}
+.beach-card{margin:0;cursor:pointer}
+.beach-card:hover{box-shadow:0 6px 22px rgba(13,43,51,.12)}
+.ids{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);margin:4px 0 0}
+.backlink{border:0;background:none;color:var(--brand2);font-weight:800;font-size:15px;padding:8px 0;min-height:44px}
+.detail-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.detail-grid{display:grid;gap:0}
+.cam-preview{border-radius:14px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(180deg,#8fd3e8 0%,#2e9db8 55%,#e8d9ae 56%,#f3e5bd 100%);text-shadow:0 1px 8px rgba(0,0,0,.35);margin:10px 0}
+.cam-preview.caida{background:linear-gradient(180deg,#9db4ba,#5d767e)}
+.cam-preview.sin{background:linear-gradient(180deg,#cfdde1,#a9bfc5)}
+.banner{position:relative;display:flex;align-items:center;gap:12px;border-radius:14px;padding:10px 12px;margin:10px 0;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.banner.main{min-height:76px}
+.banner.second{min-height:56px;opacity:.92}
+.banner-photo{flex:0 0 auto;width:64px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(180deg,#bfe6f2,#f3e5bd)}
+.banner.second .banner-photo{width:48px;height:38px;font-size:20px}
+.banner-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.banner-txt b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.banner-txt small{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.banner-cta{background:var(--brand);color:#fff;font-weight:800;border-radius:999px;padding:9px 16px;font-size:14px;white-space:nowrap}
+.banner.second .banner-cta{background:none;color:var(--brand2);padding:6px 4px}
+.banner-tag{position:absolute;top:-9px;right:12px;background:var(--brand2);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px}
+.banner.empty,.banner.blocked{border-style:dashed;box-shadow:none;color:var(--muted);font-size:14px;justify-content:space-between}
+.linklike{border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--brand2);text-decoration:underline;text-underline-offset:3px}
+.form-grid{display:grid;gap:0}
+nav .in{grid-template-columns:repeat(6,1fr)}
+nav button{font-size:11px}
+@media(min-width:760px){
+  .zone-grid{grid-template-columns:repeat(2,1fr)}
+  .beach-grid{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr 1fr 1.4fr;gap:12px}
+  .filters{grid-template-columns:1fr 220px 200px}
+  nav button{font-size:14.5px}
+}
+@media(min-width:1024px){
+  .shell{display:grid;grid-template-columns:216px 1fr;gap:8px;padding:0 16px;align-items:start}
+  nav{position:sticky;top:73px;border:0;background:none;backdrop-filter:none;padding:18px 0}
+  nav .in{display:flex;flex-direction:column;gap:4px}
+  nav button{text-align:left;padding:13px 16px;border-radius:14px;font-size:15.5px;min-height:52px}
+  nav button.on{background:#d9eef2}
+  main{padding:22px 8px 40px}
+  footer{padding:0 8px 40px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .beach-grid{grid-template-columns:repeat(2,1fr)}
+  .detail-grid{grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+  .detail-grid .card{margin:12px 0}.detail-grid .slots{grid-template-columns:1fr}
+}
+@media(min-width:1280px){.beach-grid{grid-template-columns:repeat(3,1fr)}.zone-grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -151,19 +210,22 @@ nav button .cnt{display:inline-block;background:var(--red);color:#fff;border-rad
   <button class="logout" id="logoutBtn">Salir</button>
 </div></header>
 
+<div class="shell">
 <nav aria-label="Secciones"><div class="in">
-  <button data-tab="hoy" class="on"><span class="ic">☀️</span>Hoy</button>
-  <button data-tab="camaras"><span class="ic">📷</span>Cámaras<span class="cnt" id="cntCam" style="display:none"></span></button>
+  <button data-tab="general" class="on"><span class="ic">☀️</span>General</button>
+  <button data-tab="zonas"><span class="ic">🗺️</span>Zonas</button>
+  <button data-tab="negocios"><span class="ic">🏖️</span>Negocios</button>
   <button data-tab="leads"><span class="ic">💬</span>Leads<span class="cnt" id="cntLeads" style="display:none"></span></button>
   <button data-tab="incidencias"><span class="ic">🛠️</span>Incidencias<span class="cnt" id="cntInc" style="display:none"></span></button>
   <button data-tab="dinero"><span class="ic">💶</span>Dinero</button>
 </div></nav>
 
+<div class="content">
 <main>
-<!-- HOY -->
-<section id="hoy" class="on">
+<!-- GENERAL -->
+<section id="general" class="on">
   <h1 class="hello" id="helloTxt">Hola, Nahuel</h1>
-  <p class="hello-sub" id="helloSub">Resumen de hoy en Vermar.</p>
+  <p class="hello-sub" id="helloSub">Pantallazo general de Vermar.</p>
   <div class="kpis">
     <div class="kpi"><div class="n" id="kCams">–</div><div class="l">cámaras en vivo</div></div>
     <div class="kpi" id="kDownBox"><div class="n" id="kDown">–</div><div class="l">cámaras caídas</div></div>
@@ -173,37 +235,67 @@ nav button .cnt{display:inline-block;background:var(--red);color:#fff;border-rad
   <h2 class="sec">Necesita tu atención</h2>
   <p class="sec-sub">Solo lo que requiere que hagas algo. Si está vacío, día tranquilo.</p>
   <div id="attnList"></div>
+  <h2 class="sec" style="margin-top:22px">Zonas de un vistazo</h2>
+  <p class="sec-sub">Toca una zona para ver sus playas, o una playa para abrir su ficha.</p>
+  <div class="zone-grid" id="zoneGrid"></div>
   <div class="rule">📲 Regla de negocio: el WhatsApp del visitante <b>siempre cae en Nahuel</b>,
   nunca directo al chiringuito. Tú derivas, queda registrado, y así demuestras reservas al renovar.</div>
 </section>
 
-<!-- CÁMARAS -->
-<section id="camaras">
-  <h2 class="sec">Playas y cámaras</h2>
-  <p class="sec-sub">Estado de cada cámara y quién patrocina cada playa:
-  Principal 90&nbsp;€, Secundario 50&nbsp;€ (otra categoría) o Exclusivo 130&nbsp;€ (nadie más en esa playa).</p>
+<!-- ZONAS / PLAYAS -->
+<section id="zonas">
+  <h2 class="sec">Playas y cámaras por zona</h2>
+  <p class="sec-sub">Cada playa tiene su ID y su cámara. Toca una para abrir su ficha completa:
+  estado, negocios asociados, banners e incidencias.</p>
   <div class="filters">
-    <input id="q" type="search" placeholder="Buscar playa o negocio…" aria-label="Buscar playa">
+    <input id="q" type="search" placeholder="Buscar playa, negocio o ID…" aria-label="Buscar playa">
+    <select id="fZone" aria-label="Zona"><option value="">Todas las zonas</option></select>
     <select id="fCam" aria-label="Estado de cámara">
       <option value="">Todas</option><option value="viva">🟢 En vivo</option>
       <option value="instalacion">🟡 En instalación</option><option value="caida">🔴 Caída</option>
       <option value="sin">⚪ Sin cámara</option>
     </select>
   </div>
-  <div id="beachList"></div>
+  <div id="zoneList"></div>
 
   <div class="card">
     <h3>➕ Dar de alta una cámara</h3>
     <p class="sub">Demo: se guarda solo en este navegador. En producción esto creará el directo
     en el servidor central y la playa pasará a «en vivo» en vermar.live.</p>
-    <label class="f" for="newBeach">Playa</label>
-    <input id="newBeach" placeholder="Ej.: La Herradura">
-    <label class="f" for="newTown">Municipio</label>
-    <input id="newTown" placeholder="Ej.: Almuñécar">
-    <label class="f" for="newStream">Enlace del directo de YouTube (opcional)</label>
-    <input id="newStream" placeholder="https://www.youtube.com/watch?v=…">
+    <div class="form-grid">
+      <div><label class="f" for="newBeach">Playa</label><input id="newBeach" placeholder="Ej.: La Herradura"></div>
+      <div><label class="f" for="newZone">Zona</label>
+        <select id="newZone"><option>Nerja</option><option selected>Almuñécar · La Herradura</option><option>Salobreña</option><option>Motril</option></select></div>
+      <div><label class="f" for="newStream">Enlace del directo de YouTube (opcional)</label>
+        <input id="newStream" placeholder="https://www.youtube.com/watch?v=…"></div>
+    </div>
     <div class="actions"><button class="btn small" id="addCamBtn">Dar de alta</button></div>
     <p class="sub" id="addCamMsg"></p>
+  </div>
+</section>
+
+<!-- DETALLE PLAYA -->
+<section id="detalle">
+  <button class="backlink" onclick="go('zonas')">← Volver a zonas</button>
+  <div id="detailBox"></div>
+</section>
+
+<!-- NEGOCIOS -->
+<section id="negocios">
+  <h2 class="sec">Negocios asociados</h2>
+  <p class="sec-sub">Quién paga qué, en qué playa y con qué banner. Principal 90&nbsp;€ ·
+  Secundario 50&nbsp;€ (otra categoría) · Exclusivo 130&nbsp;€ (nadie más en esa playa).</p>
+  <div class="filters">
+    <input id="qBiz" type="search" placeholder="Buscar negocio o playa…" aria-label="Buscar negocio">
+    <select id="fTier" aria-label="Nivel">
+      <option value="">Todos los niveles</option><option value="principal">Principal 90 €</option>
+      <option value="secundario">Secundario 50 €</option><option value="exclusivo">Exclusivo 130 €</option>
+    </select>
+  </div>
+  <div id="bizList"></div>
+  <div class="card">
+    <h3>Huecos libres para vender</h3>
+    <p class="sub" id="freeSlots"></p>
   </div>
 </section>
 
@@ -218,8 +310,8 @@ nav button .cnt{display:inline-block;background:var(--red);color:#fff;border-rad
 <!-- INCIDENCIAS -->
 <section id="incidencias">
   <h2 class="sec">Incidencias</h2>
-  <p class="sec-sub">Cámaras caídas o con problemas. En producción el servidor central avisará solo;
-  hoy son de ejemplo.</p>
+  <p class="sec-sub">Cámaras caídas o con problemas, con su playa e ID. En producción el servidor
+  central avisará solo; hoy son de ejemplo.</p>
   <div id="incList"></div>
 </section>
 
@@ -242,7 +334,6 @@ nav button .cnt{display:inline-block;background:var(--red);color:#fff;border-rad
       <p class="sub">Principal + bloquea al secundario. Nadie más en esa playa.
       Descuento frente a comprar los dos huecos (140&nbsp;€).</p></div>
   </div>
-
   <div class="card">
     <h3>📊 Métricas Nahuel <span class="badge bad">solo Nahuel</span></h3>
     <p class="sub">Privadas: no se enseñan a negocios ni afiliados. Datos de ejemplo;
@@ -262,14 +353,12 @@ nav button .cnt{display:inline-block;background:var(--red);color:#fff;border-rad
       <tr><td>Resto</td><td>3.320</td><td>217</td><td>15</td></tr>
     </tbody></table>
   </div>
-
   <div class="card">
     <h3>Afiliados por zona</h3>
     <p class="sub">30&nbsp;% recurrente solo sobre patrocinio cobrado. Sin afiliados reales todavía.</p>
     <table><thead><tr><th>Zona</th><th>Afiliado</th><th>Negocios</th><th>Comisión/mes</th></tr></thead>
     <tbody id="affBody"></tbody></table>
   </div>
-
   <div class="card">
     <h3>🔔 Alertas push</h3>
     <p class="sub">Ejemplo: 128 suscripciones · 14 enviadas · 61&nbsp;% clics · 2 bajas.
@@ -282,6 +371,8 @@ nav button .cnt{display:inline-block;background:var(--red);color:#fff;border-rad
 <footer>Panel admin de Vermar, solo Nahuel. Los negocios tienen su propio panel en negocio.html.
 Sin datos reales de clientes: todo lo que ves es DEMO con datos de ejemplo hasta conectar
 el servidor central de cámaras, la base de datos y la analítica.</footer>
+</div>
+</div>
 </div>
 
 <script>
@@ -299,31 +390,32 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 
 /* ---------- Datos de ejemplo (ficticios) ---------- */
 const TIERS = {principal:{label:"Principal",price:90},secundario:{label:"Secundario",price:50},exclusivo:{label:"Exclusivo",price:130}};
+const ZONES = ["Nerja","Almuñécar · La Herradura","Salobreña","Motril"];
 let beaches = [
- {name:"La Herradura",town:"Almuñécar",cam:"instalacion",since:"llega la cámara el martes",
-  sponsors:{principal:{biz:"Detako Gastrobar (ejemplo)",cat:"Chiringuito"}}},
- {name:"San Cristóbal",town:"Almuñécar",cam:"viva",since:"en vivo desde ayer",sponsors:{}},
- {name:"Velilla",town:"Almuñécar",cam:"viva",since:"en vivo",
-  sponsors:{secundario:{biz:"Escuela de SUP (ejemplo)",cat:"Deporte"}}},
- {name:"Cantarriján",town:"Almuñécar",cam:"caida",since:"sin señal desde las 09:12",sponsors:{}},
- {name:"Salobreña",town:"Salobreña",cam:"instalacion",since:"acuerdo firmado, falta montar",
-  sponsors:{exclusivo:{biz:"Restaurante (ejemplo)",cat:"Restaurante"}}},
- {name:"Playa Granada",town:"Motril",cam:"viva",since:"en vivo",
-  sponsors:{principal:{biz:"Beach club (ejemplo)",cat:"Beach club"}}},
- {name:"Burriana",town:"Nerja",cam:"viva",since:"en vivo",sponsors:{}},
- {name:"Carchuna",town:"Motril",cam:"caida",since:"imagen borrosa, posible sal en la lente",
-  sponsors:{principal:{biz:"Chiringuito (ejemplo)",cat:"Chiringuito"}}},
- {name:"El Playazo",town:"Nerja",cam:"sin",since:"sin cámara todavía",sponsors:{}}
+ {id:"la-herradura",camId:"CAM-LH-01",name:"La Herradura",town:"Almuñécar",zone:"Almuñécar · La Herradura",cam:"instalacion",since:"llega la cámara el martes",
+  sponsors:{principal:{biz:"Detako Gastrobar (ejemplo)",cat:"Chiringuito",pay:"al día (ejemplo)"}}},
+ {id:"san-cristobal",camId:"CAM-SC-01",name:"San Cristóbal",town:"Almuñécar",zone:"Almuñécar · La Herradura",cam:"viva",since:"en vivo desde ayer",sponsors:{}},
+ {id:"velilla",camId:"CAM-VE-01",name:"Velilla",town:"Almuñécar",zone:"Almuñécar · La Herradura",cam:"viva",since:"en vivo",
+  sponsors:{secundario:{biz:"Escuela de SUP (ejemplo)",cat:"Deporte",pay:"al día (ejemplo)"}}},
+ {id:"cantarrijan",camId:"CAM-CA-01",name:"Cantarriján",town:"Almuñécar",zone:"Almuñécar · La Herradura",cam:"caida",since:"sin señal desde las 09:12",sponsors:{}},
+ {id:"salobrena",camId:"CAM-SA-01",name:"Salobreña",town:"Salobreña",zone:"Salobreña",cam:"instalacion",since:"acuerdo firmado, falta montar",
+  sponsors:{exclusivo:{biz:"Restaurante (ejemplo)",cat:"Restaurante",pay:"al día (ejemplo)"}}},
+ {id:"playa-granada",camId:"CAM-PG-01",name:"Playa Granada",town:"Motril",zone:"Motril",cam:"viva",since:"en vivo",
+  sponsors:{principal:{biz:"Beach club (ejemplo)",cat:"Beach club",pay:"al día (ejemplo)"}}},
+ {id:"burriana",camId:"CAM-BU-01",name:"Burriana",town:"Nerja",zone:"Nerja",cam:"viva",since:"en vivo",sponsors:{}},
+ {id:"carchuna",camId:"CAM-CR-01",name:"Carchuna",town:"Motril",zone:"Motril",cam:"caida",since:"imagen borrosa, posible sal en la lente",
+  sponsors:{principal:{biz:"Chiringuito (ejemplo)",cat:"Chiringuito",pay:"pendiente (ejemplo)"}}},
+ {id:"el-playazo",camId:"—",name:"El Playazo",town:"Nerja",zone:"Nerja",cam:"sin",since:"sin cámara todavía",sponsors:{}}
 ];
 let leads = [
- {id:1,beach:"La Herradura",biz:"Detako Gastrobar (ejemplo)",msg:"Mesa para 4 hoy a las 14:00",when:"hace 12 min",done:false},
- {id:2,beach:"Velilla",biz:"Escuela de SUP (ejemplo)",msg:"¿Hay clase mañana por la mañana?",when:"hace 40 min",done:false},
- {id:3,beach:"Playa Granada",biz:"Beach club (ejemplo)",msg:"Reserva sábado, 6 personas",when:"ayer",done:true}
+ {id:1,beachId:"la-herradura",beach:"La Herradura",biz:"Detako Gastrobar (ejemplo)",msg:"Mesa para 4 hoy a las 14:00",when:"hace 12 min",done:false},
+ {id:2,beachId:"velilla",beach:"Velilla",biz:"Escuela de SUP (ejemplo)",msg:"¿Hay clase mañana por la mañana?",when:"hace 40 min",done:false},
+ {id:3,beachId:"playa-granada",beach:"Playa Granada",biz:"Beach club (ejemplo)",msg:"Reserva sábado, 6 personas",when:"ayer",done:true}
 ];
 let incidents = [
- {id:1,beach:"Cantarriján",what:"Sin señal desde las 09:12. Revisar wifi y enchufe del chiringuito.",prio:"alta",done:false},
- {id:2,beach:"Carchuna",what:"Imagen borrosa: posible sal en la lente, limpiar en la próxima visita.",prio:"media",done:false},
- {id:3,beach:"San Cristóbal",what:"Reinicio automático OK, volvió sola.",prio:"baja",done:true}
+ {id:1,beachId:"cantarrijan",beach:"Cantarriján",what:"Sin señal desde las 09:12. Revisar wifi y enchufe del chiringuito.",prio:"alta",done:false},
+ {id:2,beachId:"carchuna",beach:"Carchuna",what:"Imagen borrosa: posible sal en la lente, limpiar en la próxima visita.",prio:"media",done:false},
+ {id:3,beachId:"san-cristobal",beach:"San Cristóbal",what:"Reinicio automático OK, volvió sola.",prio:"baja",done:true}
 ];
 const AFFILIATES = [
  ["La Herradura","Afiliada ejemplo A","2","54 €"],["Almuñécar","— libre —","0","0 €"],
@@ -335,16 +427,19 @@ const CAM = {
  caida:{dot:"off",badge:'<span class="badge bad">🔴 Caída</span>'},
  sin:{dot:"",badge:'<span class="badge grey">⚪ Sin cámara</span>'}
 };
+const byId = id => beaches.find(b=>b.id===id);
 
-/* ---------- Render ---------- */
-function money(){let t=0;for(const b of beaches)for(const k in b.sponsors)t+=TIERS[k].price;return t;}
+/* ---------- Navegación ---------- */
 function go(tab){
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab||(tab==="detalle"&&b.dataset.tab==="zonas")));
   document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id===tab));
   window.scrollTo({top:0});
 }
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{location.hash=b.dataset.tab;go(b.dataset.tab);}));
+function openBeach(id){location.hash="playa/"+id;renderDetail(id);go("detalle");}
 
+/* ---------- Piezas compartidas ---------- */
+function money(list){let t=0;for(const b of (list||beaches))for(const k in b.sponsors)t+=TIERS[k].price;return t;}
 function slotHtml(b,key){
   const s=b.sponsors[key], t=TIERS[key];
   if(b.sponsors.exclusivo && key!=="exclusivo")
@@ -353,88 +448,206 @@ function slotHtml(b,key){
     ? `<div class="slot filled"><span class="tier">${t.label}</span><span class="who2">${esc(s.biz)} · ${esc(s.cat)}</span><span class="price">${t.price} €</span></div>`
     : `<div class="slot"><span class="tier">${t.label}</span><span class="who2">Hueco libre para vender</span><span class="price">${t.price} €</span></div>`;
 }
-function renderBeaches(){
-  const q=$("#q").value.toLowerCase(), f=$("#fCam").value;
-  const rows=beaches.filter(b=>(!f||b.cam===f)&&(!q||(b.name+" "+b.town+" "+Object.values(b.sponsors).map(s=>s.biz).join(" ")).toLowerCase().includes(q)));
-  $("#beachList").innerHTML = rows.length ? rows.map(b=>{
-    const i=beaches.indexOf(b);
-    return `<article class="card">
-      <div class="beach-head"><h3><span class="dot ${CAM[b.cam].dot}"></span>${esc(b.name)}</h3>${CAM[b.cam].badge}</div>
-      <p class="sub">${esc(b.town)} · ${esc(b.since)}</p>
-      <div class="slots">${slotHtml(b,"principal")}${slotHtml(b,"secundario")}${slotHtml(b,"exclusivo")}</div>
-      <div class="actions">
-        ${b.cam!=="viva"?`<button class="btn small ghost" onclick="setCam(${i},'viva')">Marcar en vivo</button>`:""}
-        ${b.cam==="viva"?`<button class="btn small ghost" onclick="setCam(${i},'caida')">Marcar caída</button>`:""}
-        <button class="btn small danger-ghost" onclick="removeCam(${i})">Dar de baja</button>
-      </div></article>`;
-  }).join("") : `<div class="card">Ninguna playa con ese filtro.</div>`;
+function bannerHtml(b,key){
+  const s=b.sponsors[key], t=TIERS[key];
+  if(b.sponsors.exclusivo && key!=="exclusivo")
+    return `<div class="banner blocked"><span>Banner ${t.label.toLowerCase()} bloqueado por el exclusivo</span></div>`;
+  if(!s)
+    return `<div class="banner empty"><span>Banner ${t.label.toLowerCase()} libre · ${t.price} €/mes</span><button class="btn small ghost" onclick="go('negocios')">Vender hueco</button></div>`;
+  const main = key!=="secundario";
+  return `<div class="banner ${main?"main":"second"}">
+    <div class="banner-photo" aria-hidden="true">🏖️</div>
+    <div class="banner-txt"><b>${esc(s.biz)}</b><small>${esc(s.cat)} · ${esc(b.name)} · abierto ahora (ejemplo)</small></div>
+    <span class="banner-cta">${main?"Reservar":"Ver ›"}</span>
+    <span class="banner-tag">${t.label} · ${t.price} €</span>
+  </div>`;
 }
-function setCam(i,st){beaches[i].cam=st;beaches[i].since=st==="viva"?"en vivo (demo)":"marcada caída (demo)";renderAll();}
-function removeCam(i){
-  if(!confirm("¿Dar de baja la cámara de "+beaches[i].name+"? (demo, solo en este navegador)"))return;
-  beaches.splice(i,1);renderAll();
+function beachCard(b){
+  return `<article class="card beach-card" onclick="openBeach('${b.id}')" tabindex="0" role="button" aria-label="Abrir ficha de ${esc(b.name)}">
+    <div class="beach-head"><h3><span class="dot ${CAM[b.cam].dot}"></span>${esc(b.name)}</h3>${CAM[b.cam].badge}</div>
+    <p class="sub">${esc(b.town)} · ${esc(b.since)}</p>
+    <p class="ids">playa/${esc(b.id)} · ${esc(b.camId)}</p>
+    <div class="slots">${slotHtml(b,"principal")}${slotHtml(b,"secundario")}</div>
+  </article>`;
 }
-$("#addCamBtn").addEventListener("click",()=>{
-  const name=$("#newBeach").value.trim(), town=$("#newTown").value.trim()||"—", url=$("#newStream").value.trim();
-  if(!name){$("#addCamMsg").textContent="Pon al menos el nombre de la playa.";return;}
-  beaches.unshift({name,town,cam:url?"viva":"instalacion",
-    since:url?"en vivo (demo): "+url:"en instalación (demo)",sponsors:{}});
-  $("#newBeach").value=$("#newTown").value=$("#newStream").value="";
-  $("#addCamMsg").textContent="✓ "+name+" dada de alta en la demo.";
-  renderAll();
-});
-$("#q").addEventListener("input",renderBeaches);
-$("#fCam").addEventListener("change",renderBeaches);
 
-function renderLeads(){
-  $("#leadList").innerHTML=leads.map(l=>`<article class="card">
-    <h3>${esc(l.beach)} → ${esc(l.biz)}</h3>
-    <p class="sub">“${esc(l.msg)}” · ${esc(l.when)} · entró por tu WhatsApp</p>
-    <span class="badge ${l.done?"ok":"warnb"}">${l.done?"✓ Derivado y registrado":"⏳ Por derivar"}</span>
-    ${!l.done?`<div class="actions"><button class="btn small" onclick="derive(${l.id})">Derivar al chiringuito</button></div>`:""}
-  </article>`).join("");
-}
-function derive(id){const l=leads.find(x=>x.id===id);if(l)l.done=true;renderAll();}
-
-function renderInc(){
-  $("#incList").innerHTML=incidents.map(i=>`<article class="card">
-    <h3>${esc(i.beach)}</h3><p class="sub">${esc(i.what)}</p>
-    <span class="badge ${i.prio==="alta"?"bad":i.prio==="media"?"warnb":"grey"}">Prioridad ${i.prio}</span>
-    <span class="badge ${i.done?"ok":"info"}">${i.done?"Resuelta":"Abierta"}</span>
-    ${!i.done?`<div class="actions"><button class="btn small ghost" onclick="resolveInc(${i.id})">Marcar resuelta</button></div>`:""}
-  </article>`).join("");
-}
-function resolveInc(id){const i=incidents.find(x=>x.id===id);if(i)i.done=true;renderAll();}
-
-function renderHoy(){
+/* ---------- General ---------- */
+function renderGeneral(){
   const viva=beaches.filter(b=>b.cam==="viva").length;
   const caidas=beaches.filter(b=>b.cam==="caida");
-  const pend=leads.filter(l=>!l.done);
-  const inc=incidents.filter(i=>!i.done);
-  $("#kCams").textContent=viva;
-  $("#kDown").textContent=caidas.length;
+  const pend=leads.filter(l=>!l.done), inc=incidents.filter(i=>!i.done);
+  $("#kCams").textContent=viva;$("#kDown").textContent=caidas.length;
   $("#kDownBox").classList.toggle("alert",caidas.length>0);
   $("#kLeads").textContent=pend.length;
   $("#kMoney").textContent=money()+" €";$("#kMoney2").textContent=money()+" €";
   const setCnt=(id,n)=>{const e=$(id);e.textContent=n;e.style.display=n?"inline-block":"none";};
-  setCnt("#cntCam",caidas.length);setCnt("#cntLeads",pend.length);setCnt("#cntInc",inc.length);
+  setCnt("#cntLeads",pend.length);setCnt("#cntInc",inc.length);
   const h=new Date().getHours();
   $("#helloTxt").textContent=(h<13?"Buenos días":h<21?"Buenas tardes":"Buenas noches")+", Nahuel";
   $("#helloSub").textContent = caidas.length||pend.length
     ? `Resumen de hoy: ${viva} cámaras en vivo, ${caidas.length} caída${caidas.length===1?"":"s"} y ${pend.length} lead${pend.length===1?"":"s"} por derivar.`
     : `Resumen de hoy: ${viva} cámaras en vivo y nada pendiente. Día tranquilo.`;
   const items=[
-    ...caidas.map(b=>({cls:"",txt:`🔴 <b>${esc(b.name)}</b> está caída — ${esc(b.since)}.`,tab:"incidencias",btn:"Ver incidencia"})),
-    ...pend.map(l=>({cls:"warn",txt:`💬 Lead en <b>${esc(l.beach)}</b> por derivar a ${esc(l.biz)} (${esc(l.when)}).`,tab:"leads",btn:"Derivar"})),
+    ...caidas.map(b=>({cls:"",txt:`🔴 <b>${esc(b.name)}</b> (${esc(b.camId)}) está caída — ${esc(b.since)}.`,act:`openBeach('${b.id}')`,btn:"Abrir ficha"})),
+    ...pend.map(l=>({cls:"warn",txt:`💬 Lead en <b>${esc(l.beach)}</b> por derivar a ${esc(l.biz)} (${esc(l.when)}).`,act:"go('leads')",btn:"Derivar"})),
     ...beaches.filter(b=>b.cam==="viva"&&!Object.keys(b.sponsors).length)
-      .map(b=>({cls:"warn",txt:`💶 <b>${esc(b.name)}</b> emite en vivo sin patrocinador: hueco Principal de 90 € libre.`,tab:"camaras",btn:"Ver playa"}))
+      .map(b=>({cls:"warn",txt:`💶 <b>${esc(b.name)}</b> emite en vivo sin patrocinador: hueco Principal de 90 € libre.`,act:`openBeach('${b.id}')`,btn:"Ver playa"}))
   ];
   $("#attnList").innerHTML = items.length ? items.map(a=>`<div class="card attn ${a.cls}"><div class="row">
       <div class="grow">${a.txt}</div>
-      <button class="btn small ghost" onclick="go('${a.tab}')">${a.btn}</button></div></div>`).join("")
+      <button class="btn small ghost" onclick="${a.act}">${a.btn}</button></div></div>`).join("")
     : `<div class="card">✅ Nada pendiente. Cámaras en vivo y leads derivados.</div>`;
+  $("#zoneGrid").innerHTML = ZONES.map(z=>{
+    const bs=beaches.filter(b=>b.zone===z);if(!bs.length)return "";
+    const v=bs.filter(b=>b.cam==="viva").length,c=bs.filter(b=>b.cam==="caida").length;
+    return `<article class="card zone-card">
+      <h3>${esc(z)}</h3>
+      <p class="sub">${v} en vivo${c?` · <b style="color:var(--red)">${c} caída${c===1?"":"s"}</b>`:""} · ${money(bs)} €/mes ejemplo</p>
+      <div class="zone-beaches">${bs.map(b=>`<button class="chip" onclick="openBeach('${b.id}')"><span class="dot ${CAM[b.cam].dot}"></span>${esc(b.name)}</button>`).join("")}</div>
+    </article>`;
+  }).join("");
 }
-function renderAll(){renderHoy();renderBeaches();renderLeads();renderInc();}
+
+/* ---------- Zonas ---------- */
+function renderZones(){
+  const q=$("#q").value.toLowerCase(), f=$("#fCam").value, z=$("#fZone").value;
+  const match=b=>(!f||b.cam===f)&&(!z||b.zone===z)&&(!q||(b.name+" "+b.town+" "+b.id+" "+b.camId+" "+Object.values(b.sponsors).map(s=>s.biz).join(" ")).toLowerCase().includes(q));
+  const html=ZONES.map(zone=>{
+    const bs=beaches.filter(b=>b.zone===zone&&match(b));if(!bs.length)return "";
+    return `<h3 class="zone-title">${esc(zone)} <span class="sub">· ${bs.filter(b=>b.cam==="viva").length} en vivo · ${money(bs)} €/mes ejemplo</span></h3>
+      <div class="beach-grid">${bs.map(beachCard).join("")}</div>`;
+  }).join("");
+  $("#zoneList").innerHTML=html||`<div class="card">Ninguna playa con ese filtro.</div>`;
+}
+$("#q").addEventListener("input",renderZones);
+$("#fCam").addEventListener("change",renderZones);
+$("#fZone").addEventListener("change",renderZones);
+$("#fZone").innerHTML='<option value="">Todas las zonas</option>'+ZONES.map(z=>`<option>${esc(z)}</option>`).join("");
+
+function setCam(id,st){const b=byId(id);if(!b)return;b.cam=st;b.since=st==="viva"?"en vivo (demo)":"marcada caída (demo)";renderAll();renderDetail(id);}
+function removeCam(id){
+  const b=byId(id);if(!b)return;
+  if(!confirm("¿Dar de baja la cámara de "+b.name+"? (demo, solo en este navegador)"))return;
+  beaches=beaches.filter(x=>x.id!==id);renderAll();go("zonas");
+}
+$("#addCamBtn").addEventListener("click",()=>{
+  const name=$("#newBeach").value.trim(), zone=$("#newZone").value, url=$("#newStream").value.trim();
+  if(!name){$("#addCamMsg").textContent="Pon al menos el nombre de la playa.";return;}
+  const id=name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"playa";
+  beaches.unshift({id,camId:"CAM-"+id.slice(0,2).toUpperCase()+"-"+String(beaches.length+1).padStart(2,"0"),
+    name,town:zone.split(" ·")[0],zone,cam:url?"viva":"instalacion",
+    since:url?"en vivo (demo): "+url:"en instalación (demo)",sponsors:{}});
+  $("#newBeach").value=$("#newStream").value="";
+  $("#addCamMsg").textContent="✓ "+name+" dada de alta en la demo con ID playa/"+id+".";
+  renderAll();
+});
+
+/* ---------- Detalle por ID ---------- */
+function renderDetail(id){
+  const b=byId(id);if(!b){$("#detailBox").innerHTML=`<div class="card">Playa no encontrada: ${esc(id)}</div>`;return;}
+  const inc=incidents.filter(i=>i.beachId===id), ld=leads.filter(l=>l.beachId===id);
+  const biz=Object.entries(b.sponsors);
+  $("#detailBox").innerHTML=`
+  <div class="detail-head">
+    <div><h1 class="hello"><span class="dot ${CAM[b.cam].dot}"></span>${esc(b.name)}</h1>
+    <p class="hello-sub">${esc(b.zone)} · ${esc(b.since)}</p>
+    <p class="ids">ID playa: playa/${esc(b.id)} · ID cámara: ${esc(b.camId)} · vermar.live/playa/${esc(b.id)}</p></div>
+    <div>${CAM[b.cam].badge}</div>
+  </div>
+  <div class="detail-grid">
+    <div>
+      <div class="card">
+        <h3>📷 Cámara</h3>
+        <div class="cam-preview ${b.cam}">${b.cam==="viva"?"🔴 EN VIVO (simulado)":b.cam==="caida"?"🔴 Sin señal":b.cam==="instalacion"?"🟡 En instalación":"⚪ Sin cámara"}</div>
+        <p class="sub">En producción aquí se verá el directo real y su estado lo marcará el servidor central.</p>
+        <div class="actions">
+          ${b.cam!=="viva"?`<button class="btn small ghost" onclick="setCam('${b.id}','viva')">Marcar en vivo</button>`:""}
+          ${b.cam==="viva"?`<button class="btn small ghost" onclick="setCam('${b.id}','caida')">Marcar caída</button>`:""}
+          <button class="btn small danger-ghost" onclick="removeCam('${b.id}')">Dar de baja cámara</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Banners en la página de la playa</h3>
+        <p class="sub">Así se ven bajo la cámara: principal protagonista y secundario discreto,
+        apaisados y sin competir con el vídeo. La foto la sube el negocio en su panel y tú la revisas.</p>
+        ${bannerHtml(b,"principal")}${bannerHtml(b,"secundario")}${b.sponsors.exclusivo?bannerHtml(b,"exclusivo"):""}
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Negocios asociados</h3>
+        ${biz.length?biz.map(([k,s])=>`<div class="slot filled"><span class="tier">${TIERS[k].label}</span>
+          <span class="who2"><b>${esc(s.biz)}</b><br>${esc(s.cat)} · pago ${esc(s.pay||"—")}</span>
+          <span class="price">${TIERS[k].price} €/mes</span></div>`).join("")
+          :`<p class="sub">Ningún negocio todavía. Hueco Principal de 90 € libre.</p>`}
+        <div class="slots">${slotHtml(b,"principal")}${slotHtml(b,"secundario")}${slotHtml(b,"exclusivo")}</div>
+      </div>
+      <div class="card">
+        <h3>Incidencias de esta playa</h3>
+        ${inc.length?inc.map(i=>`<p class="sub">${i.done?"✅":"🛠️"} ${esc(i.what)}
+          <span class="badge ${i.done?"ok":"warnb"}">${i.done?"Resuelta":"Abierta"}</span></p>`).join("")
+          :`<p class="sub">Sin incidencias.</p>`}
+      </div>
+      <div class="card">
+        <h3>Leads de esta playa</h3>
+        ${ld.length?ld.map(l=>`<p class="sub">💬 “${esc(l.msg)}” → ${esc(l.biz)} · ${esc(l.when)}
+          <span class="badge ${l.done?"ok":"warnb"}">${l.done?"Derivado":"Por derivar"}</span></p>`).join("")
+          :`<p class="sub">Sin leads todavía.</p>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- Negocios ---------- */
+function renderBiz(){
+  const q=$("#qBiz").value.toLowerCase(), f=$("#fTier").value;
+  const rows=[];
+  for(const b of beaches)for(const k in b.sponsors){
+    const s=b.sponsors[k];
+    if(f&&k!==f)continue;
+    if(q&&!(s.biz+" "+s.cat+" "+b.name).toLowerCase().includes(q))continue;
+    rows.push({b,k,s});
+  }
+  $("#bizList").innerHTML=rows.length?`<div class="beach-grid">${rows.map(({b,k,s})=>`
+    <article class="card">
+      <div class="beach-head"><h3>${esc(s.biz)}</h3><span class="badge ${k==="exclusivo"?"warnb":k==="principal"?"info":"grey"}">${TIERS[k].label} · ${TIERS[k].price} €/mes</span></div>
+      <p class="sub">${esc(s.cat)} · <button class="linklike" onclick="openBeach('${b.id}')">${esc(b.name)}</button>
+      (${esc(b.zone)}) · pago ${esc(s.pay||"—")}</p>
+      ${bannerHtml(b,k)}
+    </article>`).join("")}</div>`
+    :`<div class="card">Ningún negocio con ese filtro.</div>`;
+  const free=[];
+  for(const b of beaches){
+    if(b.sponsors.exclusivo)continue;
+    if(!b.sponsors.principal)free.push(`${b.name}: Principal 90 €`);
+    if(!b.sponsors.secundario)free.push(`${b.name}: Secundario 50 €`);
+  }
+  $("#freeSlots").textContent=free.length?free.join(" · ")+".":"Todos los huecos vendidos (ejemplo).";
+}
+$("#qBiz").addEventListener("input",renderBiz);
+$("#fTier").addEventListener("change",renderBiz);
+
+/* ---------- Leads e incidencias ---------- */
+function renderLeads(){
+  $("#leadList").innerHTML=leads.map(l=>`<article class="card">
+    <h3><button class="linklike" onclick="openBeach('${l.beachId}')">${esc(l.beach)}</button> → ${esc(l.biz)}</h3>
+    <p class="sub">“${esc(l.msg)}” · ${esc(l.when)} · entró por tu WhatsApp</p>
+    <span class="badge ${l.done?"ok":"warnb"}">${l.done?"✓ Derivado y registrado":"⏳ Por derivar"}</span>
+    ${!l.done?`<div class="actions"><button class="btn small" onclick="derive(${l.id})">Derivar al chiringuito</button></div>`:""}
+  </article>`).join("");
+}
+function derive(id){const l=leads.find(x=>x.id===id);if(l)l.done=true;renderAll();}
+function renderInc(){
+  $("#incList").innerHTML=incidents.map(i=>{const b=byId(i.beachId);return `<article class="card">
+    <h3><button class="linklike" onclick="openBeach('${i.beachId}')">${esc(i.beach)}</button>
+    <span class="sub">· ${b?esc(b.camId):""}</span></h3><p class="sub">${esc(i.what)}</p>
+    <span class="badge ${i.prio==="alta"?"bad":i.prio==="media"?"warnb":"grey"}">Prioridad ${i.prio}</span>
+    <span class="badge ${i.done?"ok":"info"}">${i.done?"Resuelta":"Abierta"}</span>
+    ${!i.done?`<div class="actions"><button class="btn small ghost" onclick="resolveInc(${i.id})">Marcar resuelta</button></div>`:""}
+  </article>`;}).join("");
+}
+function resolveInc(id){const i=incidents.find(x=>x.id===id);if(i)i.done=true;renderAll();}
+function renderAll(){renderGeneral();renderZones();renderBiz();renderLeads();renderInc();}
 $("#affBody").innerHTML=AFFILIATES.map(a=>`<tr>${a.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
 
 /* ---------- Acceso con Google ---------- */
@@ -443,7 +656,8 @@ function showPanel(who){
   $("#whoBox").innerHTML=who;
   renderAll();
   const h=location.hash.replace("#","");
-  if(h&&document.getElementById(h))go(h);
+  if(h.startsWith("playa/"))openBeach(h.slice(6));
+  else if(h&&document.getElementById(h))go(h);
 }
 function gateError(msg){const e=$("#gateError");e.textContent=msg;e.style.display="block";}
 function decodeJwt(t){
