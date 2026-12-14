@@ -610,11 +610,13 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   for (const txt of ["Pantallazo por zona","Pack zona Principal","Huecos y oportunidades",
     "potencial libre","Búsquedas sin resultado","vermar-search-misses",
     "vermar-admin-demo-v1","Restablecer datos demo",
-    // Un solo camino para vender: botón principal + hoja única precargada.
-    "Vender / dar de alta negocio","openSell","saveSell","slotSummaryHtml","sellOverlay",
+    // Alta de negocio separada de vender: contacto primero, hueco después.
+    "Dar de alta negocio","openBiz","saveBiz","bizOverlay","Solo datos de contacto",
+    "Sin compra todavía","assignmentsFor","ensureBusinesses","openBizFromSell",
+    "Vender hueco","openSell","saveSell","slotSummaryHtml","sellOverlay",
     "Vender este hueco","playa, cámara y nivel",
-    // Altas guiadas: pocos campos primero, resto opcional después.
-    "Paso 1 de 2 · lo mínimo","Solo esto para vender","Añadir banner / pago",
+    // Venta guiada: hueco primero, banner/pago opcional después.
+    "Paso 1 de 2 · hueco","El negocio ya está dado de alta","Añadir banner / pago",
     "sellStep","openCam","camStep","saveCamWizard","Añadir cámara","Sin directo queda",
     "servidor/schema.sql","BASE-DE-DATOS.md"])
     assert.ok(gest.includes(txt), "gestion incluye " + txt);
@@ -633,7 +635,9 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
     assert.ok(gest.includes(txt), "gestion zonas jerarquía incluye " + txt);
   assert.ok(!gest.includes("beachCard"), "gestion zonas sin tarjetas estrechas beachCard");
   // Sin formularios duplicados ni textos técnicos en la vista principal.
-  for (const txt of ["slotEditHtml","saveSlot","createBiz","nbName","banner_foto_url","Alta de negocio</h3>","addCamBtn","newCamPoint"])
+  for (const txt of ["slotEditHtml","saveSlot","createBiz","nbName","banner_foto_url","Alta de negocio</h3>","addCamBtn","newCamPoint",
+    // Alta y venta ya no van mezcladas en un solo formulario.
+    "Vender / dar de alta negocio","sellName","sellPhone","sellCat","sellEmail"])
     assert.ok(!gest.includes(txt), "gestion sin duplicado/técnico " + txt);
 
   console.log("vermar tests OK");
