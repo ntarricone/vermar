@@ -15,14 +15,15 @@ assert.ok(html.includes("sin directo falso"));
 assert.ok(html.includes("gnpt-solutions.onrender.com"));
 assert.ok(html.includes("wa.me"));
 const pat = fs.readFileSync("patrocinio.html", "utf8");
-// P0 venta: un solo producto público 90, primer mes gratis, exclusividad +40.
-for (const txt of ["Tu negocio bajo la cámara de tu playa", "90", "Primer mes gratis",
-  "sin permanencia", "Exclusividad total: +40", "¿Hotel o varias playas? Hablamos",
-  "Your business below your beach camera", "First month free",
-  "Ihr Geschäft unter der Kamera Ihres Strandes", "Erster Monat gratis",
+// Venta: lanzamiento 50 (normal 90), primer mes gratis, upsells visibles.
+for (const txt of ["Tu negocio bajo la cámara de tu playa", "Oferta de lanzamiento", "<s>90</s> 50", "Primer mes gratis",
+  "sin permanencia", "no pagas hasta que esté en directo", "También puedes sumar", "Segundo espacio en tu playa",
+  "Exclusividad total", "+40 €/mes", "-20 % por playa",
+  "Your business below your beach camera", "Launch offer", "First month free", "You can also add",
+  "Ihr Geschäft unter der Kamera Ihres Strandes", "Einführungsangebot", "Erster Monat gratis", "Sie können auch hinzufügen",
   "Sin logo sobre la cámara", "botón de reservas por WhatsApp", "Así te ven"])
   assert.ok(pat.includes(txt), "patrocinio incluye " + txt);
-for (const txt of ["Secundario", "Pack zona", "zonePacks", "afiliados.html", '"250"', '"500"', "desde 50", "Elige tu nivel"])
+for (const txt of ["Pack zona", "zonePacks", "afiliados.html", '"250"', '"500"', "desde 50", "Elige tu nivel"])
   assert.ok(!pat.includes(txt), "patrocinio público sin " + txt);
 assert.ok(!pat.includes("QR"), "sin QR en patrocinio");
 assert.ok(pat.includes("34652238918"), "CTA WhatsApp");
@@ -107,11 +108,15 @@ for (const [i, b] of BEACHES.entries()) {
   assert.deepStrictEqual(p.coordenadas, { latitud: b.lat, longitud: b.lon });
   assert.strictEqual(p.url, `https://vermar.live/playa/${b.id}`);
   assert.strictEqual(p.camara.enVivo, false, "ninguna cámara en vivo inventada");
-  assert.strictEqual(p.patrocinio.precioEurMesTemporada, 90);
+  assert.strictEqual(p.patrocinio.precioEurMesTemporada, 50);
+  assert.strictEqual(p.patrocinio.precioNormalEurMesTemporada, 90);
   assert.strictEqual(p.patrocinio.disponible, true);
 }
 assert.ok(playas.camaras.includes("no hay cámaras en vivo"));
-assert.strictEqual(playas.patrocinio.precioEurMesTemporada, 90);
+assert.strictEqual(playas.patrocinio.precioEurMesTemporada, 50);
+assert.strictEqual(playas.patrocinio.precioNormalEurMesTemporada, 90);
+assert.strictEqual(playas.patrocinio.segundoEspacioEurMesTemporada, 50);
+assert.strictEqual(playas.patrocinio.zonaDescuentoPorPlayaPorcentaje, 20);
 assert.strictEqual(playas.patrocinio.exclusividadTotalExtraEurMesTemporada, 40);
 assert.strictEqual(playas.patrocinio.primerMesGratis, true);
 for (const p of playas.playas) {
@@ -122,7 +127,7 @@ const llms = fs.readFileSync("llms.txt", "utf8");
 assert.ok(llms.startsWith("# Vermar"));
 assert.ok(llms.includes("NO hay cámaras en vivo"));
 assert.ok(llms.includes("https://vermar.live/playas.json"));
-for (const txt of ["90 €/mes", "primer mes", "+40 €/mes", "sin logo sobre la cámara", "no hay pack público"])
+for (const txt of ["lanzamiento 50 €/mes", "en vez de 90 €", "primer mes", "segundo espacio 50 €/mes", "+40 €/mes", "-20 % por playa", "sin logo sobre la cámara"])
   assert.ok(llms.includes(txt), "llms incluye " + txt);
 for (const b of BEACHES) assert.ok(llms.includes(`/playa/${b.id}`), "llms enlaza " + b.id);
 const robots = fs.readFileSync("robots.txt", "utf8");

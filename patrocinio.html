@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vermar — Tu negocio bajo la cámara de tu playa</title>
-<meta name="description" content="Tu negocio bajo la cámara de tu playa en Vermar: 90 €/mes de temporada, primer mes gratis y sin permanencia. Botón de reservas por WhatsApp.">
+<meta name="description" content="Oferta de lanzamiento Vermar: tu negocio bajo la cámara de tu playa por 50 €/mes de temporada (normal 90 €), primer mes gratis, sin permanencia y no pagas hasta el directo.">
 <link rel="canonical" href="https://vermar.live/patrocinio.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vermar — Tu negocio bajo la cámara de tu playa">
-<meta property="og:description" content="90 €/mes de temporada, primer mes gratis, sin permanencia. Tu cliente mira Vermar antes de bajar a la playa.">
+<meta property="og:description" content="Lanzamiento: 50 €/mes de temporada en vez de 90 €. Primer mes gratis, sin permanencia, no pagas hasta el directo.">
 <meta property="og:url" content="https://vermar.live/patrocinio.html">
 <link rel="alternate" type="application/json" href="playas.json" title="Índice JSON de playas de Vermar">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Vermar para asistentes de IA">
@@ -22,7 +22,7 @@
   "isPartOf": { "@type": "WebSite", "name": "Vermar", "url": "https://vermar.live/" },
   "publisher": { "@type": "Organization", "name": "GNPT Solutions", "url": "https://gnpt-solutions.onrender.com" },
   "offers": [
-    { "@type": "Offer", "name": "Tu negocio bajo la cámara de tu playa en Vermar", "price": "90", "priceCurrency": "EUR", "description": "Franja con tu foto o logo bajo la cámara de tu playa, en móvil y escritorio, botón de reservas por WhatsApp e informe de clics. Exclusividad de tu categoría incluida; nadie más en esa playa por +40 €/mes. Primer mes gratis, precio por mes de temporada, sin permanencia. Sin logo sobre la cámara." }
+    { "@type": "Offer", "name": "Tu negocio bajo la cámara de tu playa en Vermar", "price": "50", "priceCurrency": "EUR", "description": "Franja con tu foto o logo bajo la cámara de tu playa, en móvil y escritorio, botón de reservas por WhatsApp e informe de clics. Oferta de lanzamiento: 50 €/mes de temporada en vez de 90 €. Exclusividad de tu categoría incluida; segundo espacio 50 €/mes, exclusividad total +40 €/mes y varias playas o zona con -20 % por playa. Primer mes gratis, sin permanencia y no pagas hasta que la cámara esté en directo. Sin logo sobre la cámara." }
   ]
 }
 </script>
@@ -42,8 +42,9 @@
   <section class="hero">
     <h2 data-i="heroTitle">Tu negocio bajo la cámara de tu playa</h2>
     <p data-i="heroText">Tu cliente mira Vermar antes de bajar. Tu negocio, justo ahí, con botón de reservas.</p>
-    <p class="price hero-price">90 <small data-i="priceUnit">€/mes de temporada</small></p>
-    <p class="small" data-i="priceNote">Primer mes gratis · sin permanencia. Si tu playa aún no tiene cámara, no pagas hasta que esté en directo.</p>
+    <p class="launch-badge" data-i="launchBadge">Oferta de lanzamiento</p>
+    <p class="price hero-price"><s>90</s> 50 <small data-i="priceUnit">€/mes de temporada</small></p>
+    <p class="small" data-i="priceNote">Precio normal 90 €. Primer mes gratis · sin permanencia. Si tu playa aún no tiene cámara, no pagas hasta que esté en directo.</p>
     <a class="cta" id="ctaTop" target="_blank" rel="noopener" data-i="cta">Hablar por WhatsApp</a>
     <p class="small" data-i="honest">Estamos en piloto en La Herradura, sin cifras de audiencia inventadas.</p>
   </section>
@@ -64,7 +65,11 @@
   <section class="box">
     <h3 data-i="includesTitle">Qué incluye</h3>
     <ul id="includes"></ul>
-    <p class="exclusive-line" data-i="exclusiveLine">¿Que no salga nadie más en tu playa? Exclusividad total: +40 €/mes.</p>
+  </section>
+
+  <section>
+    <h3 data-i="upsellTitle">También puedes sumar</h3>
+    <div class="tiers upsells" id="upsells"></div>
   </section>
 
   <section class="box pilotbox">
@@ -83,7 +88,6 @@
     <div id="faq"></div>
   </section>
 
-  <p class="back"><a id="hotelLine" target="_blank" rel="noopener" data-i="hotelLine">¿Hotel o varias playas? Hablamos →</a></p>
   <p class="back"><a href="index.html" data-i="back">← Ver cómo está la playa ahora</a></p>
 </main>
 
@@ -99,11 +103,11 @@ const T = {
     tagline: "¿Cómo está la playa ahora?",
     heroTitle: "Tu negocio bajo la cámara de tu playa",
     heroText: "Tu cliente mira Vermar antes de bajar. Tu negocio, justo ahí, con botón de reservas.",
+    launchBadge: "Oferta de lanzamiento",
     priceUnit: "€/mes de temporada",
-    priceNote: "Primer mes gratis · sin permanencia. Si tu playa aún no tiene cámara, no pagas hasta que esté en directo.",
+    priceNote: "Precio normal 90 €. Primer mes gratis · sin permanencia. Si tu playa aún no tiene cámara, no pagas hasta que esté en directo.",
     cta: "Hablar por WhatsApp",
-    waText: "Hola, quiero mi negocio bajo la cámara de mi playa en Vermar. Mi negocio está en: ",
-    hotelMsg: "Hola, tengo un hotel / varias playas y quiero hablar de Vermar",
+    waText: "Hola, quiero la oferta de lanzamiento de Vermar (50 €/mes) para mi negocio bajo la cámara de mi playa. Mi negocio está en: ",
     honest: "Estamos en piloto en La Herradura, sin cifras de audiencia inventadas.",
     exampleTitle: "Así te ven", exampleCam: "📷 Cámara de tu playa",
     exampleVerdict: "Mar tranquilo. Buen momento para bajar.",
@@ -117,18 +121,24 @@ const T = {
       "Informe mensual de visitas y clics a reservas.",
       "Sin logo sobre la cámara: el directo limpio vende más.",
     ],
-    exclusiveLine: "¿Que no salga nadie más en tu playa? Exclusividad total: +40 €/mes.",
+    upsellTitle: "También puedes sumar",
+    upsells: [
+      ["Segundo espacio en tu playa", "50 €/mes de temporada", "Una franja más discreta debajo de los datos, para otra categoría: escuela de surf, hamacas o restaurante. Con su botón de WhatsApp.", "Hola, quiero el segundo espacio de mi playa en Vermar (50 €/mes). Mi negocio está en: "],
+      ["Exclusividad total", "+40 €/mes", "Que no salga ningún otro negocio en tu playa. Solo tú, bajo la cámara.", "Hola, quiero la exclusividad total de mi playa en Vermar (+40 €/mes). Mi negocio está en: "],
+      ["Varias playas o tu zona", "-20 % por playa", "Para hoteles y negocios con más de un punto: tu espacio principal en cada playa, con descuento. Hablamos y lo cerramos a tu medida.", "Hola, quiero varias playas / mi zona en Vermar con el -20 % por playa"],
+    ],
+    upsellCta: "Pedir por WhatsApp →",
     pilotTitle: "Piloto: cámara gratis, primer mes gratis",
     pilotText: "Ponemos la cámara a cambio de tejado, wifi y luz. Directo real, nunca falso: plano general, sin audio.",
     stepsTitle: "Cómo empezamos",
-    steps: ["Nos escribes por WhatsApp y nos dices tu playa.", "Instalamos la cámara o activamos tu franja si ya hay directo.", "Primer mes gratis. Después, 90 €/mes de temporada, sin permanencia."],
+    steps: ["Nos escribes por WhatsApp y nos dices tu playa.", "Instalamos la cámara o activamos tu franja si ya hay directo. No pagas hasta el directo.", "Primer mes gratis. Después, oferta de lanzamiento: 50 €/mes de temporada en vez de 90 €, sin permanencia."],
     faqTitle: "Preguntas claras",
     faq: [
       ["¿Y si mi playa no tiene cámara todavía?", "No pagas hasta que esté en directo. En el piloto ponemos la cámara gratis a cambio de tejado, wifi y luz."],
       ["¿Puede salir otro chiringuito en mi playa?", "No. Tu categoría es tuya. Y con la exclusividad total (+40 €/mes) no sale ningún otro negocio en tu playa."],
       ["¿Hay permanencia?", "No. Mes a mes de temporada; si no te compensa, lo dejas."],
+      ["¿La oferta de 50 € es para siempre?", "Es el precio de lanzamiento mientras montamos la red; el precio normal es 90 €/mes de temporada. Te lo decimos claro antes de cobrarte nada."],
     ],
-    hotelLine: "¿Hotel o varias playas? Hablamos →",
     back: "← Ver cómo está la playa ahora",
     source: "Datos: Open-Meteo. El semáforo es orientativo, no sustituye la bandera del socorrista.",
   },
@@ -136,11 +146,11 @@ const T = {
     tagline: "How is the beach right now?",
     heroTitle: "Your business below your beach camera",
     heroText: "Your customer checks Vermar before heading down. Your business, right there, with a booking button.",
+    launchBadge: "Launch offer",
     priceUnit: "€ per season month",
-    priceNote: "First month free · no lock-in. If your beach has no camera yet, you pay nothing until it is live.",
+    priceNote: "Normal price €90. First month free · no lock-in. If your beach has no camera yet, you pay nothing until it is live.",
     cta: "Chat on WhatsApp",
-    waText: "Hi, I want my business below my beach camera on Vermar. My business is in: ",
-    hotelMsg: "Hi, I run a hotel / several beaches and want to talk about Vermar",
+    waText: "Hi, I want Vermar launch offer (€50/month) for my business below my beach camera. My business is in: ",
     honest: "We are piloting in La Herradura, with no invented audience figures.",
     exampleTitle: "How people see you", exampleCam: "📷 Your beach camera",
     exampleVerdict: "Calm sea. Good time to go down.",
@@ -154,18 +164,24 @@ const T = {
       "Monthly report of visits and booking clicks.",
       "No logo over the camera: a clean live feed sells more.",
     ],
-    exclusiveLine: "Want nobody else at your beach? Full exclusivity: +€40/month.",
+    upsellTitle: "You can also add",
+    upsells: [
+      ["Second spot at your beach", "€50 per season month", "A more discreet strip below the beach data, for another category: surf school, sunbeds or restaurant. With its WhatsApp button.", "Hi, I want the second spot at my beach on Vermar (€50/month). My business is in: "],
+      ["Full exclusivity", "+€40/month", "No other business at your beach. Just you, below the camera.", "Hi, I want full exclusivity at my beach on Vermar (+€40/month). My business is in: "],
+      ["Several beaches or your area", "20% off per beach", "For hotels and businesses with more than one location: your main spot at each beach, discounted. We tailor it together.", "Hi, I want several beaches / my area on Vermar with 20% off per beach"],
+    ],
+    upsellCta: "Ask on WhatsApp →",
     pilotTitle: "Pilot: free camera, first month free",
     pilotText: "We install the camera in exchange for roof, wifi and power. Real live feed, never fake: wide shot, no audio.",
     stepsTitle: "How we start",
-    steps: ["Message us on WhatsApp with your beach.", "We install the camera, or switch on your strip if the feed is already live.", "First month free. Then €90 per season month, no lock-in."],
+    steps: ["Message us on WhatsApp with your beach.", "We install the camera, or switch on your strip if the feed is already live. You pay nothing until it is live.", "First month free. Then launch offer: €50 per season month instead of €90, no lock-in."],
     faqTitle: "Straight answers",
     faq: [
       ["What if my beach has no camera yet?", "You pay nothing until it is live. In the pilot we install the camera free in exchange for roof, wifi and power."],
       ["Can another beach bar show at my beach?", "No. Your category is yours. With full exclusivity (+€40/month) no other business shows at your beach."],
       ["Is there a lock-in?", "No. Season month by month; if it does not pay off, you stop."],
+      ["Is the €50 offer forever?", "It is the launch price while we build the network; the normal price is €90 per season month. We tell you clearly before charging anything."],
     ],
-    hotelLine: "Hotel or several beaches? Let's talk →",
     back: "← See how the beach looks right now",
     source: "Data: Open-Meteo. The traffic light is guidance only, it does not replace the lifeguard flag.",
   },
@@ -173,11 +189,11 @@ const T = {
     tagline: "Wie ist der Strand gerade?",
     heroTitle: "Ihr Geschäft unter der Kamera Ihres Strandes",
     heroText: "Ihre Kunden schauen auf Vermar, bevor sie runtergehen. Ihr Geschäft, genau dort, mit Reservierungsbutton.",
+    launchBadge: "Einführungsangebot",
     priceUnit: "€ pro Saisonmonat",
-    priceNote: "Erster Monat gratis · ohne Bindung. Hat Ihr Strand noch keine Kamera, zahlen Sie erst, wenn sie live ist.",
+    priceNote: "Normalpreis 90 €. Erster Monat gratis · ohne Bindung. Hat Ihr Strand noch keine Kamera, zahlen Sie erst, wenn sie live ist.",
     cta: "Per WhatsApp schreiben",
-    waText: "Hallo, ich möchte mein Geschäft unter der Kamera meines Strandes auf Vermar. Mein Geschäft ist in: ",
-    hotelMsg: "Hallo, ich habe ein Hotel / mehrere Strände und möchte über Vermar sprechen",
+    waText: "Hallo, ich möchte das Vermar-Einführungsangebot (50 €/Monat) für mein Geschäft unter der Kamera meines Strandes. Mein Geschäft ist in: ",
     honest: "Wir pilotieren in La Herradura, ohne erfundene Reichweiten.",
     exampleTitle: "So sehen Kunden Sie", exampleCam: "📷 Kamera Ihres Strandes",
     exampleVerdict: "Ruhiges Meer. Gute Zeit, um runterzugehen.",
@@ -191,18 +207,24 @@ const T = {
       "Monatlicher Bericht über Besuche und Reservierungsklicks.",
       "Kein Logo über der Kamera: ein sauberer Livestream verkauft mehr.",
     ],
-    exclusiveLine: "Niemand sonst an Ihrem Strand? Volle Exklusivität: +40 €/Monat.",
+    upsellTitle: "Sie können auch hinzufügen",
+    upsells: [
+      ["Zweiter Platz an Ihrem Strand", "50 € pro Saisonmonat", "Eine dezentere Leiste unter den Stranddaten, für eine andere Kategorie: Surfschule, Liegen oder Restaurant. Mit WhatsApp-Button.", "Hallo, ich möchte den zweiten Platz an meinem Strand auf Vermar (50 €/Monat). Mein Geschäft ist in: "],
+      ["Volle Exklusivität", "+40 €/Monat", "Kein anderes Geschäft an Ihrem Strand. Nur Sie, unter der Kamera.", "Hallo, ich möchte die volle Exklusivität an meinem Strand auf Vermar (+40 €/Monat). Mein Geschäft ist in: "],
+      ["Mehrere Strände oder Ihre Zone", "-20 % pro Strand", "Für Hotels und Geschäfte mit mehr als einem Standort: Ihr Hauptplatz an jedem Strand, mit Rabatt. Wir schließen es maßgeschneidert.", "Hallo, ich möchte mehrere Strände / meine Zone auf Vermar mit -20 % pro Strand"],
+    ],
+    upsellCta: "Per WhatsApp anfragen →",
     pilotTitle: "Pilot: Kamera gratis, erster Monat gratis",
     pilotText: "Wir installieren die Kamera gegen Dach, WLAN und Strom. Echter Livestream, nie falsch: weite Ansicht, kein Ton.",
     stepsTitle: "So starten wir",
-    steps: ["Schreiben Sie uns per WhatsApp Ihren Strand.", "Wir installieren die Kamera oder schalten Ihre Leiste frei, wenn der Stream schon live ist.", "Erster Monat gratis. Danach 90 € pro Saisonmonat, ohne Bindung."],
+    steps: ["Schreiben Sie uns per WhatsApp Ihren Strand.", "Wir installieren die Kamera oder schalten Ihre Leiste frei, wenn der Stream schon live ist. Sie zahlen erst, wenn sie live ist.", "Erster Monat gratis. Danach Einführungsangebot: 50 € pro Saisonmonat statt 90 €, ohne Bindung."],
     faqTitle: "Klare Antworten",
     faq: [
       ["Was, wenn mein Strand noch keine Kamera hat?", "Sie zahlen erst, wenn sie live ist. Im Pilot installieren wir die Kamera gratis gegen Dach, WLAN und Strom."],
       ["Kann eine andere Strandbar an meinem Strand erscheinen?", "Nein. Ihre Kategorie gehört Ihnen. Mit voller Exklusivität (+40 €/Monat) erscheint kein anderes Geschäft an Ihrem Strand."],
       ["Gibt es eine Bindung?", "Nein. Saisonmonat für Saisonmonat; wenn es sich nicht lohnt, hören Sie auf."],
+      ["Gilt das 50-€-Angebot für immer?", "Es ist der Einführungspreis, während wir das Netz aufbauen; der Normalpreis ist 90 € pro Saisonmonat. Wir sagen es klar, bevor wir etwas berechnen."],
     ],
-    hotelLine: "Hotel oder mehrere Strände? Sprechen wir →",
     back: "← Sehen, wie der Strand gerade ist",
     source: "Daten: Open-Meteo. Die Ampel ist nur eine Orientierung und ersetzt nicht die Flagge der Rettungsschwimmer.",
   },
@@ -224,8 +246,9 @@ function render() {
   const wa = `https://wa.me/${WA}?text=${encodeURIComponent(t.waText + (beachName ? beachName + "." : ""))}`;
   document.getElementById("ctaTop").href = wa;
   document.getElementById("ctaBottom").href = wa;
-  document.getElementById("hotelLine").href = `https://wa.me/${WA}?text=${encodeURIComponent(t.hotelMsg)}`;
   document.getElementById("includes").innerHTML = t.includes.map(x => `<li>${x}</li>`).join("");
+  document.getElementById("upsells").innerHTML = t.upsells.map(([title, price, text, msg]) =>
+    `<article class="tier upsell"><h4>${title}</h4><p class="price upsell-price">${price}</p><p>${text}</p><a class="sponsorlink" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg + (beachName && msg.endsWith(": ") ? beachName + "." : ""))}">${t.upsellCta}</a></article>`).join("");
   document.getElementById("steps").innerHTML = t.steps.map(x => `<li>${x}</li>`).join("");
   document.getElementById("faq").innerHTML = t.faq.map(([q, a]) =>
     `<details class="more faq"><summary>${q}</summary><p>${a}</p></details>`).join("");

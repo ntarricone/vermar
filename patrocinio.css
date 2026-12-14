@@ -51,3 +51,9 @@ main.page{display:block;max-width:860px;padding:0 16px}
 .faq{margin-bottom:10px}
 
 header .brand p{white-space:nowrap;font-size:13.5px;color:var(--mut)}
+.launch-badge{display:inline-block;background:#fff8e6;border:1.5px dashed #e8c96a;color:#8a6d1a;font-weight:800;border-radius:999px;padding:6px 14px;margin:8px auto 0!important;font-size:14px!important}
+.hero-price s{color:var(--mut);font-size:28px;font-weight:700}
+.upsells{grid-template-columns:1fr}
+@media(min-width:640px){.upsells{grid-template-columns:repeat(3,1fr)}}
+.upsell-price{font-size:24px}
+@media(max-width:480px){.example-photo{width:64px;height:52px}.example-cta{padding:10px 12px}.example-txt strong{font-size:16px}}
