@@ -243,10 +243,10 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
 .sell-head{width:auto;white-space:nowrap}
 @media(max-width:559px){.sell-head .sell-long{display:none}}
 .sell-cta{width:100%;font-size:17px;padding:16px 18px;border-radius:16px;margin:6px 0 14px;box-shadow:0 6px 20px rgba(10,125,140,.28)}
-#sellOverlay{display:none;position:fixed;inset:0;z-index:50;background:rgba(13,43,51,.55);backdrop-filter:blur(3px)}
-#sellOverlay.on{display:flex;align-items:flex-end;justify-content:center}
+#sellOverlay,#camOverlay{display:none;position:fixed;inset:0;z-index:50;background:rgba(13,43,51,.55);backdrop-filter:blur(3px)}
+#sellOverlay.on,#camOverlay.on{display:flex;align-items:flex-end;justify-content:center}
 .sell-sheet{overflow-x:hidden;background:#fff;width:100%;max-width:640px;max-height:94dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
-@media(min-width:760px){#sellOverlay.on{align-items:center;padding:20px}.sell-sheet{border-radius:22px}}
+@media(min-width:760px){#sellOverlay.on,#camOverlay.on{align-items:center;padding:20px}.sell-sheet{border-radius:22px}}
 .sell-sheet h2{margin:0 0 4px;font-size:22px}
 .sell-context{background:#e2f2f4;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14.5px;line-height:1.5;margin:10px 0 4px}
 .sell-close{float:right;border:1px solid var(--line);background:#fff;border-radius:999px;width:42px;height:42px;font-size:18px;font-weight:800;color:var(--muted)}
@@ -259,6 +259,13 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
 .slot-summary .ss-main{flex:1;min-width:200px;line-height:1.5;font-size:14.5px}
 .advanced{margin-top:14px}
 .advanced summary{font-weight:800;cursor:pointer;color:var(--muted);padding:8px 0}
+.step-dots{display:flex;align-items:center;gap:8px;margin:12px 0 2px;font-size:13px;font-weight:800;color:var(--muted)}
+.step-dots .dot2{width:26px;height:6px;border-radius:999px;background:var(--line)}
+.step-dots .dot2.on{background:var(--brand)}
+.step-pane{display:none}.step-pane.on{display:block}
+.step-actions{display:grid;gap:8px;margin-top:16px}
+.step-actions .btn{width:100%}
+@media(min-width:760px){.step-actions{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -361,19 +368,8 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
   </div>
   <div id="zoneList"></div>
 
-  <div class="card">
-    <h3>➕ Dar de alta una cámara</h3>
-<p class="sub">Nueva playa con su primera cámara. Para vender su hueco, usa el botón «Vender».</p>
-    <div class="form-grid">
-      <div><label class="f" for="newBeach">Playa</label><input id="newBeach" placeholder="Ej.: La Herradura"></div>
-      <div><label class="f" for="newZone">Zona</label>
-        <select id="newZone"><option>Nerja</option><option selected>La Herradura</option><option>Almuñécar</option><option>Salobreña</option><option>Motril</option><option>Castell de Ferro · La Rábita</option></select></div>
-      <div><label class="f" for="newStream">Enlace del directo de YouTube (opcional)</label>
-        <input id="newStream" placeholder="https://www.youtube.com/watch?v=…"></div>
-    </div>
-    <div class="actions"><button class="btn small" id="addCamBtn">Dar de alta</button></div>
-    <p class="sub" id="addCamMsg"></p>
-  </div>
+  <button class="btn sell-cta" onclick="openCam()">📷 ＋ Añadir cámara</button>
+  <p class="sec-sub">Paso a paso: playa y punto primero, directo después si lo tienes.</p>
 </section>
 
 <!-- DETALLE PLAYA -->
@@ -501,33 +497,43 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
 </div>
 </div>
 
-<!-- ============ VENDER / ALTA NEGOCIO: único formulario ============ -->
+<!-- ============ VENDER / ALTA NEGOCIO: guiado en 2 pasos ============ -->
 <div id="sellOverlay" role="dialog" aria-modal="true" aria-labelledby="sellTitle">
   <div class="sell-sheet">
     <button class="sell-close" onclick="closeSell()" aria-label="Cerrar">✕</button>
     <h2 id="sellTitle">Vender / dar de alta negocio</h2>
-    <p class="sub">Rellena el negocio y queda vendido en su hueco. Nada más que tocar.</p>
     <div class="sell-context" id="sellContext"></div>
-    <div class="sell-grid">
-      <div><label class="f" for="sellName">Negocio</label><input id="sellName" placeholder="Nombre del negocio"></div>
-      <div><label class="f" for="sellCat">Categoría</label><input id="sellCat" placeholder="Chiringuito, hotel…"></div>
-      <div><label class="f" for="sellBeach">Playa</label><select id="sellBeach"></select></div>
-      <div id="sellCamWrap"><label class="f" for="sellCam">Cámara</label><select id="sellCam"></select></div>
-      <div><label class="f" for="sellTier">Nivel</label><select id="sellTier">
+    <div class="step-dots"><span class="dot2 on" id="sellDot1"></span><span class="dot2" id="sellDot2"></span><span id="sellStepTxt">Paso 1 de 2 · lo mínimo</span></div>
+
+    <div class="step-pane on" id="sellPane1">
+      <p class="sub">Solo esto para vender. Banner y pago, después si quieres.</p>
+      <label class="f" for="sellName">Negocio</label><input id="sellName" placeholder="Nombre del negocio">
+      <label class="f" for="sellPhone">WhatsApp</label><input id="sellPhone" type="tel" placeholder="+34 6xx xxx xxx">
+      <div class="sell-grid">
+        <div><label class="f" for="sellBeach">Playa</label><select id="sellBeach"></select></div>
+        <div id="sellCamWrap"><label class="f" for="sellCam">Cámara</label><select id="sellCam"></select></div>
+      </div>
+      <label class="f" for="sellTier">Nivel</label><select id="sellTier">
         <option value="principal">Principal · 90 €/mes · bajo su cámara</option>
         <option value="secundario">Secundario · 50 €/mes · otra categoría</option>
-        <option value="exclusivo">Exclusivo · 130 €/mes · nadie más en la playa</option></select></div>
-      <div><label class="f" for="sellStatus">Estado</label><select id="sellStatus">
-        <option value="vendido">Vendido</option><option value="reservado">Reservado</option>
-        <option value="libre">Libre (quitar negocio)</option></select></div>
-      <div><label class="f" for="sellText">Texto del banner</label><input id="sellText" placeholder="Abierto ahora · a 40 m · Reservar"></div>
-      <div><label class="f" for="sellImg">Imagen del banner (apaisada)</label><input id="sellImg" type="file" accept="image/*"></div>
-      <div><label class="f" for="sellPhone">Móvil WhatsApp</label><input id="sellPhone" type="tel" placeholder="+34 6xx xxx xxx"></div>
-      <div><label class="f" for="sellEmail">Email</label><input id="sellEmail" type="email" placeholder="hola@negocio.es"></div>
+        <option value="exclusivo">Exclusivo · 130 €/mes · nadie más en la playa</option></select>
+      <p class="sub" id="sellMsg" role="alert"></p>
+      <div class="step-actions">
+        <button class="btn" id="sellSaveBtn" onclick="saveSell()">Guardar y vender</button>
+        <button class="btn ghost" onclick="sellStep(2)">Añadir banner / pago →</button>
+      </div>
     </div>
-    <details>
-      <summary>Pagos (opcional)</summary>
+
+    <div class="step-pane" id="sellPane2">
+      <p class="sub">Opcional. Puedes volver y guardar sin esto.</p>
       <div class="sell-grid">
+        <div><label class="f" for="sellCat">Categoría</label><input id="sellCat" placeholder="Chiringuito, hotel…"></div>
+        <div><label class="f" for="sellEmail">Email</label><input id="sellEmail" type="email" placeholder="hola@negocio.es"></div>
+        <div><label class="f" for="sellText">Texto del banner</label><input id="sellText" placeholder="Abierto ahora · a 40 m · Reservar"></div>
+        <div><label class="f" for="sellImg">Imagen del banner (apaisada)</label><input id="sellImg" type="file" accept="image/*"></div>
+        <div><label class="f" for="sellStatus">Estado</label><select id="sellStatus">
+          <option value="vendido">Vendido</option><option value="reservado">Reservado</option>
+          <option value="libre">Libre (quitar negocio)</option></select></div>
         <div><label class="f" for="sellPayStatus">Estado pago</label><select id="sellPayStatus">
           <option value="al día">Al día</option><option value="pendiente">Pendiente</option>
           <option value="primer mes gratis">Primer mes gratis</option><option value="impagado">Impagado</option></select></div>
@@ -536,9 +542,43 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
         <div><label class="f" for="sellMethod">Método</label><select id="sellMethod">
           <option>Stripe / tarjeta</option><option>Transferencia</option><option>Bizum</option><option>Efectivo</option></select></div>
       </div>
-    </details>
-    <p class="sub" id="sellMsg" role="alert"></p>
-    <div class="actions"><button class="btn" id="sellSaveBtn" onclick="saveSell()">Guardar y vender</button></div>
+      <div class="step-actions">
+        <button class="btn ghost" onclick="sellStep(1)">← Atrás</button>
+        <button class="btn" onclick="saveSell()">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ALTA CÁMARA: guiado en 2 pasos ============ -->
+<div id="camOverlay" role="dialog" aria-modal="true" aria-labelledby="camTitle">
+  <div class="sell-sheet">
+    <button class="sell-close" onclick="closeCam()" aria-label="Cerrar">✕</button>
+    <h2 id="camTitle">Añadir cámara</h2>
+    <div class="step-dots"><span class="dot2 on" id="camDot1"></span><span class="dot2" id="camDot2"></span><span id="camStepTxt">Paso 1 de 2 · dónde</span></div>
+
+    <div class="step-pane on" id="camPane1">
+      <label class="f" for="camBeach">Playa</label><select id="camBeach"></select>
+      <div id="camNewWrap" style="display:none">
+        <label class="f" for="camNewName">Nombre de la playa nueva</label><input id="camNewName" placeholder="Ej.: Torrox">
+        <label class="f" for="camNewZone">Zona</label><select id="camNewZone"></select>
+      </div>
+      <label class="f" for="camPoint">Punto</label><input id="camPoint" placeholder="Frente a Bambú">
+      <p class="sub">El punto es lo que verá el usuario al pasar de cámara.</p>
+      <p class="sub" id="camMsg" role="alert"></p>
+      <div class="step-actions"><button class="btn" onclick="camStep(2)">Siguiente →</button></div>
+    </div>
+
+    <div class="step-pane" id="camPane2">
+      <div class="sell-context" id="camContext"></div>
+      <label class="f" for="camStream">Directo de YouTube (opcional)</label>
+      <input id="camStream" placeholder="https://www.youtube.com/watch?v=…">
+      <p class="sub">Sin directo queda «en instalación». Lo pegas cuando emita.</p>
+      <div class="step-actions">
+        <button class="btn ghost" onclick="camStep(1)">← Atrás</button>
+        <button class="btn" onclick="saveCamWizard()">Dar de alta cámara</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -828,17 +868,6 @@ function removeCam(id){
   if(!confirm("¿Dar de baja la cámara de "+b.name+"?"))return;
   beaches=beaches.filter(x=>x.id!==id);saveDemo();renderAll();go("zonas");
 }
-$("#addCamBtn").addEventListener("click",()=>{
-  const name=$("#newBeach").value.trim(), zone=$("#newZone").value, url=$("#newStream").value.trim();
-  if(!name){$("#addCamMsg").textContent="Pon al menos el nombre de la playa.";return;}
-  const id=name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"playa";
-  beaches.unshift({id,camId:"CAM-"+id.slice(0,2).toUpperCase()+"-"+String(beaches.length+1).padStart(2,"0"),
-    name,town:zone.split(" ·")[0],zone,cam:url?"viva":"instalacion",
-    since:url?"en vivo":"en instalación",sponsors:{}});
-  $("#newBeach").value=$("#newStream").value="";
-  $("#addCamMsg").textContent="✓ "+name+" dada de alta. Vende su hueco con el botón «Vender».";
-  renderAll();
-});
 
 /* ---------- Detalle por ID ---------- */
 function renderDetail(id){
@@ -878,13 +907,7 @@ function renderDetail(id){
           ${b.sponsors.exclusivo?"":`<button class="btn small ${c.principal?"ghost":""}" onclick="openSell({beachId:'${b.id}',camIndex:${i},tier:'principal'})">${c.principal?"Editar":"Vender"}</button>`}
           ${i>0?`<button class="btn small danger-ghost" onclick="removeCamera('${b.id}',${i})">Dar de baja</button>`:""}
         </div>`).join("")}
-        <details class="advanced"><summary>＋ Añadir otra cámara a esta playa</summary>
-        <div class="slot-form">
-          <div><label class="f" for="newCamPoint">Punto (ej. Frente a Bambú)</label><input id="newCamPoint" placeholder="Frente a …"></div>
-          <div><label class="f" for="newCamStream">Stream embed YouTube (opcional)</label><input id="newCamStream" placeholder="https://www.youtube.com/embed/…"></div>
-          <button class="btn small" onclick="addCamera('${b.id}')">Dar de alta cámara</button>
-        </div>
-        <p class="sub" id="addCameraMsg"></p></details>
+        <div class="actions"><button class="btn small ghost" onclick="openCam({beachId:'${b.id}'})">📷 ＋ Añadir otra cámara</button></div>
       </div>
       <div class="card">
         <h3>Banners en la página de la playa</h3>
@@ -917,16 +940,6 @@ function renderDetail(id){
   </div>`;
 }
 
-function addCamera(beachId){
-  const b=byId(beachId);if(!b)return;
-  const point=$("#newCamPoint").value.trim(), stream=$("#newCamStream").value.trim();
-  if(!point){$("#addCameraMsg").textContent="Pon el punto de la cámara (ej. Frente a Bambú).";return;}
-  const n=camList(b).length+1;
-  b.cameras.push({id:b.camId.replace(/-\d+$/,"")+"-"+String(n).padStart(2,"0"),point,
-    cam:stream?"viva":"instalacion",since:stream?"en vivo":"en instalación",
-    stream:stream||"",principal:null});
-  saveDemo();renderAll();renderDetail(beachId);
-}
 function removeCamera(beachId,i){
   const b=byId(beachId);if(!b||!b.cameras[i])return;
   if(!confirm("¿Dar de baja la cámara "+(b.cameras[i].point||b.cameras[i].id)+"?"))return;
@@ -991,11 +1004,18 @@ function openSell(opts){
   $("#sellAmount").value=sp?.amount??TIERS[tier].price;
   $("#sellNext").value=sp?.nextCharge||"";$("#sellMethod").value=sp?.method||"Stripe / tarjeta";
   $("#sellMsg").textContent="";
-  sellContext();
+  sellContext();sellStep(1);
   $("#sellOverlay").classList.add("on");
   setTimeout(()=>$("#sellName").focus(),50);
 }
 function closeSell(){$("#sellOverlay").classList.remove("on");}
+function sellStep(n){
+  if(n===2&&!$("#sellName").value.trim()){$("#sellMsg").textContent="Pon el nombre del negocio.";$("#sellName").focus();return;}
+  $("#sellPane1").classList.toggle("on",n===1);
+  $("#sellPane2").classList.toggle("on",n===2);
+  $("#sellDot1").classList.toggle("on",n>=1);$("#sellDot2").classList.toggle("on",n>=2);
+  $("#sellStepTxt").textContent=n===1?"Paso 1 de 2 · lo mínimo":"Paso 2 de 2 · banner y pago (opcional)";
+}
 $("#sellOverlay").addEventListener("click",e=>{if(e.target.id==="sellOverlay")closeSell();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSell();});
 $("#sellBeach").addEventListener("change",()=>{sellFillCams($("#sellBeach").value,0);sellContext();});
@@ -1058,7 +1078,64 @@ function renderSearchMisses(){
     ${local.map(x=>row(x,"este navegador")).join("")}${demo.map(x=>row(x,"ejemplo")).join("")}
     </tbody></table>${local.length?"":'<p class="sub">Aún nada registrado en este navegador: busca en vermar.live algo que no exista y aparecerá aquí.</p>'}`;
 }
-function prefillBeach(term){go("zonas");$("#newBeach").value=term.replace(/\b\w/g,c=>c.toUpperCase());$("#newBeach").focus();}
+function prefillBeach(term){openCam({newBeach:term.replace(/\b\w/g,c=>c.toUpperCase())});}
+
+/* ============ ALTA CÁMARA: guiado playa -> punto -> directo ============ */
+function camStep(n){
+  if(n===2){
+    const isNew=$("#camBeach").value==="__new";
+    if(isNew&&!$("#camNewName").value.trim()){$("#camMsg").textContent="Pon el nombre de la playa nueva.";$("#camNewName").focus();return;}
+    if(!$("#camPoint").value.trim()){$("#camMsg").textContent="Pon el punto (ej. Frente a Bambú).";$("#camPoint").focus();return;}
+    const beach=isNew?$("#camNewName").value.trim():byId($("#camBeach").value).name;
+    $("#camContext").textContent=beach+" · "+$("#camPoint").value.trim();
+  }
+  $("#camPane1").classList.toggle("on",n===1);
+  $("#camPane2").classList.toggle("on",n===2);
+  $("#camDot1").classList.toggle("on",n>=1);$("#camDot2").classList.toggle("on",n>=2);
+  $("#camStepTxt").textContent=n===1?"Paso 1 de 2 · dónde":"Paso 2 de 2 · directo (opcional)";
+}
+function openCam(opts){
+  opts=opts||{};
+  $("#camBeach").innerHTML=beaches.map(b=>`<option value="${b.id}">${esc(b.name)} · ${esc(b.zone)}</option>`).join("")
+    +'<option value="__new">＋ Playa nueva…</option>';
+  $("#camNewZone").innerHTML=ZONES.map(z=>`<option>${esc(z)}</option>`).join("");
+  $("#camBeach").value=opts.newBeach?"__new":(opts.beachId||beaches[0].id);
+  $("#camNewName").value=opts.newBeach||"";
+  $("#camNewWrap").style.display=$("#camBeach").value==="__new"?"":"none";
+  $("#camPoint").value="";$("#camStream").value="";$("#camMsg").textContent="";
+  camStep(1);
+  $("#camOverlay").classList.add("on");
+  setTimeout(()=>$("#camPoint").focus(),50);
+}
+function closeCam(){$("#camOverlay").classList.remove("on");}
+$("#camOverlay").addEventListener("click",e=>{if(e.target.id==="camOverlay")closeCam();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCam();});
+$("#camBeach").addEventListener("change",()=>{
+  $("#camNewWrap").style.display=$("#camBeach").value==="__new"?"":"none";});
+function saveCamWizard(){
+  const point=$("#camPoint").value.trim(), stream=$("#camStream").value.trim();
+  const camState=stream?"viva":"instalacion", since=stream?"en vivo":"en instalación";
+  let b;
+  if($("#camBeach").value==="__new"){
+    const name=$("#camNewName").value.trim(), zone=$("#camNewZone").value;
+    const id=name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"playa";
+    b={id,camId:"CAM-"+id.slice(0,2).toUpperCase()+"-01",name,town:zone.split(" ·")[0],zone,
+       cam:camState,since,sponsors:{},
+       cameras:[{id:"CAM-"+id.slice(0,2).toUpperCase()+"-01",point,cam:camState,since,stream,principal:null}]};
+    beaches.unshift(b);
+  }else{
+    b=byId($("#camBeach").value);if(!b)return;
+    if(b.cam==="sin"){
+      b.camId="CAM-"+b.id.slice(0,2).toUpperCase()+"-01";b.cam=camState;b.since=since;
+      b.cameras=[{id:b.camId,point,cam:camState,since,stream,principal:b.sponsors.principal||null}];
+    }else{
+      const n=camList(b).length+1;
+      b.cameras.push({id:b.camId.replace(/-\d+$/,"")+"-"+String(n).padStart(2,"0"),point,
+        cam:camState,since,stream,principal:null});
+    }
+  }
+  saveDemo();closeCam();renderAll();openBeach(b.id);
+}
 $("#qSlot").addEventListener("input",renderSlots);
 $("#fSlotStatus").addEventListener("change",renderSlots);
 $("#fSlotZone").addEventListener("change",renderSlots);

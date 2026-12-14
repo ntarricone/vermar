@@ -613,6 +613,9 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
     // Un solo camino para vender: botón principal + hoja única precargada.
     "Vender / dar de alta negocio","openSell","saveSell","slotSummaryHtml","sellOverlay",
     "Vender este hueco","playa, cámara y nivel",
+    // Altas guiadas: pocos campos primero, resto opcional después.
+    "Paso 1 de 2 · lo mínimo","Solo esto para vender","Añadir banner / pago",
+    "sellStep","openCam","camStep","saveCamWizard","Añadir cámara","Sin directo queda",
     "servidor/schema.sql","BASE-DE-DATOS.md"])
     assert.ok(gest.includes(txt), "gestion incluye " + txt);
   const mig001 = fs.readFileSync("servidor/migraciones/001_inicial.sql","utf8");
@@ -630,7 +633,7 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
     assert.ok(gest.includes(txt), "gestion zonas jerarquía incluye " + txt);
   assert.ok(!gest.includes("beachCard"), "gestion zonas sin tarjetas estrechas beachCard");
   // Sin formularios duplicados ni textos técnicos en la vista principal.
-  for (const txt of ["slotEditHtml","saveSlot","createBiz","nbName","banner_foto_url","Alta de negocio</h3>"])
+  for (const txt of ["slotEditHtml","saveSlot","createBiz","nbName","banner_foto_url","Alta de negocio</h3>","addCamBtn","newCamPoint"])
     assert.ok(!gest.includes(txt), "gestion sin duplicado/técnico " + txt);
 
   console.log("vermar tests OK");
