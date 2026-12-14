@@ -81,29 +81,29 @@
 
 ## Playas
 
-- [El Playazo (Nerja)](https://vermar.live/#playa-el-playazo): 36.74268, -3.89569; etiquetas chiringuito, aparcamiento, tranquila, familiar; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [La Torrecilla (Nerja)](https://vermar.live/#playa-la-torrecilla): 36.74164, -3.8827; etiquetas chiringuito, accesible, familiar; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Calahonda (Nerja)](https://vermar.live/#playa-calahonda-nerja): 36.74484, -3.87509; etiquetas —; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Burriana (Nerja)](https://vermar.live/#playa-burriana): 36.744, -3.868; etiquetas chiringuito, accesible, familiar; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Maro (Nerja)](https://vermar.live/#playa-maro): 36.75369, -3.83432; etiquetas chiringuito; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Cala del Cañuelo (Nerja)](https://vermar.live/#playa-canuelo): 36.74484, -3.78994; etiquetas chiringuito, tranquila, nudista; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Cantarriján (Almuñécar)](https://vermar.live/#playa-cantarrijan): 36.73722, -3.77583; etiquetas chiringuito, nudista, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [La Herradura (La Herradura)](https://vermar.live/#playa-la-herradura): 36.732, -3.743; etiquetas chiringuito, accesible, familiar, aparcamiento; cámara piloto en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Cotobro (Almuñécar)](https://vermar.live/#playa-cotobro): 36.73327, -3.71525; etiquetas accesible, familiar, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [San Cristóbal (Almuñécar)](https://vermar.live/#playa-san-cristobal): 36.728, -3.694; etiquetas chiringuito, accesible, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Puerta del Mar (Almuñécar)](https://vermar.live/#playa-puerta-del-mar): 36.729, -3.687; etiquetas accesible, familiar, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Velilla (Almuñécar)](https://vermar.live/#playa-velilla): 36.73861, -3.66861; etiquetas chiringuito, accesible, familiar, tranquila, aparcamiento; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [El Tesorillo (Almuñécar)](https://vermar.live/#playa-tesorillo): 36.74355, -3.66293; etiquetas chiringuito, familiar, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [La Guardia (Salobreña)](https://vermar.live/#playa-la-guardia): 36.7405, -3.59608; etiquetas chiringuito, familiar, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Playa de Salobreña (Salobreña)](https://vermar.live/#playa-salobrena): 36.739, -3.59; etiquetas chiringuito, accesible, familiar; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Poniente (Motril)](https://vermar.live/#playa-poniente-motril): 36.71879, -3.54271; etiquetas chiringuito, accesible, familiar, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Playa Granada (Motril)](https://vermar.live/#playa-playa-granada): 36.718, -3.522; etiquetas chiringuito, accesible, aparcamiento; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Carchuna (Motril)](https://vermar.live/#playa-carchuna): 36.69544, -3.44112; etiquetas accesible, aparcamiento; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Calahonda (Motril)](https://vermar.live/#playa-calahonda-granada): 36.69877, -3.41596; etiquetas accesible, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Castell de Ferro (Gualchos)](https://vermar.live/#playa-castell-de-ferro): 36.72184, -3.35777; etiquetas chiringuito, accesible, familiar; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [La Mamola (Polopos)](https://vermar.live/#playa-la-mamola): 36.74565, -3.28008; etiquetas chiringuito, familiar, tranquila, aparcamiento; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [Melicena (Sorvilán)](https://vermar.live/#playa-melicena): 36.75119, -3.23572; etiquetas chiringuito, accesible, familiar, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
-- [La Rábita (Albuñol)](https://vermar.live/#playa-la-rabita): 36.74698, -3.17117; etiquetas chiringuito, accesible, familiar; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [El Playazo (Nerja)](https://vermar.live/playa/el-playazo): 36.74268, -3.89569; etiquetas chiringuito, aparcamiento, tranquila, familiar; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [La Torrecilla (Nerja)](https://vermar.live/playa/la-torrecilla): 36.74164, -3.8827; etiquetas chiringuito, accesible, familiar; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Calahonda (Nerja)](https://vermar.live/playa/calahonda-nerja): 36.74484, -3.87509; etiquetas —; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Burriana (Nerja)](https://vermar.live/playa/burriana): 36.744, -3.868; etiquetas chiringuito, accesible, familiar; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Maro (Nerja)](https://vermar.live/playa/maro): 36.75369, -3.83432; etiquetas chiringuito; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Cala del Cañuelo (Nerja)](https://vermar.live/playa/canuelo): 36.74484, -3.78994; etiquetas chiringuito, tranquila, nudista; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Cantarriján (Almuñécar)](https://vermar.live/playa/cantarrijan): 36.73722, -3.77583; etiquetas chiringuito, nudista, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [La Herradura (La Herradura)](https://vermar.live/playa/la-herradura): 36.732, -3.743; etiquetas chiringuito, accesible, familiar, aparcamiento; cámara piloto en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Cotobro (Almuñécar)](https://vermar.live/playa/cotobro): 36.73327, -3.71525; etiquetas accesible, familiar, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [San Cristóbal (Almuñécar)](https://vermar.live/playa/san-cristobal): 36.728, -3.694; etiquetas chiringuito, accesible, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Puerta del Mar (Almuñécar)](https://vermar.live/playa/puerta-del-mar): 36.729, -3.687; etiquetas accesible, familiar, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Velilla (Almuñécar)](https://vermar.live/playa/velilla): 36.73861, -3.66861; etiquetas chiringuito, accesible, familiar, tranquila, aparcamiento; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [El Tesorillo (Almuñécar)](https://vermar.live/playa/tesorillo): 36.74355, -3.66293; etiquetas chiringuito, familiar, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [La Guardia (Salobreña)](https://vermar.live/playa/la-guardia): 36.7405, -3.59608; etiquetas chiringuito, familiar, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Playa de Salobreña (Salobreña)](https://vermar.live/playa/salobrena): 36.739, -3.59; etiquetas chiringuito, accesible, familiar; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Poniente (Motril)](https://vermar.live/playa/poniente-motril): 36.71879, -3.54271; etiquetas chiringuito, accesible, familiar, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Playa Granada (Motril)](https://vermar.live/playa/playa-granada): 36.718, -3.522; etiquetas chiringuito, accesible, aparcamiento; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Carchuna (Motril)](https://vermar.live/playa/carchuna): 36.69544, -3.44112; etiquetas accesible, aparcamiento; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Calahonda (Motril)](https://vermar.live/playa/calahonda-granada): 36.69877, -3.41596; etiquetas accesible, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Castell de Ferro (Gualchos)](https://vermar.live/playa/castell-de-ferro): 36.72184, -3.35777; etiquetas chiringuito, accesible, familiar; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [La Mamola (Polopos)](https://vermar.live/playa/la-mamola): 36.74565, -3.28008; etiquetas chiringuito, familiar, tranquila, aparcamiento; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [Melicena (Sorvilán)](https://vermar.live/playa/melicena): 36.75119, -3.23572; etiquetas chiringuito, accesible, familiar, tranquila; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
+- [La Rábita (Albuñol)](https://vermar.live/playa/la-rabita): 36.74698, -3.17117; etiquetas chiringuito, accesible, familiar; cámara en instalación; patrocinio disponible desde 50 €/mes; zona de afiliado libre
 
 ## Contacto
 

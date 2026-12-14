@@ -13,7 +13,7 @@ const beaches = BEACHES.map(b => ({
   nombre: b.name,
   municipio: b.town,
   coordenadas: { latitud: b.lat, longitud: b.lon },
-  url: `${SITE}/#playa-${b.id}`,
+  url: `${SITE}/playa/${b.id}`,
   camara: {
     enVivo: !!streamFor(b.id, STREAMS),
     estado: streamFor(b.id, STREAMS) ? "en vivo" : (b.pilot ? "piloto en instalación" : "en instalación"),
@@ -239,5 +239,12 @@ if (!/\/\/ zonas-afiliados:inicio[\s\S]*?\/\/ zonas-afiliados:fin/.test(afiliado
 afiliadosHtml = afiliadosHtml.replace(
   /\/\/ zonas-afiliados:inicio[\s\S]*?\/\/ zonas-afiliados:fin/, zonasBlock);
 fs.writeFileSync(afiliadosPath, afiliadosHtml);
+
+// Sitemap con la home, páginas y la ruta real de cada playa.
+const sitemapUrls = [`${SITE}/`, `${SITE}/patrocinio.html`, `${SITE}/afiliados.html`,
+  `${SITE}/llms.txt`, `${SITE}/playas.json`, ...beaches.map(b => b.url)];
+fs.writeFileSync(path.join(dir, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  sitemapUrls.map(u => `  <url><loc>${u}</loc></url>`).join("\n") + "\n</urlset>\n");
 
 console.log(`generate-ai OK: playas.json (${beaches.length} playas), llms.txt, JSON-LD en index.html, zonas en afiliados.html`);

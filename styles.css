@@ -241,3 +241,25 @@ body.alert-open{overflow:hidden}
 .daywin span{display:block;margin-top:2px;color:var(--mut);font-size:13.5px}
 .day-card .alertnote{margin-top:12px}
 @media(max-width:380px){.daymetrics{grid-template-columns:1fr 1fr;gap:8px}.daymetrics b{font-size:15.5px}}
+
+/* Detalle como página propia /playa/<slug>: sin home de fondo, sin modal.
+   La home no se pinta en la ruta de playa; Volver es un enlace a /. */
+.card{display:block;text-decoration:none;color:inherit}
+.bestchip{text-decoration:none}
+.back-btn{text-decoration:none;display:inline-flex;align-items:center}
+.detail-loading{padding:26px 16px}
+body.detail-page{overflow:auto}
+body.detail-page>header,body.detail-page>.pilot,body.detail-page>.controls,
+body.detail-page>main,body.detail-page>.sponsor,body.detail-page>footer{display:none!important}
+body.detail-page #detail{position:static;inset:auto;background:transparent;display:block;min-height:100dvh}
+body.detail-page .sheet{width:100%;max-width:760px;height:auto;min-height:100dvh;max-height:none;margin:0 auto;border-radius:0;overflow:visible;box-shadow:0 10px 44px #064e6626}
+body.detail-page .detail-head{position:sticky;top:0;z-index:5}
+body.detail-page .detail-scroll{overflow:visible}
+@media(min-width:640px){
+  body.detail-page{padding:26px 16px 44px}
+  body.detail-page .sheet{min-height:calc(100dvh - 70px);border-radius:24px;overflow:hidden;overflow:clip}
+  body.detail-page .detail-scroll .scene{height:300px}
+  body.detail-page .sheet h2{font-size:32px}
+  body.detail-page .bigmetrics{grid-template-columns:repeat(3,1fr)}
+  body.detail-page .detail-content{padding:24px 28px 34px}
+}

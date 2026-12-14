@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<script>
+// Compatibilidad: los enlaces viejos /#playa-<slug> van a la ruta real
+// /playa/<slug> antes de pintar nada, sin pasar por la home.
+(function(){var m=location.hash.match(/^#playa-(.+)$/);if(m){try{location.replace("/playa/"+encodeURIComponent(decodeURIComponent(m[1]))+location.search);}catch(e){location.replace("/playa/"+m[1]+location.search);}}})();
+</script>
 <title>Vermar — ¿Cómo está la playa ahora? Costa Tropical</title>
 <meta name="description" content="¿Cómo está la playa ahora? Estado del mar de 23 playas de la Costa Tropical, de Nerja a La Rábita: oleaje, viento y temperatura del agua con semáforo orientativo. Cámaras en instalación, sin directo falso.">
 <link rel="canonical" href="https://vermar.live/">
@@ -43,7 +49,7 @@
       "item": {
         "@type": "Beach",
         "name": "El Playazo",
-        "url": "https://vermar.live/#playa-el-playazo",
+        "url": "https://vermar.live/playa/el-playazo",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.74268,
@@ -61,7 +67,7 @@
       "item": {
         "@type": "Beach",
         "name": "La Torrecilla",
-        "url": "https://vermar.live/#playa-la-torrecilla",
+        "url": "https://vermar.live/playa/la-torrecilla",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.74164,
@@ -79,7 +85,7 @@
       "item": {
         "@type": "Beach",
         "name": "Calahonda",
-        "url": "https://vermar.live/#playa-calahonda-nerja",
+        "url": "https://vermar.live/playa/calahonda-nerja",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.74484,
@@ -97,7 +103,7 @@
       "item": {
         "@type": "Beach",
         "name": "Burriana",
-        "url": "https://vermar.live/#playa-burriana",
+        "url": "https://vermar.live/playa/burriana",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.744,
@@ -115,7 +121,7 @@
       "item": {
         "@type": "Beach",
         "name": "Maro",
-        "url": "https://vermar.live/#playa-maro",
+        "url": "https://vermar.live/playa/maro",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.75369,
@@ -133,7 +139,7 @@
       "item": {
         "@type": "Beach",
         "name": "Cala del Cañuelo",
-        "url": "https://vermar.live/#playa-canuelo",
+        "url": "https://vermar.live/playa/canuelo",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.74484,
@@ -151,7 +157,7 @@
       "item": {
         "@type": "Beach",
         "name": "Cantarriján",
-        "url": "https://vermar.live/#playa-cantarrijan",
+        "url": "https://vermar.live/playa/cantarrijan",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.73722,
@@ -169,7 +175,7 @@
       "item": {
         "@type": "Beach",
         "name": "La Herradura",
-        "url": "https://vermar.live/#playa-la-herradura",
+        "url": "https://vermar.live/playa/la-herradura",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.732,
@@ -187,7 +193,7 @@
       "item": {
         "@type": "Beach",
         "name": "Cotobro",
-        "url": "https://vermar.live/#playa-cotobro",
+        "url": "https://vermar.live/playa/cotobro",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.73327,
@@ -205,7 +211,7 @@
       "item": {
         "@type": "Beach",
         "name": "San Cristóbal",
-        "url": "https://vermar.live/#playa-san-cristobal",
+        "url": "https://vermar.live/playa/san-cristobal",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.728,
@@ -223,7 +229,7 @@
       "item": {
         "@type": "Beach",
         "name": "Puerta del Mar",
-        "url": "https://vermar.live/#playa-puerta-del-mar",
+        "url": "https://vermar.live/playa/puerta-del-mar",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.729,
@@ -241,7 +247,7 @@
       "item": {
         "@type": "Beach",
         "name": "Velilla",
-        "url": "https://vermar.live/#playa-velilla",
+        "url": "https://vermar.live/playa/velilla",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.73861,
@@ -259,7 +265,7 @@
       "item": {
         "@type": "Beach",
         "name": "El Tesorillo",
-        "url": "https://vermar.live/#playa-tesorillo",
+        "url": "https://vermar.live/playa/tesorillo",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.74355,
@@ -277,7 +283,7 @@
       "item": {
         "@type": "Beach",
         "name": "La Guardia",
-        "url": "https://vermar.live/#playa-la-guardia",
+        "url": "https://vermar.live/playa/la-guardia",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.7405,
@@ -295,7 +301,7 @@
       "item": {
         "@type": "Beach",
         "name": "Playa de Salobreña",
-        "url": "https://vermar.live/#playa-salobrena",
+        "url": "https://vermar.live/playa/salobrena",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.739,
@@ -313,7 +319,7 @@
       "item": {
         "@type": "Beach",
         "name": "Poniente",
-        "url": "https://vermar.live/#playa-poniente-motril",
+        "url": "https://vermar.live/playa/poniente-motril",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.71879,
@@ -331,7 +337,7 @@
       "item": {
         "@type": "Beach",
         "name": "Playa Granada",
-        "url": "https://vermar.live/#playa-playa-granada",
+        "url": "https://vermar.live/playa/playa-granada",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.718,
@@ -349,7 +355,7 @@
       "item": {
         "@type": "Beach",
         "name": "Carchuna",
-        "url": "https://vermar.live/#playa-carchuna",
+        "url": "https://vermar.live/playa/carchuna",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.69544,
@@ -367,7 +373,7 @@
       "item": {
         "@type": "Beach",
         "name": "Calahonda",
-        "url": "https://vermar.live/#playa-calahonda-granada",
+        "url": "https://vermar.live/playa/calahonda-granada",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.69877,
@@ -385,7 +391,7 @@
       "item": {
         "@type": "Beach",
         "name": "Castell de Ferro",
-        "url": "https://vermar.live/#playa-castell-de-ferro",
+        "url": "https://vermar.live/playa/castell-de-ferro",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.72184,
@@ -403,7 +409,7 @@
       "item": {
         "@type": "Beach",
         "name": "La Mamola",
-        "url": "https://vermar.live/#playa-la-mamola",
+        "url": "https://vermar.live/playa/la-mamola",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.74565,
@@ -421,7 +427,7 @@
       "item": {
         "@type": "Beach",
         "name": "Melicena",
-        "url": "https://vermar.live/#playa-melicena",
+        "url": "https://vermar.live/playa/melicena",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.75119,
@@ -439,7 +445,7 @@
       "item": {
         "@type": "Beach",
         "name": "La Rábita",
-        "url": "https://vermar.live/#playa-la-rabita",
+        "url": "https://vermar.live/playa/la-rabita",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 36.74698,
@@ -457,6 +463,10 @@
 <!-- playas-jsonld:fin -->
 </head>
 <body>
+<script>
+// En /playa/<slug> la home ni se pinta: solo la página de la playa.
+if(/^\/playa\/[^/]+\/?$/.test(location.pathname))document.body.classList.add("detail-open","detail-page");
+</script>
 <header>
   <div class="brand"><span class="wave">🌊</span><div><h1>Vermar</h1><p id="tagline">¿Cómo está la playa ahora?</p></div></div>
   <nav class="langs" aria-label="Idioma">
@@ -492,18 +502,18 @@
   <p><a href="https://gnpt-solutions.onrender.com" target="_blank" rel="noopener">Un proyecto de GNPT Solutions</a></p>
 </footer>
 
-<div id="detail" hidden role="dialog" aria-modal="true" aria-label="Vermar">
+<div id="detail" hidden aria-label="Vermar">
   <div class="sheet">
     <div class="detail-head">
       <div class="detail-nav">
-        <button id="close" class="back-btn" aria-label="Volver">← <span id="backLabel">Volver</span></button>
+        <a id="close" class="back-btn" href="/" aria-label="Volver">← <span id="backLabel">Volver</span></a>
         <div class="detail-brand"><span aria-hidden="true">🌊</span> Vermar</div>
         <nav class="langs detail-langs" aria-label="Idioma">
           <button data-lang="es" class="on">ES</button><button data-lang="en">EN</button><button data-lang="de">DE</button>
         </nav>
       </div>
     </div>
-    <div class="detail-scroll"><div id="detailBody"></div></div>
+    <div class="detail-scroll"><div id="detailBody"><p class="loading detail-loading">Mirando el mar…</p></div></div>
   </div>
 </div>
 

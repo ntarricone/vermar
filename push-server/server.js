@@ -115,7 +115,7 @@ async function evaluate(force = false) {
     const { title, body } = alertText(sub.sport, best.beach.name, best.win, sub.lang);
     const ok = await sendTo(sub, {
       title, body, id: sub.id,
-      url: `https://vermar.live/?utm_source=push&utm_medium=alerta&utm_campaign=${sub.sport}#playa-${best.beach.id}`,
+      url: `https://vermar.live/playa/${best.beach.id}?utm_source=push&utm_medium=alerta&utm_campaign=${sub.sport}`,
     });
     if (ok) { sub.lastAlertDate = madridDate(); sub.candidate = null; sent++; }
   }

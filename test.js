@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -68,7 +68,7 @@ for (const [i, b] of BEACHES.entries()) {
   assert.strictEqual(p.nombre, b.name);
   assert.strictEqual(p.municipio, b.town);
   assert.deepStrictEqual(p.coordenadas, { latitud: b.lat, longitud: b.lon });
-  assert.strictEqual(p.url, `https://vermar.live/#playa-${b.id}`);
+  assert.strictEqual(p.url, `https://vermar.live/playa/${b.id}`);
   assert.strictEqual(p.camara.enVivo, false, "ninguna cámara en vivo inventada");
   assert.strictEqual(p.patrocinio.precioEurMesTemporada, 50);
   assert.strictEqual(p.patrocinio.disponible, true);
@@ -89,7 +89,7 @@ assert.ok(llms.includes("NO hay cámaras en vivo"));
 assert.ok(llms.includes("https://vermar.live/playas.json"));
 for (const txt of ["Básico 50", "Destacado 90", "Exclusivo 150", "playa concreta 50", "zona 120", "patrocinador"])
   assert.ok(llms.includes(txt), "llms incluye " + txt);
-for (const b of BEACHES) assert.ok(llms.includes(`#playa-${b.id}`), "llms enlaza " + b.id);
+for (const b of BEACHES) assert.ok(llms.includes(`/playa/${b.id}`), "llms enlaza " + b.id);
 const robots = fs.readFileSync("robots.txt", "utf8");
 for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot"])
   assert.ok(robots.includes(`User-agent: ${bot}`), "robots permite " + bot);
@@ -108,7 +108,19 @@ const itemList = [...indexHtml.matchAll(/<script type="application\/ld\+json">([
   .map(([, j]) => JSON.parse(j)).find(x => x["@type"] === "ItemList");
 assert.strictEqual(itemList.numberOfItems, BEACHES.length);
 assert.strictEqual(itemList.itemListElement[7].item.name, "La Herradura");
-assert.ok(fs.readFileSync("app.js", "utf8").includes("#playa-"), "enlace profundo por playa");
+assert.ok(fs.readFileSync("app.js", "utf8").includes("beachPath"), "ruta real por playa");
+// Ruta real /playa/<slug>, compatibilidad con el hash viejo.
+assert.strictEqual(beachPath("el-playazo"), "/playa/el-playazo");
+assert.strictEqual(beachIdFromPath("/playa/el-playazo"), "el-playazo");
+assert.strictEqual(beachIdFromPath("/playa/el-playazo/"), "el-playazo");
+assert.strictEqual(beachIdFromPath("/playa/no-existe"), null);
+assert.strictEqual(beachRouteSlug("/playa/no-existe"), "no-existe");
+assert.strictEqual(beachIdFromPath("/"), null);
+assert.strictEqual(beachIdFromHash("#playa-la-herradura"), "la-herradura");
+assert.strictEqual(beachIdFromHash("#playa-no-existe"), null);
+assert.strictEqual(beachIdFromHash(""), null);
+const sitemap = fs.readFileSync("sitemap.xml", "utf8");
+for (const b of BEACHES) assert.ok(sitemap.includes(`https://vermar.live/playa/${b.id}`), "sitemap " + b.id);
 
 // Directo real por playa: vacío por defecto (sin directo falso), solo embeds de YouTube.
 assert.deepStrictEqual(Object.keys(STREAMS).sort(), BEACHES.map(b => b.id).sort());
@@ -375,7 +387,7 @@ for (const txt of ['class="detail-head"', 'id="backLabel"', 'class="detail-brand
   assert.ok(idx.includes(txt), "cabecera detalle incluye " + txt);
 assert.ok(idx.indexOf("detail-head") < idx.indexOf("detail-scroll"), "cabecera fuera del scroll");
 for (const txt of [".detail-head{flex:none", "height:100dvh", ".detail-scroll{flex:1;overflow-y:auto",
-  "body.detail-open{overflow:hidden}", ".back-btn{flex:none;min-height:44px", ".detail-banner{"])
+  "body.detail-page>header", ".back-btn{flex:none;min-height:44px", ".detail-banner{"])
   assert.ok(css.includes(txt), "css detalle incluye " + txt);
 for (const [l, back] of [["es","Volver"],["en","Back"],["de","Zurück"]])
   assert.strictEqual(T[l].back, back);
@@ -390,6 +402,17 @@ assert.ok(appJs.indexOf("${banner}") < appJs.indexOf("detail-content"), "conteni
 // Volver no se corta: sin la regla antigua que lo ponía absoluto a la derecha.
 assert.ok(!css.includes("#close{position:absolute"), "sin #close absoluto antiguo");
 assert.ok(css.includes(".detail-nav{display:grid"), "cabecera detalle en rejilla sin desborde");
+// Detalle como página propia: sin home de fondo, sin modal, un solo popup.
+for (const txt of ["body.detail-page #detail{position:static", "body.detail-page .sheet{",
+  "body.detail-page>main", "display:none!important"])
+  assert.ok(css.includes(txt), "css página playa incluye " + txt);
+assert.ok(!idx.includes('role="dialog" aria-modal="true" aria-label="Vermar"'), "detalle sin modal");
+assert.ok(idx.includes('<base href="/">'), "assets desde la raíz en /playa/<slug>");
+assert.ok(idx.includes('id="close" class="back-btn" href="/"'), "volver es enlace a la home");
+assert.ok(appJs.includes('href="${beachPath(b.id)}"'), "tarjetas enlazan a la ruta real");
+assert.ok(appJs.includes("un solo popup cada vez") || appJs.includes("Un solo popup cada vez"),
+  "alertas y día nunca apilados");
+assert.ok(appJs.includes("closeAlertPopup(null)"), "abrir el día cierra alertas");
 // Home sin ruido: zona elegida discreta y recordada, filtros tras botón.
 for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zone-current",
   "stretchChosen", "zonePickerOpen", "filtersOpen", "cambiar"])

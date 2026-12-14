@@ -24,6 +24,26 @@ const BEACHES = [
   { id: "la-rabita", name: "La Rábita", town: "Albuñol", lat: 36.74698, lon: -3.17117 },
 ];
 
+// Ruta real por playa: /playa/<slug> (Render reescribe /* a index.html).
+// Los enlaces viejos /#playa-<slug> redirigen a la ruta nueva.
+const beachPath = id => `/playa/${id}`;
+const beachRouteSlug = pathname => {
+  const m = String(pathname || "").match(/^\/playa\/([^/]+)\/?$/);
+  if (!m) return null;
+  try { return decodeURIComponent(m[1]); } catch { return m[1]; }
+};
+const beachIdFromPath = pathname => {
+  const slug = beachRouteSlug(pathname);
+  return slug && BEACHES.some(b => b.id === slug) ? slug : null;
+};
+const beachIdFromHash = hash => {
+  const m = String(hash || "").match(/^#playa-(.+)$/);
+  if (!m) return null;
+  let slug = m[1];
+  try { slug = decodeURIComponent(slug); } catch { /* slug tal cual */ }
+  return BEACHES.some(b => b.id === slug) ? slug : null;
+};
+
 // Patrocinador específico por playa, por slug. null = hueco libre (se muestra el demo).
 // Para cargar uno real: { name: "Nombre", text: { es: "...", en: "...", de: "..." },
 //   url: "https://...", logo: "https://..." }  (logo opcional, text puede ser string)
@@ -749,7 +769,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY };
+if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -807,13 +827,12 @@ function render() {
   document.getElementById("bestBox").innerHTML = best.length ? `
     <div class="best" title="${t.bestNote}"><strong>⭐ ${t.bestToday}</strong>
     <div class="bestrow">${best.map(id => { const b = BEACHES.find(x => x.id === id), d = data[id];
-      return `<button class="bestchip" data-best="${id}"><span class="dot ${light(d.wave, d.wind)}"></span>${esc(b.name)} · ${fmt(d.wave, 2)} m</button>`; }).join("")}</div></div>` : "";
-  document.querySelectorAll("[data-best]").forEach(c => c.onclick = () => openDetail(c.dataset.best));
+      return `<a class="bestchip" href="${beachPath(id)}"><span class="dot ${light(d.wave, d.wind)}"></span>${esc(b.name)} · ${fmt(d.wave, 2)} m</a>`; }).join("")}</div></div>` : "";
   if (!visible.length) { grid.innerHTML = `<p class="loading">${t.noResults}</p>`; return; }
   grid.innerHTML = visible.map(b => {
     const d = data[b.id]; if (!d) return "";
     const l = light(d.wave, d.wind);
-    return `<button class="card" data-id="${b.id}" aria-label="${b.name}">
+    return `<a class="card" href="${beachPath(b.id)}" aria-label="${b.name}">
       <div class="scene"><span class="cam${streamFor(b.id) ? " live" : ""}">${streamFor(b.id) ? t.camLive : `📷 ${b.pilot ? t.camPilot : t.camSoon}`}</span></div>
       <div class="body">
         <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town}</p></div>
@@ -829,9 +848,8 @@ function render() {
         ${sponsorFor(b.id)
           ? `<p class="sponsor-slot real">${t.sponsoredBy} ${esc(sponsorFor(b.id).name)}</p>`
           : `<p class="sponsor-slot">${t.sponsorCard}</p>`}
-      </div></button>`;
+      </div></a>`;
   }).join("");
-  grid.querySelectorAll(".card").forEach(c => c.onclick = () => openDetail(c.dataset.id));
 }
 
 // Popup único de alertas push: solo con intención náutica y nunca repetido.
@@ -847,9 +865,13 @@ function closeAlertPopup(pref) {
 }
 function maybeShowAlertPopup(beach, forced = false) {
   const root = document.getElementById("alertPopup");
+  const dayRoot = document.getElementById("dayPopup");
+  if (dayRoot && !dayRoot.hidden) return; // un solo popup cada vez
   if (!root || !root.hidden || !shouldShowAlertPopup(loadAlertPref(localStorage), forced)) return;
   clearTimeout(alertPopupTimer);
   alertPopupTimer = setTimeout(async () => {
+    const dayRootNow = document.getElementById("dayPopup");
+    if (dayRootNow && !dayRootNow.hidden) return;
     if (!root.hidden || !shouldShowAlertPopup(loadAlertPref(localStorage), forced)) return;
     const t = T[lang];
     const pref = loadAlertPref(localStorage);
@@ -970,6 +992,10 @@ function closeDayPopup() {
 function showDayPopup(beach, f) {
   const root = document.getElementById("dayPopup");
   if (!root || !f) return;
+  // Un solo popup cada vez: el día manda sobre el de alertas.
+  clearTimeout(alertPopupTimer);
+  const alertRoot = document.getElementById("alertPopup");
+  if (alertRoot && !alertRoot.hidden) closeAlertPopup(null);
   const t = T[lang];
   // Intención: con el filtro de deportes náuticos, el tramo es para el
   // deporte guardado en alertas o el primero del spot; sin filtro, baño.
@@ -1043,8 +1069,12 @@ function moreBlock(b, t) {
 function openDetail(id, keepScroll = false) {
   const t = T[lang], b = BEACHES.find(x => x.id === id), d = data[id];
   if (!b || !d) return;
-  // URL estable por playa (la que publica playas.json): /#playa-<slug>
-  if (location.hash !== `#playa-${id}`) history.replaceState(null, "", `#playa-${id}`);
+  // Página propia por playa: /playa/<slug>. Sin modal sobre la home.
+  document.title = `${b.name} · ${b.town} — Vermar`;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = location.origin + beachPath(id);
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  if (ogUrl) ogUrl.content = location.origin + beachPath(id);
   const l = light(d.wave, d.wind);
   const share = encodeURIComponent(t.shareText(b.name, t[l]) + " " + location.href);
   const sponsor = sponsorFor(b.id);
@@ -1108,16 +1138,13 @@ function openDetail(id, keepScroll = false) {
   const athletes = document.querySelector("#detailBody .athletes");
   if (athletes) athletes.addEventListener("toggle", () => { if (athletes.open) maybeShowAlertPopup(b); });
   document.getElementById("detail").hidden = false;
-  document.body.classList.add("detail-open");
+  document.body.classList.add("detail-open", "detail-page");
   if (!keepScroll) document.querySelector(".detail-scroll").scrollTop = 0;
 }
 
 function closeDetail() {
-  closeDayPopup();
-  openDetailId = null;
-  document.getElementById("detail").hidden = true;
-  document.body.classList.remove("detail-open");
-  history.replaceState(null, "", location.pathname);
+  // Volver a la home: el detalle es una ruta, no un modal que se cierra.
+  location.assign("/");
 }
 
 if (typeof document !== "undefined") {
@@ -1126,42 +1153,51 @@ if (typeof document !== "undefined") {
     if (openDetailId) openDetail(openDetailId, true);
   });
   document.getElementById("search").addEventListener("input", e => { query = e.target.value; render(); });
-  document.getElementById("close").onclick = closeDetail;
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
     if (dayPopupDismiss) dayPopupDismiss();
     else if (alertPopupDismiss) alertPopupDismiss();
     else if (openDetailId) closeDetail();
   });
-  // Enlace profundo /#playa-<slug>: abrir el detalle en cuanto haya datos de esa playa.
-  const hashBeach = () => {
-    const m = location.hash.match(/^#playa-(.+)$/);
-    if (m && data[m[1]]) openDetail(m[1]);
+  // Compatibilidad: /#playa-<slug> redirige a la ruta real /playa/<slug>.
+  const hashId = beachIdFromHash(location.hash);
+  if (hashId) location.replace(beachPath(hashId) + location.search);
+  const routeSlug = beachRouteSlug(location.pathname);
+  const routeId = beachIdFromPath(location.pathname);
+  if (routeSlug && !routeId) location.replace("/");
+  if (routeId) {
+    document.body.classList.add("detail-open", "detail-page");
+    document.getElementById("detail").hidden = false;
+    openDetailId = routeId;
+  }
+  const showRouteDetail = keepScroll => {
+    if (routeId && data[routeId]) openDetail(routeId, keepScroll);
   };
-  document.getElementById("detail").addEventListener("click", e => {
-    if (e.target.id === "detail") closeDetail();
-  });
   // 1) Pintar ya con la última lectura buena si existe: semáforo visible sin esperar a la red.
   const cached = loadCache(localStorage);
   if (cached) { data = cached.data; for (const id of Object.keys(data)) staleIds.add(id); }
   render();
-  hashBeach();
+  showRouteDetail(false);
   // ?alertas=1: volver a ver el popup aunque esté descartado, sin tocar la preferencia.
   if (alertPopupForced(location.search)) maybeShowAlertPopup(null, true);
   // 2) Refrescar playa a playa: un fallo no tumba al resto ni borra la caché de esa playa.
   let fresh = 0;
-  Promise.all(BEACHES.map(async b => {
+  const toFetch = routeId ? BEACHES.filter(b => b.id === routeId) : BEACHES;
+  Promise.all(toFetch.map(async b => {
     try {
       data[b.id] = await fetchBeach(b);
       staleIds.delete(b.id);
       fresh++;
       saveCache(localStorage, data);
       render();
+      if (routeId && b.id === routeId) showRouteDetail(true);
     } catch { /* se queda la lectura en caché de esta playa, si la había */ }
   })).then(() => {
-    if (fresh > 0) { render(); hashBeach(); }
-    else if (!Object.keys(data).length)
+    if (fresh > 0) { render(); showRouteDetail(true); }
+    else if (!Object.keys(data).length && !routeId)
       document.getElementById("grid").innerHTML = `<p class="loading">${T[lang].error}</p>`;
+    else if (routeId && !data[routeId])
+      document.getElementById("detailBody").innerHTML = `<p class="loading detail-loading">${T[lang].error}</p>`;
     // Si todo falló pero hay caché, el semáforo en caché se queda con su hora y etiqueta.
   });
 }
