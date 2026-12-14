@@ -31,15 +31,56 @@
         "incluye": "ambos huecos para el mismo negocio (descuento sobre 90+50) y nadie más en esa playa"
       }
     },
+    "packZona": {
+      "descuento": "−20% frente a Principal suelto por playa",
+      "incluye": "Principal en todas las playas de la zona; visible en la home del tramo y en el detalle de cada playa sin Principal propio",
+      "zonas": [
+        {
+          "zona": "Nerja",
+          "playas": 6,
+          "precioEurMesTemporada": 432,
+          "precioSinDescuento": 540,
+          "patrocinador": null
+        },
+        {
+          "zona": "Almuñécar · La Herradura",
+          "playas": 7,
+          "precioEurMesTemporada": 504,
+          "precioSinDescuento": 630,
+          "patrocinador": null
+        },
+        {
+          "zona": "Salobreña",
+          "playas": 2,
+          "precioEurMesTemporada": 144,
+          "precioSinDescuento": 180,
+          "patrocinador": null
+        },
+        {
+          "zona": "Motril",
+          "playas": 4,
+          "precioEurMesTemporada": 288,
+          "precioSinDescuento": 360,
+          "patrocinador": null
+        },
+        {
+          "zona": "Castell de Ferro · La Rábita",
+          "playas": 4,
+          "precioEurMesTemporada": 288,
+          "precioSinDescuento": 360,
+          "patrocinador": null
+        }
+      ]
+    },
     "escalaPorAlcanceEurMesTemporada": {
       "playaConcreta": 50,
-      "zona": 120,
+      "packZonaDesde": 144,
       "homeCostaTropical": 250,
       "patrocinadorPrincipal": 500
     },
     "escalaEurMesTemporada": {
       "playaConcreta": 50,
-      "zona": 120,
+      "packZonaDesde": 144,
       "homeCostaTropical": 250,
       "patrocinadorPrincipal": 500
     },

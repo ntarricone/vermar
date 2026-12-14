@@ -2,7 +2,7 @@
 
 Esquema mínimo en `servidor/schema.sql` (PostgreSQL, para el servidor
 central de cámaras). Tablas: `zonas`, `playas`, `camaras`, `negocios`,
-`huecos`, `leads`, `busquedas`, `incidencias`.
+`huecos`, `pagos`, `leads`, `busquedas`, `incidencias`.
 
 ## Decisiones
 
@@ -19,6 +19,18 @@ central de cámaras). Tablas: `zonas`, `playas`, `camaras`, `negocios`,
   backoffice para decidir qué playa o zona agregar.
 - **Cámaras**: `rtsp_url` solo vive en el servidor, nunca llega al
   navegador. `ultimo_latido` permite marcar caída y crear incidencia.
+- **Imagen de banner**: el banner no es solo texto. En gestión se sube
+  foto/logo con recorte apaisado 3:1 y previsualización tal como se verá
+  en la franja pública. Demo: dataURL en `localStorage`. Producción: el
+  servidor central recibe el archivo (validar tipo/tamaño, recortar a
+  1200×400, servir desde CDN) y guarda la URL en
+  `huecos.banner_foto_url`; la web pública usa esa imagen en la franja
+  principal, el bloque secundario y la franja de zona.
+- **Negocios y pagos**: ficha con móvil WhatsApp y email de contacto
+  (`negocios.whatsapp/email`), botón `wa.me` a la marca desde gestión y
+  alta completa desde el backoffice. `pagos` guarda estado, importe,
+  próximo cobro y método por negocio/hueco; en producción el cobro será
+  Stripe desde el panel del negocio, nunca datos de tarjeta en Vermar.
 - **Seguridad**: el backoffice no debe recibir datos reales hasta que el
   servidor verifique el token de Google de `hola.vermar.live@gmail.com`
   (firma, audiencia y correo). La puerta actual es solo visual.

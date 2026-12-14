@@ -104,3 +104,19 @@ create table incidencias (
   resuelta_en timestamptz
 );
 create index incidencias_estado_idx on incidencias(estado, prioridad);
+
+-- Pagos de cada negocio/hueco: estado, importe, próximo cobro y método.
+create table pagos (
+  id uuid primary key default gen_random_uuid(),
+  negocio_id uuid not null references negocios(id),
+  hueco_id uuid references huecos(id),
+  importe numeric(10,2) not null,
+  estado text not null default 'pendiente'
+    check (estado in ('al día','pendiente','primer mes gratis','impagado')),
+  metodo text check (metodo in ('Stripe / tarjeta','Transferencia','Bizum','Efectivo')),
+  proximo_cobro date,
+  cobrado_en timestamptz,
+  creado_en timestamptz not null default now()
+);
+create index pagos_negocio_idx on pagos(negocio_id);
+create index pagos_proximo_idx on pagos(proximo_cobro);

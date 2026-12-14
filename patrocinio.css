@@ -30,3 +30,5 @@ main.page{display:block;max-width:860px;padding:0 16px}
 .reach td{padding:13px 16px;font-size:15.5px;border-bottom:1px solid #e6f0f3}
 .reach tr:last-child td{border-bottom:0}
 .reachprice{text-align:right;font-weight:800;color:var(--sea);white-space:nowrap}
+
+.zone-cta{padding:11px 18px;font-size:14.5px}

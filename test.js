@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, sponsorsFor, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, sponsorsFor, ZONES, ZONE_SPONSORS, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -15,7 +15,9 @@ assert.ok(html.includes("sin directo falso"));
 assert.ok(html.includes("gnpt-solutions.onrender.com"));
 assert.ok(html.includes("wa.me"));
 const pat = fs.readFileSync("patrocinio.html", "utf8");
-for (const price of ['"90"', '"50"', '"130"', '"120"', '"250"', '"500"']) assert.ok(pat.includes(price), "escala " + price);
+for (const price of ['"90"', '"50"', '"130"', '"144"', '"250"', '"500"']) assert.ok(pat.includes(price), "escala " + price);
+assert.ok(!pat.includes('"120"'), "sin precio zona viejo 120");
+for (const txt of ["Pack zona", "−20%", "zonePacks", "Quiero este pack"]) assert.ok(pat.includes(txt), "pack zona " + txt);
 assert.ok(!pat.includes('"150"'), "sin precio viejo 150");
 assert.ok(!pat.includes("logo sobre la imagen de la cámara cuando exista"), "sin logo sobre la cámara");
 // Una escala principal (niveles) y alcance secundario en tabla, sin QR ni audiencia inventada.
@@ -43,6 +45,13 @@ assert.ok(SPONSOR_TIERS.exclusivo < SPONSOR_TIERS.principal + SPONSOR_TIERS.secu
 assert.deepStrictEqual(Object.keys(SPONSORS).sort(), BEACHES.map(b => b.id).sort());
 assert.ok(Object.values(SPONSORS).every(s => s.principal === null && s.secundario === null), "sin patrocinadores inventados");
 assert.strictEqual(SPONSOR_WHATSAPP, "34652238918");
+// Zonas de venta: 5 zonas cubren las 23 playas una sola vez; pack −20%.
+assert.strictEqual(ZONES.length, 5);
+assert.deepStrictEqual(ZONES.flatMap(z => z.beaches).sort(), BEACHES.map(b => b.id).sort(), "zonas cubren 23 playas");
+assert.deepStrictEqual(ZONES.map(z => zonePackPrice(z)), [432, 504, 144, 288, 288]);
+assert.strictEqual(zoneForBeach("la-herradura").id, "almunecar-la-herradura");
+assert.ok(Object.values(ZONE_SPONSORS).every(v => v === null), "sin patrocinador de zona inventado");
+assert.strictEqual(zoneSponsorForBeach("la-herradura"), null);
 for (const b of BEACHES) {
   assert.strictEqual(sponsorFor(b.id), null);
   const url = sponsorWhatsAppUrl(b, "es");
@@ -90,9 +99,9 @@ for (const [i, b] of BEACHES.entries()) {
 }
 assert.ok(playas.camaras.includes("no hay cámaras en vivo"));
 assert.deepStrictEqual(playas.patrocinio.escalaEurMesTemporada,
-  { playaConcreta: 50, zona: 120, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
+  { playaConcreta: 50, packZonaDesde: 144, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
 assert.deepStrictEqual(playas.patrocinio.escalaPorAlcanceEurMesTemporada,
-  { playaConcreta: 50, zona: 120, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
+  { playaConcreta: 50, packZonaDesde: 144, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
 assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.principal.precio, 90);
 assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.secundario.precio, 50);
 assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.exclusivo.precio, 130);
@@ -105,7 +114,7 @@ const llms = fs.readFileSync("llms.txt", "utf8");
 assert.ok(llms.startsWith("# Vermar"));
 assert.ok(llms.includes("NO hay cámaras en vivo"));
 assert.ok(llms.includes("https://vermar.live/playas.json"));
-for (const txt of ["Principal 90", "Secundario 50", "Exclusivo 130", "playa concreta desde 50", "zona 120", "patrocinador", "sin logo sobre la cámara"])
+for (const txt of ["Principal 90", "Secundario 50", "Exclusivo 130", "playa concreta desde 50", "pack zona desde 144", "patrocinador", "sin logo sobre la cámara"])
   assert.ok(llms.includes(txt), "llms incluye " + txt);
 for (const b of BEACHES) assert.ok(llms.includes(`/playa/${b.id}`), "llms enlaza " + b.id);
 const robots = fs.readFileSync("robots.txt", "utf8");

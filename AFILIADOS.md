@@ -6,7 +6,7 @@ ni de la relación con los negocios.
 
 Precios de referencia vigentes (ver `patrocinio.html`): en su playa Principal
 90 €/mes de temporada, Secundario 50 €/mes (otra categoría) y Exclusivo
-130 €/mes (ambos huecos); por alcance playa desde 50, zona 120, home Costa Tropical 250, patrocinador principal
+130 €/mes (ambos huecos); por alcance playa desde 50, pack zona desde 144 (−20% Principal todas las playas de la zona), home Costa Tropical 250, patrocinador principal
 500 €/mes. Sin permanencia para el patrocinador.
 
 **Ninguna cifra de este documento es una promesa de ingresos.** Las

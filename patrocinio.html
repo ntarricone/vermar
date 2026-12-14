@@ -25,7 +25,7 @@
     { "@type": "Offer", "name": "Patrocinador principal de tu playa en Vermar", "price": "90", "priceCurrency": "EUR", "description": "Franja apaisada con tu logo justo bajo la cámara, en móvil y escritorio, botón de reservas por WhatsApp e informe de clics. Sin logo sobre la cámara. Precio por mes de temporada, sin permanencia." },
     { "@type": "Offer", "name": "Patrocinador secundario de tu playa en Vermar", "price": "50", "priceCurrency": "EUR", "description": "Para un negocio de otra categoría que no compita con el principal: franja discreta más abajo en móvil y lateral en escritorio. Precio por mes de temporada, sin permanencia." },
     { "@type": "Offer", "name": "Patrocinador exclusivo de tu playa en Vermar", "price": "130", "priceCurrency": "EUR", "description": "Ambos huecos para tu negocio, con descuento sobre 90+50, y nadie más en esa playa. Precio por mes de temporada, sin permanencia." },
-    { "@type": "Offer", "name": "Patrocinio de zona en Vermar", "price": "120", "priceCurrency": "EUR", "description": "Varias playas de una zona, precio por mes de temporada, sin permanencia." },
+    { "@type": "Offer", "name": "Pack zona Vermar: Principal en todas las playas de una zona, −20%", "price": "144", "priceCurrency": "EUR", "description": "Desde 144 €/mes de temporada según la zona (Salobreña 144, Motril y Castell de Ferro · La Rábita 288, Nerja 432, Almuñécar · La Herradura 504), 20% de descuento frente a comprar cada playa suelta a 90 €. Visible en la home del tramo y en cada playa de la zona sin Principal propio. Sin permanencia." },
     { "@type": "Offer", "name": "Patrocinio de la home Costa Tropical en Vermar", "price": "250", "priceCurrency": "EUR", "description": "Portada de Vermar, precio por mes de temporada, sin permanencia." },
     { "@type": "Offer", "name": "Patrocinador principal de Vermar", "price": "500", "priceCurrency": "EUR", "description": "Toda Vermar: logo en cabecera y presencia en todas las playas, precio por mes de temporada, sin permanencia." }
   ]
@@ -55,6 +55,12 @@
     <h3 data-i="levelTitle">Elige tu nivel</h3>
     <p class="intro" data-i="levelIntro">€/mes de temporada, sin permanencia.</p>
     <div class="tiers" id="levels"></div>
+  </section>
+
+  <section id="zonas">
+    <h3 data-i="zoneTitle">Pack zona: todas tus playas, −20%</h3>
+    <p class="intro" data-i="zoneIntro">Principal en cada playa de tu zona, con 20% de descuento frente a comprarlas sueltas. Te ven en la home del tramo y en cada playa de la zona sin patrocinador principal propio. €/mes de temporada, sin permanencia.</p>
+    <div class="tiers" id="zonePacks"></div>
   </section>
 
   <section class="box pilotbox">
@@ -90,6 +96,9 @@ const T = {
     honest: "Estamos en piloto en La Herradura, sin cifras de audiencia inventadas.",
     levelTitle: "Elige tu nivel",
     levelIntro: "€/mes de temporada, sin permanencia.",
+    zoneTitle: "Pack zona: todas tus playas, −20%",
+    zoneIntro: "Principal en cada playa de tu zona, con 20% de descuento frente a comprarlas sueltas. Te ven en la home del tramo y en cada playa de la zona sin patrocinador principal propio. €/mes de temporada, sin permanencia.",
+    zoneBeaches: "playas", zoneCta: "Quiero este pack", zoneMsg: z => `Hola, quiero el pack zona ${z} en Vermar`,
     levels: [
       ["Principal", "90", "Dueño de la primera pantalla: tu logo en la franja justo bajo la cámara, botón de reservas por WhatsApp e informe de clics. Sin logo sobre la cámara: el directo limpio vende más."],
       ["Secundario", "50", "Para un negocio de otra categoría que no compita contigo: franja discreta más abajo en móvil y lateral en escritorio. Nunca otro chiringuito."],
@@ -98,7 +107,7 @@ const T = {
     pilotTitle: "Piloto: cámara gratis, primer mes gratis",
     pilotText: "Ponemos la cámara a cambio de tejado, wifi y luz. El primer negocio de cada playa no paga el primer mes. Directo real, nunca falso: plano general, sin audio.",
     reachTitle: "¿Quieres más alcance?",
-    reach: [["Tu playa, desde", "50"], ["Tu zona", "120"], ["Portada Costa Tropical", "250"], ["Patrocinador principal", "500"]],
+    reach: [["Tu playa, desde", "50"], ["Pack zona, desde", "144"], ["Portada Costa Tropical", "250"], ["Patrocinador principal", "500"]],
     reachNote: "Cuanto más genérico, más caro. Mismos precios de temporada, sin permanencia.",
     toAffiliates: "¿Conoces tu zona? Sé afiliado: 30% de lo cobrado →",
     back: "← Ver cómo está la playa ahora",
@@ -113,6 +122,9 @@ const T = {
     honest: "We are piloting in La Herradura, with no invented audience figures.",
     levelTitle: "Pick your level",
     levelIntro: "€ per season month, no lock-in.",
+    zoneTitle: "Area pack: all your beaches, −20%",
+    zoneIntro: "Main sponsor on every beach in your area, 20% off versus buying them one by one. You show on the stretch home and on every beach in the area without its own main sponsor. € per season month, no lock-in.",
+    zoneBeaches: "beaches", zoneCta: "I want this pack", zoneMsg: z => `Hi, I want the ${z} area pack on Vermar`,
     levels: [
       ["Main", "90", "Owner of the first screen: your logo in the strip right below the camera, WhatsApp booking button and a clicks report. No logo over the camera: a clean live feed sells more."],
       ["Secondary", "50", "For a business in another category that does not compete with the main sponsor: a discreet strip further down on mobile and a side rail on desktop. Never another beach bar."],
@@ -121,7 +133,7 @@ const T = {
     pilotTitle: "Pilot: free camera, first month free",
     pilotText: "We install the camera in exchange for roof, wifi and power. The first business on each beach pays nothing the first month. Real live feed, never fake: wide shot, no audio.",
     reachTitle: "Want more reach?",
-    reach: [["Your beach, from", "50"], ["Your area", "120"], ["Costa Tropical home page", "250"], ["Main sponsor", "500"]],
+    reach: [["Your beach, from", "50"], ["Area pack, from", "144"], ["Costa Tropical home page", "250"], ["Main sponsor", "500"]],
     reachNote: "The broader it gets, the more it costs. Same season prices, no lock-in.",
     toAffiliates: "Know your area? Be an affiliate: 30% of what is collected →",
     back: "← See how the beach looks right now",
@@ -136,6 +148,9 @@ const T = {
     honest: "Wir pilotieren in La Herradura, ohne erfundene Reichweiten.",
     levelTitle: "Wählen Sie Ihr Level",
     levelIntro: "€ pro Saisonmonat, ohne Bindung.",
+    zoneTitle: "Zonen-Paket: alle Ihre Strände, −20 %",
+    zoneIntro: "Hauptsponsor an jedem Strand Ihrer Zone, 20 % Rabatt gegenüber dem Einzelkauf. Sichtbar auf der Startseite des Abschnitts und an jedem Strand der Zone ohne eigenen Hauptsponsor. € pro Saisonmonat, ohne Bindung.",
+    zoneBeaches: "Strände", zoneCta: "Ich möchte dieses Paket", zoneMsg: z => `Hallo, ich möchte das Zonen-Paket ${z} auf Vermar`,
     levels: [
       ["Haupt", "90", "Inhaber des ersten Bildschirms: Ihr Logo in der Leiste direkt unter der Kamera, WhatsApp-Reservierungsbutton und Klickbericht. Kein Logo über der Kamera: ein sauberer Livestream verkauft mehr."],
       ["Zweit", "50", "Für ein Geschäft einer anderen Kategorie, das nicht mit dem Hauptsponsor konkurriert: diskrete Leiste weiter unten mobil und Seitenleiste am Desktop. Nie eine zweite Strandbar."],
@@ -144,13 +159,19 @@ const T = {
     pilotTitle: "Pilot: Kamera gratis, erster Monat gratis",
     pilotText: "Wir installieren die Kamera gegen Dach, WLAN und Strom. Das erste Geschäft an jedem Strand zahlt den ersten Monat nichts. Echter Livestream, nie falsch: weite Ansicht, kein Ton.",
     reachTitle: "Mehr Reichweite?",
-    reach: [["Ihr Strand, ab", "50"], ["Ihre Zone", "120"], ["Startseite Costa Tropical", "250"], ["Hauptsponsor", "500"]],
+    reach: [["Ihr Strand, ab", "50"], ["Zonen-Paket, ab", "144"], ["Startseite Costa Tropical", "250"], ["Hauptsponsor", "500"]],
     reachNote: "Je allgemeiner, desto teurer. Gleiche Saisonpreise, ohne Bindung.",
     toAffiliates: "Kennen Sie Ihre Zone? Partner werden: 30 % vom Eingezogenen →",
     back: "← Sehen, wie der Strand gerade ist",
     source: "Daten: Open-Meteo. Die Ampel ist nur eine Orientierung und ersetzt nicht die Flagge der Rettungsschwimmer.",
   },
 };
+
+
+const ZONE_PACKS = [
+  ["Nerja", 6], ["Almuñécar · La Herradura", 7], ["Salobreña", 2],
+  ["Motril", 4], ["Castell de Ferro · La Rábita", 4],
+].map(([name, n]) => ({ name, n, full: n * 90, pack: Math.round(n * 90 * 0.8) }));
 
 let lang = localStorage.getItem("vermar-lang") || "es";
 function render() {
@@ -163,6 +184,8 @@ function render() {
   document.getElementById("ctaBottom").href = wa;
   document.getElementById("levels").innerHTML = t.levels.map(([name, price, text], i) =>
     `<article class="tier${i === 0 ? " featured" : ""}"><h4>${name}</h4><p class="price">${price} <small>€/mes</small></p><p>${text}</p></article>`).join("");
+  document.getElementById("zonePacks").innerHTML = ZONE_PACKS.map(z =>
+    `<article class="tier"><h4>${z.name}</h4><p class="price">${z.pack} <small>€/mes</small></p><p>${z.n} ${t.zoneBeaches} · <s>${z.full} €</s> −20%</p><p><a class="cta zone-cta" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(t.zoneMsg(z.name))}">${t.zoneCta}</a></p></article>`).join("");
   document.getElementById("reach").innerHTML = t.reach.map(([name, price]) =>
     `<tr><td>${name}</td><td class="reachprice">${price} €/mes</td></tr>`).join("");
 }
