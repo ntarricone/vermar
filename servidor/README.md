@@ -69,3 +69,43 @@ Piloto del martes: si la cuenta de Hetzner no está, el mismo `emitir.sh` de
 la raíz del repo emite desde el PC de Nahuel en casa como puente temporal,
 y luego se mueve al servidor sin cambiar nada en la web (solo cambia quién
 empuja a YouTube; el embed es el mismo).
+
+## Base de datos (PostgreSQL)
+
+Migraciones versionadas en `servidor/migraciones/` (fuente de verdad;
+`schema.sql` es solo índice):
+
+- `001_inicial.sql` — zonas, playas, camaras, negocios, huecos, pagos,
+  leads, busquedas, incidencias.
+- `002_varias_camaras.sql` — varias cámaras por playa
+  (`nombre_punto`, `orden`) y hueco Principal por cámara.
+- `003_zonal.sql` — patrocinador zonal (`huecos.tipo='zona'`,
+  `zonas.pack_principal_precio`) que convive con Principal/secundario.
+
+Local (Docker):
+
+```bash
+docker run -d --name vermar-pg -e POSTGRES_USER=vermar \
+  -e POSTGRES_PASSWORD=vermar -e POSTGRES_DB=vermar \
+  -p 5432:5432 postgres:16
+DATABASE_URL=postgres://vermar:vermar@localhost:5432/vermar \
+  ./servidor/aplicar-migraciones.sh --seed
+```
+
+Servidor central (Hetzner, mismo host que las cámaras):
+
+```bash
+sudo apt install -y postgresql postgresql-client
+sudo -u postgres createuser vermar --pwprompt
+sudo -u postgres createdb vermar -O vermar
+DATABASE_URL=postgres://vermar:***@localhost:5432/vermar \
+  ./servidor/aplicar-migraciones.sh --seed
+```
+
+`--seed` carga las 6 zonas y 23 playas actuales, sin negocios ni
+patrocinadores inventados. El script es idempotente: registra cada
+migración con checksum en `schema_migrations`, re-ejecutar no reaplica
+nada y aborta si una migración ya aplicada fue editada (crear una nueva,
+nunca editar la vieja). Postgres solo escucha en localhost; la API del
+servidor central es quien habla con la web y verifica el token de Google
+antes de servir datos reales al backoffice.

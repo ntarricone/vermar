@@ -615,9 +615,13 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
     "vermar-admin-demo-v1","Restablecer datos demo","slotEditHtml","saveSlot",
     "servidor/schema.sql","BASE-DE-DATOS.md"])
     assert.ok(gest.includes(txt), "gestion incluye " + txt);
-  const schema = fs.readFileSync("servidor/schema.sql","utf8");
-  for (const t of ["zonas","playas","camaras","negocios","huecos","leads","busquedas","incidencias"])
-    assert.ok(schema.includes("create table "+t), "schema tabla " + t);
+  const mig001 = fs.readFileSync("servidor/migraciones/001_inicial.sql","utf8");
+  for (const t of ["zonas","playas","camaras","negocios","huecos","pagos","leads","busquedas","incidencias"])
+    assert.ok(mig001.includes("create table "+t), "migración 001 tabla " + t);
+  assert.ok(fs.existsSync("servidor/migraciones/002_varias_camaras.sql"), "migración 002 existe");
+  assert.ok(fs.existsSync("servidor/migraciones/003_zonal.sql"), "migración 003 existe");
+  assert.ok(fs.existsSync("servidor/aplicar-migraciones.sh"), "script migraciones existe");
+  assert.ok(fs.readFileSync("servidor/seed.sql","utf8").includes("'la-herradura'"), "seed incluye La Herradura");
   assert.ok(fs.existsSync("BASE-DE-DATOS.md"), "BASE-DE-DATOS.md existe");
 
   // Vista Zonas: jerarquía zona > playa > cámara en filas legibles.

@@ -1,7 +1,11 @@
 # Base de datos Vermar
 
-Esquema mínimo en `servidor/schema.sql` (PostgreSQL, para el servidor
-central de cámaras). Tablas: `zonas`, `playas`, `camaras`, `negocios`,
+Migraciones versionadas en `servidor/migraciones/` (001 inicial, 002
+varias cámaras por playa, 003 zonal) + `servidor/seed.sql` con las 6
+zonas y 23 playas actuales, aplicadas con
+`servidor/aplicar-migraciones.sh --seed` (idempotente, checksum en
+`schema_migrations`). Cómo levantar Postgres local/central:
+`servidor/README.md`. `servidor/schema.sql` queda como índice. Tablas: `zonas`, `playas`, `camaras`, `negocios`,
 `huecos`, `pagos`, `leads`, `busquedas`, `incidencias`.
 
 ## Decisiones
