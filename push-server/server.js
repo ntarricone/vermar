@@ -14,7 +14,7 @@ const BEACHES = require("./beaches.json");
 
 const PORT = process.env.PORT || 8787;
 const DATA_FILE = process.env.DATA_FILE || __dirname + "/data.json";
-const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "https://vermar.onrender.com";
+const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "https://vermar.live";
 const METRICS_TOKEN = process.env.METRICS_TOKEN || "";
 const SPORTS = ["windsurf", "kitesurf", "surf", "sup", "buceo"];
 
@@ -26,7 +26,7 @@ if (vapidEphemeral) {
   vapidPublic = keys.publicKey; vapidPrivate = keys.privateKey;
   console.warn("[vermar-push] Sin VAPID en entorno: claves efímeras, las suscripciones no sobreviven al reinicio.");
 }
-webpush.setVapidDetails(process.env.VAPID_SUBJECT || "https://vermar.onrender.com", vapidPublic, vapidPrivate);
+webpush.setVapidDetails(process.env.VAPID_SUBJECT || "https://vermar.live", vapidPublic, vapidPrivate);
 
 // ---- almacén ----
 let store = { subs: {}, metrics: { sent: 0, clicks: 0, unsubscribes: 0, dead: 0, byDay: {} } };
@@ -115,7 +115,7 @@ async function evaluate(force = false) {
     const { title, body } = alertText(sub.sport, best.beach.name, best.win, sub.lang);
     const ok = await sendTo(sub, {
       title, body, id: sub.id,
-      url: `https://vermar.onrender.com/?utm_source=push&utm_medium=alerta&utm_campaign=${sub.sport}#playa-${best.beach.id}`,
+      url: `https://vermar.live/?utm_source=push&utm_medium=alerta&utm_campaign=${sub.sport}#playa-${best.beach.id}`,
     });
     if (ok) { sub.lastAlertDate = madridDate(); sub.candidate = null; sent++; }
   }
@@ -196,7 +196,7 @@ const server = http.createServer(async (req, res) => {
     let sent = 0;
     for (const sub of targets)
       if (await sendTo(sub, { title: "🌊 Vermar", body: "Alerta de prueba: así se verá cuando el mar esté brutal.",
-        id: sub.id, url: "https://vermar.onrender.com/?utm_source=push&utm_medium=prueba" })) sent++;
+        id: sub.id, url: "https://vermar.live/?utm_source=push&utm_medium=prueba" })) sent++;
     save();
     return json(res, 200, { ok: true, sent });
   }

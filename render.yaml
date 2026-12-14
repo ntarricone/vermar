@@ -24,9 +24,9 @@ services:
       - key: METRICS_TOKEN
         generateValue: true
       - key: VAPID_SUBJECT
-        value: https://vermar.onrender.com
+        value: https://vermar.live
       - key: ALLOWED_ORIGIN
-        value: https://vermar.onrender.com
+        value: https://vermar.live
       - key: VAPID_PUBLIC_KEY
         sync: false
       - key: VAPID_PRIVATE_KEY
