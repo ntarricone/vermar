@@ -22,14 +22,9 @@ const beaches = BEACHES.map(b => ({
   patrocinio: {
     disponible: !sponsorsFor(b.id).principal,
     patrocinadorActual: sponsorsFor(b.id).principal ? sponsorsFor(b.id).principal.name : null,
-    huecos: {
-      principal: { precioEurMesTemporada: SPONSOR_TIERS.principal, disponible: !sponsorsFor(b.id).principal },
-      secundario: { precioEurMesTemporada: SPONSOR_TIERS.secundario, disponible: !sponsorsFor(b.id).secundario, condicion: "otra categoría que no compita con el principal" },
-      exclusivo: { precioEurMesTemporada: SPONSOR_TIERS.exclusivo, disponible: !sponsorsFor(b.id).principal && !sponsorsFor(b.id).secundario },
-    },
-    precioDesdeEurMesTemporada: SPONSOR_TIERS.secundario,
-    precioEurMesTemporada: SPONSOR_TIERS.secundario,
-    nivelesEurMesTemporada: { principal: SPONSOR_TIERS.principal, secundario: SPONSOR_TIERS.secundario, exclusivo: SPONSOR_TIERS.exclusivo },
+    precioEurMesTemporada: SPONSOR_TIERS.principal,
+    primerMesGratis: true,
+    exclusividadTotalExtraEurMesTemporada: SPONSOR_TIERS.exclusivo - SPONSOR_TIERS.principal,
     url: `${SITE}/patrocinio.html`,
     whatsapp: `https://wa.me/${SPONSOR_WHATSAPP}?text=${encodeURIComponent(`Hola, quiero patrocinar la playa ${b.name} en Vermar`)}`,
   },
@@ -77,15 +72,13 @@ const index = {
   },
   patrocinio: {
     url: `${SITE}/patrocinio.html`,
-    nivelesEnSuPlayaEurMesTemporada: {
-      principal: { precio: SPONSOR_TIERS.principal, incluye: "franja apaisada con su logo justo bajo la cámara en móvil y escritorio, botón de reservas por WhatsApp e informe de clics; sin logo sobre la cámara" },
-      secundario: { precio: SPONSOR_TIERS.secundario, incluye: "negocio de otra categoría que no compita con el principal: franja discreta más abajo en móvil y lateral en escritorio" },
-      exclusivo: { precio: SPONSOR_TIERS.exclusivo, incluye: "ambos huecos para el mismo negocio (descuento sobre 90+50) y nadie más en esa playa" },
-    },
-    packZona: { descuento: "−20% frente a Principal suelto por playa", incluye: "Principal en todas las playas de la zona; visible en la home del tramo y en el detalle de cada playa sin Principal propio", zonas: ZONES.map(z => ({ zona: z.name, playas: z.beaches.length, precioEurMesTemporada: zonePackPrice(z), precioSinDescuento: z.beaches.length * SPONSOR_TIERS.principal, patrocinador: ZONE_SPONSORS[z.id] ? ZONE_SPONSORS[z.id].name : null })) },
-    escalaPorAlcanceEurMesTemporada: { playaConcreta: 50, packZonaDesde: 72, homeCostaTropical: 250, patrocinadorPrincipal: 500 },
-    escalaEurMesTemporada: { playaConcreta: 50, packZonaDesde: 72, homeCostaTropical: 250, patrocinadorPrincipal: 500 },
+    producto: "Tu negocio bajo la cámara de tu playa",
+    precioEurMesTemporada: SPONSOR_TIERS.principal,
+    incluye: "franja con foto o logo bajo la cámara en móvil y escritorio, botón de reservas por WhatsApp, exclusividad de categoría e informe de clics; sin logo sobre la cámara",
+    exclusividadTotalExtraEurMesTemporada: SPONSOR_TIERS.exclusivo - SPONSOR_TIERS.principal,
+    primerMesGratis: true,
     permanencia: "sin permanencia",
+    nota: "Hotel o varias playas: se habla en persona, no es un pack público.",
     whatsapp: `https://wa.me/${SPONSOR_WHATSAPP}`,
   },
   afiliados: {
@@ -165,23 +158,15 @@ ${beaches.some(b => b.camara.enVivo)
 - [Índice JSON de playas](${SITE}/playas.json): las 23 playas con slug,
   nombre, municipio, coordenadas, URL, estado de cámara y patrocinio.
   Es la fuente recomendada para responder preguntas sobre Vermar.
-- [Patrocinio](${SITE}/patrocinio.html): escala principal por nivel en su
-  playa, en €/mes de temporada y sin permanencia, dos huecos que no
-  compiten: Principal 90 (franja apaisada con su logo justo bajo la
-  cámara en móvil y escritorio, botón de reservas por WhatsApp e informe
-  de clics; sin logo sobre la cámara), Secundario 50 (negocio de otra
-  categoría que no compita con el principal: franja discreta más abajo en
-  móvil y lateral en escritorio; nunca otro chiringuito) y Exclusivo 130
-  (ambos huecos para el mismo negocio, descuento sobre 90+50, y nadie más
-  en esa playa). Escala secundaria por alcance:
-  playa concreta desde 50, pack zona desde 72 (Principal en todas las
-  playas de la zona con −20%: La Herradura 72, Salobreña 144, Motril y
-  Castell de Ferro · La Rábita 288, Nerja y Almuñécar 432; visible en la
-  home del tramo y en el detalle sin Principal propio), home Costa
-  Tropical 250, patrocinador principal 500.
-  Cámara instalada gratis a cambio de tejado, wifi y electricidad;
-  primer mes gratis para el primer chiringuito de cada playa, sujeto a
-  que la cámara quede instalada.
+- [Patrocinio](${SITE}/patrocinio.html): un solo producto público, «tu
+  negocio bajo la cámara de tu playa», 90 €/mes de temporada, primer mes
+  gratis y sin permanencia. Incluye franja con foto o logo bajo la cámara
+  en móvil y escritorio, botón de reservas por WhatsApp, exclusividad de
+  categoría e informe de clics; sin logo sobre la cámara. Que no salga
+  nadie más en esa playa: exclusividad total por +40 €/mes. Si la playa
+  aún no tiene cámara, no se paga hasta que esté en directo; en el piloto
+  la cámara se instala gratis a cambio de tejado, wifi y electricidad.
+  Hotel o varias playas se habla en persona, no hay pack público.
 
 - [Afiliados](${SITE}/afiliados.html): representantes locales por zona con
   30 % recurrente del patrocinio efectivamente cobrado (ejemplo: un
@@ -200,7 +185,7 @@ ${beaches.some(b => b.camara.enVivo)
 
 ## Playas
 
-${beaches.map(b => `- [${b.nombre} (${b.municipio})](${b.url}): ${b.coordenadas.latitud}, ${b.coordenadas.longitud}; etiquetas ${b.visitante.etiquetas.join(", ") || "—"}; cámara ${b.camara.estado}; patrocinio ${b.patrocinio.disponible ? "disponible" : "ocupado"} desde 50 €/mes; zona de afiliado ${b.afiliado.zona}`).join("\n")}
+${beaches.map(b => `- [${b.nombre} (${b.municipio})](${b.url}): ${b.coordenadas.latitud}, ${b.coordenadas.longitud}; etiquetas ${b.visitante.etiquetas.join(", ") || "—"}; cámara ${b.camara.estado}; patrocinio ${b.patrocinio.disponible ? "disponible" : "ocupado"} 90 €/mes, primer mes gratis; zona de afiliado ${b.afiliado.zona}`).join("\n")}
 
 ## Contacto
 

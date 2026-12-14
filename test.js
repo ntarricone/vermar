@@ -15,27 +15,27 @@ assert.ok(html.includes("sin directo falso"));
 assert.ok(html.includes("gnpt-solutions.onrender.com"));
 assert.ok(html.includes("wa.me"));
 const pat = fs.readFileSync("patrocinio.html", "utf8");
-for (const price of ['"90"', '"50"', '"130"', '"72"', '"250"', '"500"']) assert.ok(pat.includes(price), "escala " + price);
-assert.ok(!pat.includes('"120"'), "sin precio zona viejo 120");
-for (const txt of ["Pack zona", "−20%", "zonePacks", "Quiero este pack"]) assert.ok(pat.includes(txt), "pack zona " + txt);
-assert.ok(!pat.includes('"150"'), "sin precio viejo 150");
-assert.ok(!pat.includes("logo sobre la imagen de la cámara cuando exista"), "sin logo sobre la cámara");
-// Una escala principal (niveles) y alcance secundario en tabla, sin QR ni audiencia inventada.
-for (const txt of ["Principal", "Secundario", "Exclusivo", "Main", "Secondary", "Exclusive", "Haupt", "Zweit", "Exklusiv",
-  "Patrocina tu playa", "Elige tu nivel", "¿Quieres más alcance?",
-  "Sponsor your beach", "Pick your level", "Want more reach?",
-  "Sponsern Sie Ihren Strand", "Wählen Sie Ihr Level", "Mehr Reichweite?",
-  "Sin logo sobre la cámara", "otra categoría que no compita", "130 en vez de 140",
-  "franja discreta más abajo en móvil y lateral en escritorio", "botón de reservas por WhatsApp",
-  'class="reach"'])
+// P0 venta: un solo producto público 90, primer mes gratis, exclusividad +40.
+for (const txt of ["Tu negocio bajo la cámara de tu playa", "90", "Primer mes gratis",
+  "sin permanencia", "Exclusividad total: +40", "¿Hotel o varias playas? Hablamos",
+  "Your business below your beach camera", "First month free",
+  "Ihr Geschäft unter der Kamera Ihres Strandes", "Erster Monat gratis",
+  "Sin logo sobre la cámara", "botón de reservas por WhatsApp", "Así te ven"])
   assert.ok(pat.includes(txt), "patrocinio incluye " + txt);
+for (const txt of ["Secundario", "Pack zona", "zonePacks", "afiliados.html", '"250"', '"500"', "desde 50", "Elige tu nivel"])
+  assert.ok(!pat.includes(txt), "patrocinio público sin " + txt);
 assert.ok(!pat.includes("QR"), "sin QR en patrocinio");
-assert.ok(pat.includes("Cuanto más genérico, más caro"));
 assert.ok(pat.includes("34652238918"), "CTA WhatsApp");
-assert.ok(pat.includes("sin permanencia") && pat.includes("primer mes"));
 assert.ok(pat.includes("Directo real, nunca falso"));
 assert.ok(!pat.includes("Nuestros valores"), "sin sección de valores duplicada");
-assert.ok(html.includes("patrocinio.html"), "enlazada desde home y detalle");
+// P0 usuario: home/detalle sin B2B ni precios; solo enlace discreto en el pie.
+const indexOnly = fs.readFileSync("index.html", "utf8");
+for (const txt of ["desde 50", "Tu chiringuito aquí", "Sé afiliado", 'class="sponsor"'])
+  assert.ok(!indexOnly.includes(txt), "home sin B2B " + txt);
+assert.ok(indexOnly.includes('href="patrocinio.html">Para negocios'), "enlace negocios discreto en pie");
+assert.ok(!html.includes("detailSponsor(b.name)"), "detalle sin CTA patrocina");
+assert.ok(html.indexOf("${player}") < html.indexOf('class="verdict"') &&
+  html.indexOf('class="verdict"') < html.indexOf("${banner}"), "detalle cámara→veredicto→principal");
 
 
 // Patrocinio por playa: dos huecos por slug (principal/secundario), sin
@@ -98,27 +98,22 @@ for (const [i, b] of BEACHES.entries()) {
   assert.deepStrictEqual(p.coordenadas, { latitud: b.lat, longitud: b.lon });
   assert.strictEqual(p.url, `https://vermar.live/playa/${b.id}`);
   assert.strictEqual(p.camara.enVivo, false, "ninguna cámara en vivo inventada");
-  assert.strictEqual(p.patrocinio.precioEurMesTemporada, 50);
+  assert.strictEqual(p.patrocinio.precioEurMesTemporada, 90);
   assert.strictEqual(p.patrocinio.disponible, true);
 }
 assert.ok(playas.camaras.includes("no hay cámaras en vivo"));
-assert.deepStrictEqual(playas.patrocinio.escalaEurMesTemporada,
-  { playaConcreta: 50, packZonaDesde: 72, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
-assert.deepStrictEqual(playas.patrocinio.escalaPorAlcanceEurMesTemporada,
-  { playaConcreta: 50, packZonaDesde: 72, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
-assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.principal.precio, 90);
-assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.secundario.precio, 50);
-assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.exclusivo.precio, 130);
+assert.strictEqual(playas.patrocinio.precioEurMesTemporada, 90);
+assert.strictEqual(playas.patrocinio.exclusividadTotalExtraEurMesTemporada, 40);
+assert.strictEqual(playas.patrocinio.primerMesGratis, true);
 for (const p of playas.playas) {
-  assert.deepStrictEqual(p.patrocinio.nivelesEurMesTemporada, { principal: 90, secundario: 50, exclusivo: 130 });
-  assert.strictEqual(p.patrocinio.huecos.principal.disponible, true);
-  assert.strictEqual(p.patrocinio.huecos.secundario.disponible, true);
+  assert.strictEqual(p.patrocinio.exclusividadTotalExtraEurMesTemporada, 40);
+  assert.strictEqual(p.patrocinio.primerMesGratis, true);
 }
 const llms = fs.readFileSync("llms.txt", "utf8");
 assert.ok(llms.startsWith("# Vermar"));
 assert.ok(llms.includes("NO hay cámaras en vivo"));
 assert.ok(llms.includes("https://vermar.live/playas.json"));
-for (const txt of ["Principal 90", "Secundario 50", "Exclusivo 130", "playa concreta desde 50", "pack zona desde 72", "patrocinador", "sin logo sobre la cámara"])
+for (const txt of ["90 €/mes", "primer mes", "+40 €/mes", "sin logo sobre la cámara", "no hay pack público"])
   assert.ok(llms.includes(txt), "llms incluye " + txt);
 for (const b of BEACHES) assert.ok(llms.includes(`/playa/${b.id}`), "llms enlaza " + b.id);
 const robots = fs.readFileSync("robots.txt", "utf8");
@@ -220,8 +215,8 @@ for (const txt of ["30%", "27 €", "135 €", "Ejemplo, no promesa",
 assert.ok(!afi.includes("QR"), "sin QR en afiliados");
 assert.ok(!afi.includes("Exclusividad de zona, condicionada"), "detalles enlazados, no en la página");
 assert.ok(!afi.includes("Cómo empezar"), "sin pasos duplicados en afiliados");
-assert.ok(indexHtml.includes("afiliados.html"), "afiliados enlazada desde home");
-assert.ok(pat.includes("afiliados.html"), "afiliados enlazada desde patrocinio");
+assert.ok(!indexHtml.includes("afiliados.html"), "afiliados no se promociona en home");
+assert.ok(!pat.includes("afiliados.html"), "afiliados no se promociona en patrocinio");
 assert.ok(fs.readFileSync("sitemap.xml", "utf8").includes("afiliados.html"));
 assert.strictEqual(playas.afiliados.url, "https://vermar.live/afiliados.html");
 assert.ok(playas.afiliados.representantePorZona.includes("30%"));
@@ -448,8 +443,8 @@ assert.ok(html.includes("detail-banner") && html.includes("closeDetail") && html
 // una cabecera grande empujándolo: banner fuera de la cabecera, tras el player.
 const appJs = fs.readFileSync("app.js", "utf8");
 assert.ok(!idx.includes("detailSponsorBanner"), "sin banner en la cabecera");
-assert.ok(appJs.indexOf("${player}") < appJs.indexOf("${banner}"), "banner bajo el vídeo");
-assert.ok(appJs.indexOf("${banner}") < appJs.indexOf("detail-content"), "contenido tras el banner");
+assert.ok(appJs.indexOf("${player}") < appJs.indexOf('class="verdict"'), "veredicto tras la cámara");
+assert.ok(appJs.indexOf('class="verdict"') < appJs.indexOf("${banner}"), "principal tras el veredicto");
 // Volver no se corta: sin la regla antigua que lo ponía absoluto a la derecha.
 assert.ok(!css.includes("#close{position:absolute"), "sin #close absoluto antiguo");
 assert.ok(css.includes(".detail-nav{display:grid"), "cabecera detalle en rejilla sin desborde");

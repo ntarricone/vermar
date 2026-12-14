@@ -422,7 +422,7 @@ const T = {
     shareText: (b, s) => `🌊 ${b}: ${s}. Mira cómo está la playa ahora en Vermar`,
     error: "No pudimos mirar el mar ahora. Prueba en unos minutos.",
     cached: "Última lectura guardada",
-    sponsorLink: "Tu negocio en tu playa: desde 50 €/mes →",
+    sponsorLink: "Para negocios",
     affiliateLink: "¿Conoces tu zona? Sé afiliado Vermar: 30% de lo cobrado →",
     detailSponsor: b => `Tu negocio frente a ${b}: desde ${SPONSOR_TIERS.principal} €/mes →`,
     sponsorPrincipal: "En esta playa", sponsorSecondary: "También aquí", sponsorZone: z => `En ${z}`, sponsorReserve: "Reservar", sponsorSee: "Ver ›",
@@ -474,7 +474,7 @@ const T = {
     shareText: (b, s) => `🌊 ${b}: ${s}. See how the beach looks right now on Vermar`,
     error: "We could not check the sea right now. Try again in a few minutes.",
     cached: "Last saved reading",
-    sponsorLink: "Your business at your beach: from €50/month →",
+    sponsorLink: "For businesses",
     affiliateLink: "Know your area? Be a Vermar affiliate: 30% of what is collected →",
     detailSponsor: b => `Your business by ${b}: from €${SPONSOR_TIERS.principal}/month →`,
     sponsorPrincipal: "At this beach", sponsorSecondary: "Also here", sponsorZone: z => `In ${z}`, sponsorReserve: "Book", sponsorSee: "View ›",
@@ -526,7 +526,7 @@ const T = {
     shareText: (b, s) => `🌊 ${b}: ${s}. Schau dir an, wie der Strand gerade ist, auf Vermar`,
     error: "Wir konnten das Meer gerade nicht prüfen. Bitte in ein paar Minuten erneut versuchen.",
     cached: "Letzte gespeicherte Messung",
-    sponsorLink: "Ihr Betrieb an Ihrem Strand: ab 50 €/Monat →",
+    sponsorLink: "Für Betriebe",
     affiliateLink: "Kennen Sie Ihre Zone? Vermar-Partner werden: 30 % vom Eingezogenen →",
     detailSponsor: b => `Ihr Betrieb bei ${b}: ab ${SPONSOR_TIERS.principal} €/Monat →`,
     sponsorPrincipal: "An diesem Strand", sponsorSecondary: "Auch hier", sponsorZone: z => `In ${z}`, sponsorReserve: "Reservieren", sponsorSee: "Ansehen ›",
@@ -890,7 +890,7 @@ const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang ===
 function render() {
   const t = T[lang];
   document.documentElement.lang = lang;
-  for (const [id, key] of [["tagline","tagline"],["pilot","pilot"],["demoTag","demoTag"],["sponsorTitle","sponsorTitle"],["sponsorText","sponsorText"],["source","source"],["sponsorLink","sponsorLink"],["affiliateLink","affiliateLink"],["alertsLink","alertLink"],["bizLink","bizLink"]])
+  for (const [id, key] of [["tagline","tagline"],["pilot","pilot"],["source","source"],["sponsorLink","sponsorLink"],["alertsLink","alertLink"],["bizLink","bizLink"]])
     document.getElementById(id).textContent = t[key];
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
   const alertsLink = document.getElementById("alertsLink");
@@ -975,10 +975,8 @@ function render() {
           <div><b>${fmt(d.air)}°</b><span>${t.air}</span></div>
         </div>
         ${activeTags.has("nautica") ? athleteCardLine(d, t) : ""}
-        <p class="updated">${staleIds.has(b.id) ? `${t.cached} · ` : ""}${t.updated} ${d.time.slice(11, 16)}</p>
-        ${sponsorFor(b.id)
-          ? `<p class="sponsor-slot real">${t.sponsoredBy} · ${esc(sponsorFor(b.id).name)}</p>`
-          : `<p class="sponsor-slot">${t.sponsorCard}</p>`}
+        <p class="updated">${t.updated} ${d.time.slice(11, 16)}</p>
+        ${sponsorFor(b.id) ? `<p class="sponsor-slot real">${t.sponsoredBy} · ${esc(sponsorFor(b.id).name)}</p>` : ""}
       </div></a>`;
   }).join("");
 }
@@ -1266,12 +1264,11 @@ function openDetail(id, keepScroll = false, camIdx = null) {
     ? (principal.url
       ? `<a class="detail-banner real principal" href="${esc(principal.url)}" target="_blank" rel="noopener">${bannerInner}</a>`
       : `<div class="detail-banner real principal">${bannerInner}</div>`)
-    : `<a class="detail-banner" href="patrocinio.html">📣 ${t.detailSponsor(b.name)}</a>`;
+    : "";
   document.getElementById("detailBody").innerHTML = `
     ${player}
-    ${banner}
     <div class="detail-content">
-    <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town} · ${staleIds.has(b.id) ? `${t.cached} · ` : ""}${t.updated} ${d.time.slice(11, 16)}</p></div>
+    <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town} · ${t.updated} ${d.time.slice(11, 16)}</p></div>
     <span class="light ${l}"><span class="dot"></span>${t[l]}</span></div>
     <p class="verdict">${t.verdict[l]}</p>
     <div class="bigmetrics">
@@ -1283,6 +1280,7 @@ function openDetail(id, keepScroll = false, camIdx = null) {
       <div><b>${d.sunset}</b><span>🌇 ${t.sunset}</span></div>
     </div>
     </div>
+    ${banner}
     ${secondaryBlock}
     <div class="detail-content detail-rest">
     ${forecastBlock(d, t)}

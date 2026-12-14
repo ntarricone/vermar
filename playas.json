@@ -17,81 +17,13 @@
   },
   "patrocinio": {
     "url": "https://vermar.live/patrocinio.html",
-    "nivelesEnSuPlayaEurMesTemporada": {
-      "principal": {
-        "precio": 90,
-        "incluye": "franja apaisada con su logo justo bajo la cámara en móvil y escritorio, botón de reservas por WhatsApp e informe de clics; sin logo sobre la cámara"
-      },
-      "secundario": {
-        "precio": 50,
-        "incluye": "negocio de otra categoría que no compita con el principal: franja discreta más abajo en móvil y lateral en escritorio"
-      },
-      "exclusivo": {
-        "precio": 130,
-        "incluye": "ambos huecos para el mismo negocio (descuento sobre 90+50) y nadie más en esa playa"
-      }
-    },
-    "packZona": {
-      "descuento": "−20% frente a Principal suelto por playa",
-      "incluye": "Principal en todas las playas de la zona; visible en la home del tramo y en el detalle de cada playa sin Principal propio",
-      "zonas": [
-        {
-          "zona": "Nerja",
-          "playas": 6,
-          "precioEurMesTemporada": 432,
-          "precioSinDescuento": 540,
-          "patrocinador": null
-        },
-        {
-          "zona": "La Herradura",
-          "playas": 1,
-          "precioEurMesTemporada": 72,
-          "precioSinDescuento": 90,
-          "patrocinador": null
-        },
-        {
-          "zona": "Almuñécar",
-          "playas": 6,
-          "precioEurMesTemporada": 432,
-          "precioSinDescuento": 540,
-          "patrocinador": null
-        },
-        {
-          "zona": "Salobreña",
-          "playas": 2,
-          "precioEurMesTemporada": 144,
-          "precioSinDescuento": 180,
-          "patrocinador": null
-        },
-        {
-          "zona": "Motril",
-          "playas": 4,
-          "precioEurMesTemporada": 288,
-          "precioSinDescuento": 360,
-          "patrocinador": null
-        },
-        {
-          "zona": "Castell de Ferro · La Rábita",
-          "playas": 4,
-          "precioEurMesTemporada": 288,
-          "precioSinDescuento": 360,
-          "patrocinador": null
-        }
-      ]
-    },
-    "escalaPorAlcanceEurMesTemporada": {
-      "playaConcreta": 50,
-      "packZonaDesde": 72,
-      "homeCostaTropical": 250,
-      "patrocinadorPrincipal": 500
-    },
-    "escalaEurMesTemporada": {
-      "playaConcreta": 50,
-      "packZonaDesde": 72,
-      "homeCostaTropical": 250,
-      "patrocinadorPrincipal": 500
-    },
+    "producto": "Tu negocio bajo la cámara de tu playa",
+    "precioEurMesTemporada": 90,
+    "incluye": "franja con foto o logo bajo la cámara en móvil y escritorio, botón de reservas por WhatsApp, exclusividad de categoría e informe de clics; sin logo sobre la cámara",
+    "exclusividadTotalExtraEurMesTemporada": 40,
+    "primerMesGratis": true,
     "permanencia": "sin permanencia",
+    "nota": "Hotel o varias playas: se habla en persona, no es un pack público.",
     "whatsapp": "https://wa.me/34652238918"
   },
   "afiliados": {
@@ -160,28 +92,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20El%20Playazo%20en%20Vermar"
       },
@@ -228,28 +141,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Torrecilla%20en%20Vermar"
       },
@@ -293,28 +187,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Calahonda%20en%20Vermar"
       },
@@ -356,28 +231,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Burriana%20en%20Vermar"
       },
@@ -428,28 +284,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Maro%20en%20Vermar"
       },
@@ -500,28 +337,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Cala%20del%20Ca%C3%B1uelo%20en%20Vermar"
       },
@@ -568,28 +386,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Cantarrij%C3%A1n%20en%20Vermar"
       },
@@ -642,28 +441,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Herradura%20en%20Vermar"
       },
@@ -717,28 +497,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Cotobro%20en%20Vermar"
       },
@@ -784,28 +545,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20San%20Crist%C3%B3bal%20en%20Vermar"
       },
@@ -849,28 +591,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Puerta%20del%20Mar%20en%20Vermar"
       },
@@ -916,28 +639,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Velilla%20en%20Vermar"
       },
@@ -990,28 +694,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20El%20Tesorillo%20en%20Vermar"
       },
@@ -1058,28 +743,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Guardia%20en%20Vermar"
       },
@@ -1126,28 +792,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Playa%20de%20Salobre%C3%B1a%20en%20Vermar"
       },
@@ -1193,28 +840,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Poniente%20en%20Vermar"
       },
@@ -1259,28 +887,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Playa%20Granada%20en%20Vermar"
       },
@@ -1333,28 +942,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Carchuna%20en%20Vermar"
       },
@@ -1399,28 +989,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Calahonda%20en%20Vermar"
       },
@@ -1472,28 +1043,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Castell%20de%20Ferro%20en%20Vermar"
       },
@@ -1544,28 +1096,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20Mamola%20en%20Vermar"
       },
@@ -1612,28 +1145,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20Melicena%20en%20Vermar"
       },
@@ -1678,28 +1192,9 @@
       "patrocinio": {
         "disponible": true,
         "patrocinadorActual": null,
-        "huecos": {
-          "principal": {
-            "precioEurMesTemporada": 90,
-            "disponible": true
-          },
-          "secundario": {
-            "precioEurMesTemporada": 50,
-            "disponible": true,
-            "condicion": "otra categoría que no compita con el principal"
-          },
-          "exclusivo": {
-            "precioEurMesTemporada": 130,
-            "disponible": true
-          }
-        },
-        "precioDesdeEurMesTemporada": 50,
-        "precioEurMesTemporada": 50,
-        "nivelesEurMesTemporada": {
-          "principal": 90,
-          "secundario": 50,
-          "exclusivo": 130
-        },
+        "precioEurMesTemporada": 90,
+        "primerMesGratis": true,
+        "exclusividadTotalExtraEurMesTemporada": 40,
         "url": "https://vermar.live/patrocinio.html",
         "whatsapp": "https://wa.me/34652238918?text=Hola%2C%20quiero%20patrocinar%20la%20playa%20La%20R%C3%A1bita%20en%20Vermar"
       },

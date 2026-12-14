@@ -439,3 +439,26 @@ body.detail-page .scene-empty .cam{
 .cam-thumb small{position:absolute;left:4px;bottom:3px;background:#0009;color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px}
 
 body.detail-page .player .cam-arrow,body.detail-page .scene .cam-arrow{background:rgba(0,0,0,.55)!important;color:#fff!important;box-shadow:0 2px 10px #0006}
+
+/* P0 UX: playa primero. Home compacta para ver playas en la primera
+   pantalla; sin B2B ni precios en la vista del usuario. */
+header{padding:10px 16px 2px}
+.wave{font-size:28px} h1{font-size:26px}
+.pilot{margin-bottom:5px;font-size:12.5px}
+.controls{margin-bottom:9px}
+.zone-current{min-height:32px;padding:4px 2px}
+.searchrow{margin-bottom:7px}
+#search{padding:8px 14px}
+.best{padding:7px 11px}
+.scene{height:104px}
+.body{padding:11px 15px 13px}
+.metrics{margin-top:8px}
+.updated{margin-top:6px}
+.zone-sponsor-home{max-width:1100px;margin:14px auto 0;padding:0 16px}
+#detailBody>.detail-banner.principal{margin:6px 16px 10px;border-radius:16px;border:1px solid #cfe3ea}
+@media(min-width:900px){
+  .scene{height:122px}
+  #detailBody>.detail-banner.principal{margin:8px 2px 12px}
+  body.detail-page .detail-scroll .scene-empty,
+  body.detail-page .detail-scroll .player{border-radius:20px}
+}
