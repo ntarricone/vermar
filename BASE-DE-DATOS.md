@@ -6,10 +6,18 @@ central de cámaras). Tablas: `zonas`, `playas`, `camaras`, `negocios`,
 
 ## Decisiones
 
-- **Huecos**: una fila por playa y tipo (`principal` 90 €, `secundario`
-  50 €, `exclusivo` 130 €/mes temporada). Estados: `libre`, `reservado`,
-  `vendido`, `bloqueado`. Al vender exclusivo, principal y secundario
-  pasan a `bloqueado`: nadie más en esa playa.
+- **Huecos**: `principal` 90 € por cámara, `secundario` 50 € y
+  `exclusivo` 130 €/mes temporada por playa. Estados: `libre`,
+  `reservado`, `vendido`, `bloqueado`. Al vender exclusivo, el resto
+  pasa a `bloqueado`: nadie más en esa playa ni en sus cámaras.
+- **Varias cámaras por playa**: `camaras.nombre_punto` (ej. «Frente a
+  Detako») y `orden`. Cada cámara con su stream y su Principal; en la
+  app, flechas + miniaturas + contador 2/3, y al cambiar de cámara
+  cambian vídeo y Principal (secundario/zona fijos). El selector solo
+  aparece con >1 cámara.
+- **Zonas**: Almuñécar y La Herradura son zonas distintas. Pack zona
+  Principal −20%: La Herradura 72 (1 playa), Almuñécar 432 (6),
+  Nerja 432, Salobreña 144, Motril 288, Castell de Ferro · La Rábita 288.
 - **Venta por zona**: `zonas.pack_principal_precio`; si es null, el
   backoffice sugiere la suma de Principales de la zona con −20 %.
 - **Búsquedas sin resultado**: la web registra el término normalizado

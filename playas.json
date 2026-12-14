@@ -43,10 +43,17 @@
           "patrocinador": null
         },
         {
-          "zona": "Almuñécar · La Herradura",
-          "playas": 7,
-          "precioEurMesTemporada": 504,
-          "precioSinDescuento": 630,
+          "zona": "La Herradura",
+          "playas": 1,
+          "precioEurMesTemporada": 72,
+          "precioSinDescuento": 90,
+          "patrocinador": null
+        },
+        {
+          "zona": "Almuñécar",
+          "playas": 6,
+          "precioEurMesTemporada": 432,
+          "precioSinDescuento": 540,
           "patrocinador": null
         },
         {
@@ -74,13 +81,13 @@
     },
     "escalaPorAlcanceEurMesTemporada": {
       "playaConcreta": 50,
-      "packZonaDesde": 144,
+      "packZonaDesde": 72,
       "homeCostaTropical": 250,
       "patrocinadorPrincipal": 500
     },
     "escalaEurMesTemporada": {
       "playaConcreta": 50,
-      "packZonaDesde": 144,
+      "packZonaDesde": 72,
       "homeCostaTropical": 250,
       "patrocinadorPrincipal": 500
     },

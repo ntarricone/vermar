@@ -83,8 +83,8 @@ const index = {
       exclusivo: { precio: SPONSOR_TIERS.exclusivo, incluye: "ambos huecos para el mismo negocio (descuento sobre 90+50) y nadie más en esa playa" },
     },
     packZona: { descuento: "−20% frente a Principal suelto por playa", incluye: "Principal en todas las playas de la zona; visible en la home del tramo y en el detalle de cada playa sin Principal propio", zonas: ZONES.map(z => ({ zona: z.name, playas: z.beaches.length, precioEurMesTemporada: zonePackPrice(z), precioSinDescuento: z.beaches.length * SPONSOR_TIERS.principal, patrocinador: ZONE_SPONSORS[z.id] ? ZONE_SPONSORS[z.id].name : null })) },
-    escalaPorAlcanceEurMesTemporada: { playaConcreta: 50, packZonaDesde: 144, homeCostaTropical: 250, patrocinadorPrincipal: 500 },
-    escalaEurMesTemporada: { playaConcreta: 50, packZonaDesde: 144, homeCostaTropical: 250, patrocinadorPrincipal: 500 },
+    escalaPorAlcanceEurMesTemporada: { playaConcreta: 50, packZonaDesde: 72, homeCostaTropical: 250, patrocinadorPrincipal: 500 },
+    escalaEurMesTemporada: { playaConcreta: 50, packZonaDesde: 72, homeCostaTropical: 250, patrocinadorPrincipal: 500 },
     permanencia: "sin permanencia",
     whatsapp: `https://wa.me/${SPONSOR_WHATSAPP}`,
   },
@@ -174,9 +174,9 @@ ${beaches.some(b => b.camara.enVivo)
   móvil y lateral en escritorio; nunca otro chiringuito) y Exclusivo 130
   (ambos huecos para el mismo negocio, descuento sobre 90+50, y nadie más
   en esa playa). Escala secundaria por alcance:
-  playa concreta desde 50, pack zona desde 144 (Principal en todas las
-  playas de la zona con −20%: Salobreña 144, Motril y Castell de Ferro ·
-  La Rábita 288, Nerja 432, Almuñécar · La Herradura 504; visible en la
+  playa concreta desde 50, pack zona desde 72 (Principal en todas las
+  playas de la zona con −20%: La Herradura 72, Salobreña 144, Motril y
+  Castell de Ferro · La Rábita 288, Nerja y Almuñécar 432; visible en la
   home del tramo y en el detalle sin Principal propio), home Costa
   Tropical 250, patrocinador principal 500.
   Cámara instalada gratis a cambio de tejado, wifi y electricidad;

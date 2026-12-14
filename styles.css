@@ -423,3 +423,18 @@ body.detail-page .scene-empty .cam{
 .zone-strip-txt>span{display:block;font-size:12px;color:var(--mut)}
 .zone-strip-cta{flex:none;color:var(--sea);font-weight:800;font-size:13.5px}
 .zone-strip-img{width:84px;height:52px;object-fit:cover;border-radius:10px;flex:none}
+
+/* Varias cámaras por playa: flechas, contador y thumbnails pequeños.
+   Solo se renderiza con >1 cámara; no compite con el vídeo. */
+.player .cam-arrow,.scene .cam-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:#0009;color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.player .cam-arrow.prev,.scene .cam-arrow.prev{left:10px}
+.player .cam-arrow.next,.scene .cam-arrow.next{right:10px}
+.player .cam-count,.scene .cam-count{position:absolute;right:12px;bottom:12px;z-index:2;background:#0009;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;pointer-events:none}
+.cam-thumbs{display:flex;gap:8px;padding:10px 12px;overflow-x:auto;background:#f2f9fb}
+.cam-thumb{position:relative;flex:none;width:76px;height:48px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:linear-gradient(#bfe8f7 0 45%,#3fa9c9 45% 78%,#f3dfae 78%);cursor:pointer}
+.cam-thumb.on{border-color:var(--deep,#0b6e8c)}
+.cam-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cam-thumb-scene{display:grid;place-items:center;height:100%;font-size:18px}
+.cam-thumb small{position:absolute;left:4px;bottom:3px;background:#0009;color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px}
+
+body.detail-page .player .cam-arrow,body.detail-page .scene .cam-arrow{background:rgba(0,0,0,.55)!important;color:#fff!important;box-shadow:0 2px 10px #0006}

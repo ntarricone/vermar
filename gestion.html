@@ -291,7 +291,7 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
     <div class="form-grid">
       <div><label class="f" for="newBeach">Playa</label><input id="newBeach" placeholder="Ej.: La Herradura"></div>
       <div><label class="f" for="newZone">Zona</label>
-        <select id="newZone"><option>Nerja</option><option selected>Almuñécar · La Herradura</option><option>Salobreña</option><option>Motril</option></select></div>
+        <select id="newZone"><option>Nerja</option><option selected>La Herradura</option><option>Almuñécar</option><option>Salobreña</option><option>Motril</option><option>Castell de Ferro · La Rábita</option></select></div>
       <div><label class="f" for="newStream">Enlace del directo de YouTube (opcional)</label>
         <input id="newStream" placeholder="https://www.youtube.com/watch?v=…"></div>
     </div>
@@ -471,14 +471,14 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 
 /* ---------- Datos de ejemplo (ficticios) ---------- */
 const TIERS = {principal:{label:"Principal",price:90},secundario:{label:"Secundario",price:50},exclusivo:{label:"Exclusivo",price:130}};
-const ZONES = ["Nerja","Almuñécar · La Herradura","Salobreña","Motril","Castell de Ferro · La Rábita"];
+const ZONES = ["Nerja","La Herradura","Almuñécar","Salobreña","Motril","Castell de Ferro · La Rábita"];
 let beaches = [
- {id:"la-herradura",camId:"CAM-LH-01",name:"La Herradura",town:"Almuñécar",zone:"Almuñécar · La Herradura",cam:"instalacion",since:"llega la cámara el martes",
+ {id:"la-herradura",camId:"CAM-LH-01",name:"La Herradura",town:"La Herradura",zone:"La Herradura",cam:"instalacion",since:"llega la cámara el martes",
   sponsors:{principal:{biz:"Detako Gastrobar (ejemplo)",cat:"Chiringuito",pay:"al día (ejemplo)"}}},
- {id:"san-cristobal",camId:"CAM-SC-01",name:"San Cristóbal",town:"Almuñécar",zone:"Almuñécar · La Herradura",cam:"viva",since:"en vivo desde ayer",sponsors:{}},
- {id:"velilla",camId:"CAM-VE-01",name:"Velilla",town:"Almuñécar",zone:"Almuñécar · La Herradura",cam:"viva",since:"en vivo",
+ {id:"san-cristobal",camId:"CAM-SC-01",name:"San Cristóbal",town:"Almuñécar",zone:"Almuñécar",cam:"viva",since:"en vivo desde ayer",sponsors:{}},
+ {id:"velilla",camId:"CAM-VE-01",name:"Velilla",town:"Almuñécar",zone:"Almuñécar",cam:"viva",since:"en vivo",
   sponsors:{secundario:{biz:"Escuela de SUP (ejemplo)",cat:"Deporte",pay:"al día (ejemplo)"}}},
- {id:"cantarrijan",camId:"CAM-CA-01",name:"Cantarriján",town:"Almuñécar",zone:"Almuñécar · La Herradura",cam:"caida",since:"sin señal desde las 09:12",sponsors:{}},
+ {id:"cantarrijan",camId:"CAM-CA-01",name:"Cantarriján",town:"Almuñécar",zone:"Almuñécar",cam:"caida",since:"sin señal desde las 09:12",sponsors:{}},
  {id:"salobrena",camId:"CAM-SA-01",name:"Salobreña",town:"Salobreña",zone:"Salobreña",cam:"instalacion",since:"acuerdo firmado, falta montar",
   sponsors:{exclusivo:{biz:"Restaurante (ejemplo)",cat:"Restaurante",pay:"al día (ejemplo)"}}},
  {id:"playa-granada",camId:"CAM-PG-01",name:"Playa Granada",town:"Motril",zone:"Motril",cam:"viva",since:"en vivo",
@@ -517,6 +517,18 @@ function saveDemo(){try{localStorage.setItem(DEMO_KEY,JSON.stringify({beaches,le
 function loadDemo(){try{const d=JSON.parse(localStorage.getItem(DEMO_KEY)||"null");
   if(d&&Array.isArray(d.beaches)&&d.beaches.length){beaches=d.beaches;leads=d.leads||leads;incidents=d.incidents||incidents;}}catch(e){}}
 loadDemo();
+/* Varias cámaras por playa: zona -> playa -> cámaras[]. Cada cámara tiene
+   su hueco Principal propio; secundario/exclusivo son de la playa.
+   La primera cámara espeja sponsors.principal (compatibilidad demo). */
+function ensureCameras(){
+  for(const b of beaches){
+    if(!Array.isArray(b.cameras)||!b.cameras.length)
+      b.cameras=[{id:b.camId,point:"",cam:b.cam,since:b.since,principal:b.sponsors.principal||null}];
+    if(b.cameras[0].principal===undefined)b.cameras[0].principal=b.sponsors.principal||null;
+  }
+}
+ensureCameras();
+const camList=b=>{ensureCameras();return b.cameras;};
 
 /* Huecos: principal+secundario por playa; exclusivo ocupa ambos (130 €). */
 function slotStatus(b,key){
@@ -530,6 +542,8 @@ function allSlots(){
   for(const b of beaches){
     if(b.sponsors.exclusivo){out.push({b,key:"exclusivo",status:"vendido",price:130});continue;}
     out.push({b,key:"principal",status:slotStatus(b,"principal"),price:90});
+    for(const c of camList(b).slice(1))
+      out.push({b,key:"principal",cam:c,status:c.principal?(c.principal.status||"vendido"):"libre",price:90});
     out.push({b,key:"secundario",status:slotStatus(b,"secundario"),price:50});
   }
   return out;
@@ -548,7 +562,8 @@ document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()
 function openBeach(id){location.hash="playa/"+id;renderDetail(id);go("detalle");}
 
 /* ---------- Piezas compartidas ---------- */
-function money(list){let t=0;for(const b of (list||beaches))for(const k in b.sponsors)t+=TIERS[k].price;return t;}
+function money(list){let t=0;for(const b of (list||beaches)){for(const k in b.sponsors)t+=TIERS[k].price;
+  for(const c of camList(b).slice(1))if(c.principal&&(c.principal.status||"vendido")==="vendido")t+=90;}return t;}
 function slotHtml(b,key){
   const s=b.sponsors[key], t=TIERS[key];
   if(b.sponsors.exclusivo && key!=="exclusivo")
@@ -575,7 +590,7 @@ function beachCard(b){
   return `<article class="card beach-card" onclick="openBeach('${b.id}')" tabindex="0" role="button" aria-label="Abrir ficha de ${esc(b.name)}">
     <div class="beach-head"><h3><span class="dot ${CAM[b.cam].dot}"></span>${esc(b.name)}</h3>${CAM[b.cam].badge}</div>
     <p class="sub">${esc(b.town)} · ${esc(b.since)}</p>
-    <p class="ids">playa/${esc(b.id)} · ${esc(b.camId)}</p>
+    <p class="ids">playa/${esc(b.id)} · ${esc(b.camId)}${camList(b).length>1?` · ${camList(b).length} cámaras`:""}</p>
     <div class="slots">${slotHtml(b,"principal")}${slotHtml(b,"secundario")}</div>
   </article>`;
 }
@@ -694,6 +709,32 @@ function renderDetail(id){
         </div>
       </div>
       <div class="card">
+        <h3>📷 Cámaras de esta playa (${camList(b).length})</h3>
+        <p class="sub">Cada cámara es un punto (ej. frente a un chiringuito) con su
+        Principal propio. En la app se pasa de una a otra con flechas y miniaturas;
+        secundario y zona quedan fijos.</p>
+        ${camList(b).map((c,i)=>`<div class="slot ${c.principal?"filled":""}">
+          <span class="tier">${i+1}/${camList(b).length}</span>
+          <span class="who2"><b>${esc(c.point||b.name)}</b> · ${esc(c.id)} · ${esc(c.cam||b.cam)}<br>
+          Principal: ${c.principal?esc(c.principal.biz)+" · "+esc(c.principal.cat):"hueco libre 90 €"}</span>
+          <span class="price">90 €</span></div>
+          ${i>0?`<div class="slot-form">
+            <div><label class="f">Negocio Principal</label><input id="cambiz-${b.id}-${i}" value="${esc(c.principal?.biz||"")}" placeholder="Nombre"></div>
+            <div><label class="f">Categoría</label><input id="camcat-${b.id}-${i}" value="${esc(c.principal?.cat||"")}" placeholder="Chiringuito"></div>
+            <div><label class="f">Estado</label><select id="camst-${b.id}-${i}">
+              ${["libre","reservado","vendido"].map(x=>`<option value="${x}"${x===(c.principal?(c.principal.status||"vendido"):"libre")?" selected":""}>${x}</option>`).join("")}</select></div>
+            <button class="btn small" onclick="saveCamPrincipal('${b.id}',${i})">Guardar</button>
+            <button class="btn small danger-ghost" onclick="removeCamera('${b.id}',${i})">Dar de baja</button>
+          </div>`:""}`).join("")}
+        <h3 style="margin-top:14px">Alta de cámara</h3>
+        <div class="slot-form">
+          <div><label class="f" for="newCamPoint">Punto (ej. Frente a Bambú)</label><input id="newCamPoint" placeholder="Frente a …"></div>
+          <div><label class="f" for="newCamStream">Stream embed YouTube (opcional)</label><input id="newCamStream" placeholder="https://www.youtube.com/embed/…"></div>
+          <button class="btn small" onclick="addCamera('${b.id}')">Dar de alta cámara</button>
+        </div>
+        <p class="sub" id="addCameraMsg"></p>
+      </div>
+      <div class="card">
         <h3>Banners en la página de la playa</h3>
         <p class="sub">Así se ven bajo la cámara: principal protagonista y secundario discreto,
         apaisados y sin competir con el vídeo. La foto la sube el negocio en su panel y tú la revisas.</p>
@@ -724,6 +765,29 @@ function renderDetail(id){
       </div>
     </div>
   </div>`;
+}
+
+function addCamera(beachId){
+  const b=byId(beachId);if(!b)return;
+  const point=$("#newCamPoint").value.trim(), stream=$("#newCamStream").value.trim();
+  if(!point){$("#addCameraMsg").textContent="Pon el punto de la cámara (ej. Frente a Bambú).";return;}
+  const n=camList(b).length+1;
+  b.cameras.push({id:b.camId.replace(/-\d+$/,"")+"-"+String(n).padStart(2,"0"),point,
+    cam:stream?"viva":"instalacion",since:stream?"en vivo (demo)":"en instalación (demo)",
+    stream:stream||"",principal:null});
+  saveDemo();renderAll();renderDetail(beachId);
+}
+function removeCamera(beachId,i){
+  const b=byId(beachId);if(!b||!b.cameras[i])return;
+  if(!confirm("¿Dar de baja la cámara "+(b.cameras[i].point||b.cameras[i].id)+"? (demo)"))return;
+  b.cameras.splice(i,1);saveDemo();renderAll();renderDetail(beachId);
+}
+function saveCamPrincipal(beachId,i){
+  const b=byId(beachId),c=b&&b.cameras[i];if(!c)return;
+  const biz=$("#cambiz-"+beachId+"-"+i).value.trim(),cat=$("#camcat-"+beachId+"-"+i).value.trim(),
+        st=$("#camst-"+beachId+"-"+i).value;
+  c.principal=(st==="libre"&&!biz)?null:{biz:biz||"(sin nombre)",cat:cat||"Negocio",status:st,pay:c.principal?.pay||"—"};
+  saveDemo();renderAll();renderDetail(beachId);
 }
 
 /* ---------- Huecos ---------- */

@@ -24,9 +24,15 @@ create table playas (
   creada_en timestamptz not null default now()
 );
 
+-- Una playa puede tener varias cámaras (puntos): La Herradura frente a
+-- Bambú / Szimple / Detako. Cada cámara tiene su hueco Principal propio;
+-- secundario y exclusivo son de la playa. En la app se pasa de cámara en
+-- cámara (flechas + miniaturas + contador) y cambia el Principal.
 create table camaras (
-  id text primary key,               -- CAM-LH-01
+  id text primary key,               -- CAM-LH-01, CAM-LH-02...
   playa_id text not null references playas(id),
+  nombre_punto text,                 -- 'Frente a Detako'; null = cámara única
+  orden int not null default 1,      -- orden en el selector de la app
   estado text not null default 'instalacion'
     check (estado in ('viva','instalacion','caida','sin','baja')),
   stream_url text,                   -- embed YouTube; null = sin directo
@@ -49,11 +55,13 @@ create table negocios (
   creado_en timestamptz not null default now()
 );
 
--- Un hueco por playa y tipo. Exclusivo = fila tipo 'exclusivo' activa y
--- principal/secundario en estado 'bloqueado'.
+-- Huecos: principal por cámara (camara_id), secundario/exclusivo por playa
+-- (camara_id null). Exclusivo = fila tipo 'exclusivo' activa y el resto
+-- en estado 'bloqueado': nadie más en esa playa ni en sus cámaras.
 create table huecos (
   id uuid primary key default gen_random_uuid(),
   playa_id text not null references playas(id),
+  camara_id text references camaras(id), -- solo principal; null en secundario/exclusivo
   tipo text not null check (tipo in ('principal','secundario','exclusivo')),
   estado text not null default 'libre'
     check (estado in ('libre','reservado','vendido','bloqueado')),
@@ -64,9 +72,11 @@ create table huecos (
   desde date,
   hasta date,
   actualizado_en timestamptz not null default now(),
-  unique (playa_id, tipo),
+  check ((tipo = 'principal') = (camara_id is not null)),
   check ((estado = 'vendido') = (negocio_id is not null) or estado = 'reservado')
 );
+create unique index huecos_principal_camara_idx on huecos(camara_id) where tipo = 'principal';
+create unique index huecos_playa_tipo_idx on huecos(playa_id, tipo) where tipo in ('secundario','exclusivo');
 create index huecos_estado_idx on huecos(estado);
 create index huecos_negocio_idx on huecos(negocio_id);
 

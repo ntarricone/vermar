@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, sponsorsFor, ZONES, ZONE_SPONSORS, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, sponsorsFor, ZONES, ZONE_SPONSORS, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -15,7 +15,7 @@ assert.ok(html.includes("sin directo falso"));
 assert.ok(html.includes("gnpt-solutions.onrender.com"));
 assert.ok(html.includes("wa.me"));
 const pat = fs.readFileSync("patrocinio.html", "utf8");
-for (const price of ['"90"', '"50"', '"130"', '"144"', '"250"', '"500"']) assert.ok(pat.includes(price), "escala " + price);
+for (const price of ['"90"', '"50"', '"130"', '"72"', '"250"', '"500"']) assert.ok(pat.includes(price), "escala " + price);
 assert.ok(!pat.includes('"120"'), "sin precio zona viejo 120");
 for (const txt of ["Pack zona", "−20%", "zonePacks", "Quiero este pack"]) assert.ok(pat.includes(txt), "pack zona " + txt);
 assert.ok(!pat.includes('"150"'), "sin precio viejo 150");
@@ -45,11 +45,13 @@ assert.ok(SPONSOR_TIERS.exclusivo < SPONSOR_TIERS.principal + SPONSOR_TIERS.secu
 assert.deepStrictEqual(Object.keys(SPONSORS).sort(), BEACHES.map(b => b.id).sort());
 assert.ok(Object.values(SPONSORS).every(s => s.principal === null && s.secundario === null), "sin patrocinadores inventados");
 assert.strictEqual(SPONSOR_WHATSAPP, "34652238918");
-// Zonas de venta: 5 zonas cubren las 23 playas una sola vez; pack −20%.
-assert.strictEqual(ZONES.length, 5);
+// Zonas de venta: 6 zonas cubren las 23 playas una sola vez; pack −20%.
+// Almuñécar y La Herradura son zonas distintas.
+assert.strictEqual(ZONES.length, 6);
 assert.deepStrictEqual(ZONES.flatMap(z => z.beaches).sort(), BEACHES.map(b => b.id).sort(), "zonas cubren 23 playas");
-assert.deepStrictEqual(ZONES.map(z => zonePackPrice(z)), [432, 504, 144, 288, 288]);
-assert.strictEqual(zoneForBeach("la-herradura").id, "almunecar-la-herradura");
+assert.deepStrictEqual(ZONES.map(z => zonePackPrice(z)), [432, 72, 432, 144, 288, 288]);
+assert.strictEqual(zoneForBeach("la-herradura").id, "la-herradura");
+assert.strictEqual(zoneForBeach("san-cristobal").id, "almunecar");
 assert.ok(Object.values(ZONE_SPONSORS).every(v => v === null), "sin patrocinador de zona inventado");
 assert.strictEqual(zoneSponsorForBeach("la-herradura"), null);
 for (const b of BEACHES) {
@@ -99,9 +101,9 @@ for (const [i, b] of BEACHES.entries()) {
 }
 assert.ok(playas.camaras.includes("no hay cámaras en vivo"));
 assert.deepStrictEqual(playas.patrocinio.escalaEurMesTemporada,
-  { playaConcreta: 50, packZonaDesde: 144, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
+  { playaConcreta: 50, packZonaDesde: 72, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
 assert.deepStrictEqual(playas.patrocinio.escalaPorAlcanceEurMesTemporada,
-  { playaConcreta: 50, packZonaDesde: 144, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
+  { playaConcreta: 50, packZonaDesde: 72, homeCostaTropical: 250, patrocinadorPrincipal: 500 });
 assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.principal.precio, 90);
 assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.secundario.precio, 50);
 assert.strictEqual(playas.patrocinio.nivelesEnSuPlayaEurMesTemporada.exclusivo.precio, 130);
@@ -114,7 +116,7 @@ const llms = fs.readFileSync("llms.txt", "utf8");
 assert.ok(llms.startsWith("# Vermar"));
 assert.ok(llms.includes("NO hay cámaras en vivo"));
 assert.ok(llms.includes("https://vermar.live/playas.json"));
-for (const txt of ["Principal 90", "Secundario 50", "Exclusivo 130", "playa concreta desde 50", "pack zona desde 144", "patrocinador", "sin logo sobre la cámara"])
+for (const txt of ["Principal 90", "Secundario 50", "Exclusivo 130", "playa concreta desde 50", "pack zona desde 72", "patrocinador", "sin logo sobre la cámara"])
   assert.ok(llms.includes(txt), "llms incluye " + txt);
 for (const b of BEACHES) assert.ok(llms.includes(`/playa/${b.id}`), "llms enlaza " + b.id);
 const robots = fs.readFileSync("robots.txt", "utf8");
@@ -162,6 +164,26 @@ for (const bad of ["https://evil.example/embed/abc", "http://www.youtube.com/emb
   assert.strictEqual(streamFor("x", { x: bad }), null, "rechaza " + bad);
 assert.ok(T.es.camLive.includes("En vivo") && T.en.camLive.includes("Live") && T.de.camLive.includes("Live"));
 assert.ok(html.includes("streamFor") && html.includes('class="player"'), "reproductor en el detalle");
+// Varias cámaras por playa: estructura lista, hoy una por playa sin directo.
+assert.deepStrictEqual(Object.keys(CAMERAS).sort(), BEACHES.map(b => b.id).sort());
+for (const b of BEACHES) {
+  assert.strictEqual(camerasFor(b.id).length, 1);
+  assert.strictEqual(streamForCamera(camerasFor(b.id)[0]), null);
+  assert.strictEqual(principalForCamera(camerasFor(b.id)[0]), null);
+}
+const tres = { "la-herradura": [
+  { id: "lh-1", point: "Frente a Bambú", stream: "https://www.youtube.com/embed/aaa111", principal: { name: "Bambú" } },
+  { id: "lh-2", point: "Frente a Szimple", stream: "https://www.youtube.com/embed/bbb222", principal: { name: "Szimple" } },
+  { id: "lh-3", point: "Frente a Detako", stream: "", principal: null },
+]};
+assert.strictEqual(cameraAt("la-herradura", 1, tres).camera.principal.name, "Szimple");
+assert.strictEqual(cameraAt("la-herradura", 3, tres).index, 0, "flecha siguiente da la vuelta");
+assert.strictEqual(cameraAt("la-herradura", -1, tres).index, 2, "flecha anterior da la vuelta");
+assert.strictEqual(cameraAt("la-herradura", 1, tres).total, 3);
+assert.strictEqual(streamForCamera(tres["la-herradura"][0]), "https://www.youtube.com/embed/aaa111");
+assert.strictEqual(streamForCamera(tres["la-herradura"][2]), null);
+assert.strictEqual(youtubeThumb("https://www.youtube.com/embed/aaa111"), "https://i.ytimg.com/vi/aaa111/hqdefault.jpg");
+assert.ok(html.includes("cam-thumbs") && html.includes("data-cam-step"), "selector de cámaras en el detalle");
 // Kit de instalación: guía + script de emisión sin secretos.
 const guia = fs.readFileSync("INSTALACION-CAMARA.md", "utf8");
 for (const txt of ["C320WS", "rtsp://", ":554/stream1", "stream2", "ffmpeg", "YouTube",

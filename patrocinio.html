@@ -25,7 +25,7 @@
     { "@type": "Offer", "name": "Patrocinador principal de tu playa en Vermar", "price": "90", "priceCurrency": "EUR", "description": "Franja apaisada con tu logo justo bajo la cámara, en móvil y escritorio, botón de reservas por WhatsApp e informe de clics. Sin logo sobre la cámara. Precio por mes de temporada, sin permanencia." },
     { "@type": "Offer", "name": "Patrocinador secundario de tu playa en Vermar", "price": "50", "priceCurrency": "EUR", "description": "Para un negocio de otra categoría que no compita con el principal: franja discreta más abajo en móvil y lateral en escritorio. Precio por mes de temporada, sin permanencia." },
     { "@type": "Offer", "name": "Patrocinador exclusivo de tu playa en Vermar", "price": "130", "priceCurrency": "EUR", "description": "Ambos huecos para tu negocio, con descuento sobre 90+50, y nadie más en esa playa. Precio por mes de temporada, sin permanencia." },
-    { "@type": "Offer", "name": "Pack zona Vermar: Principal en todas las playas de una zona, −20%", "price": "144", "priceCurrency": "EUR", "description": "Desde 144 €/mes de temporada según la zona (Salobreña 144, Motril y Castell de Ferro · La Rábita 288, Nerja 432, Almuñécar · La Herradura 504), 20% de descuento frente a comprar cada playa suelta a 90 €. Visible en la home del tramo y en cada playa de la zona sin Principal propio. Sin permanencia." },
+    { "@type": "Offer", "name": "Pack zona Vermar: Principal en todas las playas de una zona, −20%", "price": "72", "priceCurrency": "EUR", "description": "Desde 72 €/mes de temporada según la zona (La Herradura 72, Salobreña 144, Motril y Castell de Ferro · La Rábita 288, Nerja y Almuñécar 432), 20% de descuento frente a comprar cada playa suelta a 90 €. Visible en la home del tramo y en cada playa de la zona sin Principal propio. Sin permanencia." },
     { "@type": "Offer", "name": "Patrocinio de la home Costa Tropical en Vermar", "price": "250", "priceCurrency": "EUR", "description": "Portada de Vermar, precio por mes de temporada, sin permanencia." },
     { "@type": "Offer", "name": "Patrocinador principal de Vermar", "price": "500", "priceCurrency": "EUR", "description": "Toda Vermar: logo en cabecera y presencia en todas las playas, precio por mes de temporada, sin permanencia." }
   ]
@@ -107,7 +107,7 @@ const T = {
     pilotTitle: "Piloto: cámara gratis, primer mes gratis",
     pilotText: "Ponemos la cámara a cambio de tejado, wifi y luz. El primer negocio de cada playa no paga el primer mes. Directo real, nunca falso: plano general, sin audio.",
     reachTitle: "¿Quieres más alcance?",
-    reach: [["Tu playa, desde", "50"], ["Pack zona, desde", "144"], ["Portada Costa Tropical", "250"], ["Patrocinador principal", "500"]],
+    reach: [["Tu playa, desde", "50"], ["Pack zona, desde", "72"], ["Portada Costa Tropical", "250"], ["Patrocinador principal", "500"]],
     reachNote: "Cuanto más genérico, más caro. Mismos precios de temporada, sin permanencia.",
     toAffiliates: "¿Conoces tu zona? Sé afiliado: 30% de lo cobrado →",
     back: "← Ver cómo está la playa ahora",
@@ -133,7 +133,7 @@ const T = {
     pilotTitle: "Pilot: free camera, first month free",
     pilotText: "We install the camera in exchange for roof, wifi and power. The first business on each beach pays nothing the first month. Real live feed, never fake: wide shot, no audio.",
     reachTitle: "Want more reach?",
-    reach: [["Your beach, from", "50"], ["Area pack, from", "144"], ["Costa Tropical home page", "250"], ["Main sponsor", "500"]],
+    reach: [["Your beach, from", "50"], ["Area pack, from", "72"], ["Costa Tropical home page", "250"], ["Main sponsor", "500"]],
     reachNote: "The broader it gets, the more it costs. Same season prices, no lock-in.",
     toAffiliates: "Know your area? Be an affiliate: 30% of what is collected →",
     back: "← See how the beach looks right now",
@@ -159,7 +159,7 @@ const T = {
     pilotTitle: "Pilot: Kamera gratis, erster Monat gratis",
     pilotText: "Wir installieren die Kamera gegen Dach, WLAN und Strom. Das erste Geschäft an jedem Strand zahlt den ersten Monat nichts. Echter Livestream, nie falsch: weite Ansicht, kein Ton.",
     reachTitle: "Mehr Reichweite?",
-    reach: [["Ihr Strand, ab", "50"], ["Zonen-Paket, ab", "144"], ["Startseite Costa Tropical", "250"], ["Hauptsponsor", "500"]],
+    reach: [["Ihr Strand, ab", "50"], ["Zonen-Paket, ab", "72"], ["Startseite Costa Tropical", "250"], ["Hauptsponsor", "500"]],
     reachNote: "Je allgemeiner, desto teurer. Gleiche Saisonpreise, ohne Bindung.",
     toAffiliates: "Kennen Sie Ihre Zone? Partner werden: 30 % vom Eingezogenen →",
     back: "← Sehen, wie der Strand gerade ist",
@@ -169,7 +169,7 @@ const T = {
 
 
 const ZONE_PACKS = [
-  ["Nerja", 6], ["Almuñécar · La Herradura", 7], ["Salobreña", 2],
+  ["Nerja", 6], ["La Herradura", 1], ["Almuñécar", 6], ["Salobreña", 2],
   ["Motril", 4], ["Castell de Ferro · La Rábita", 4],
 ].map(([name, n]) => ({ name, n, full: n * 90, pack: Math.round(n * 90 * 0.8) }));
 

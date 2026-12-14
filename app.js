@@ -69,7 +69,8 @@ const SPONSOR_WHATSAPP = "34652238918";
 // bloque secundario «Patrocinador de zona». Nunca tapa a un Principal.
 const ZONES = [
   { id: "nerja", name: "Nerja", beaches: ["el-playazo","la-torrecilla","calahonda-nerja","burriana","maro","canuelo"] },
-  { id: "almunecar-la-herradura", name: "Almuñécar · La Herradura", beaches: ["cantarrijan","la-herradura","cotobro","san-cristobal","puerta-del-mar","velilla","tesorillo"] },
+  { id: "la-herradura", name: "La Herradura", beaches: ["la-herradura"] },
+  { id: "almunecar", name: "Almuñécar", beaches: ["cantarrijan","cotobro","san-cristobal","puerta-del-mar","velilla","tesorillo"] },
   { id: "salobrena", name: "Salobreña", beaches: ["la-guardia","salobrena"] },
   { id: "motril", name: "Motril", beaches: ["poniente-motril","playa-granada","carchuna","calahonda-granada"] },
   { id: "castell-la-rabita", name: "Castell de Ferro · La Rábita", beaches: ["castell-de-ferro","la-mamola","melicena","la-rabita"] },
@@ -79,7 +80,7 @@ const zonePackPrice = zone => Math.round(zone.beaches.length * SPONSOR_TIERS.pri
 const zoneForBeach = id => ZONES.find(z => z.beaches.includes(id)) || null;
 // Patrocinador de zona por id de zona. Sin patrocinador real = null y no se
 // muestra ningún anuncio falso. Para cargar uno real:
-//   ZONE_SPONSORS["almunecar-la-herradura"] = { name: "Nombre", category: "Hotel", text: { es: "..." }, url: "https://..." };
+//   ZONE_SPONSORS["almunecar"] = { name: "Nombre", category: "Hotel", text: { es: "..." }, url: "https://..." };
 const ZONE_SPONSORS = Object.fromEntries(ZONES.map(z => [z.id, null]));
 const zoneSponsorForBeach = (id, zoneSponsors = ZONE_SPONSORS) => {
   const zone = zoneForBeach(id);
@@ -138,6 +139,47 @@ function streamFor(id, streams = STREAMS) {
     return url;
   } catch { return null; }
 }
+
+
+// Varias cámaras por playa: playa -> camaras[] (id, nombre del punto,
+// stream propio y patrocinador Principal propio de esa cámara).
+// El usuario no necesita conocer los nombres: pasa de cámara en cámara
+// con flechas/thumbnails y contador; al cambiar, cambian vídeo y Principal.
+// Secundario y patrocinador de zona son de la playa/zona y quedan fijos.
+// Hoy cada playa tiene una cámara derivada de STREAMS/SPONSORS; para
+// agregar otra real (ej. La Herradura frente a otro chiringuito):
+//   CAMERAS["la-herradura"].push({ id: "la-herradura-cam-2", point: "Frente a Szimple",
+//     stream: "https://www.youtube.com/embed/VIDEO_ID?autoplay=1&mute=1&playsinline=1&rel=0",
+//     principal: { name: "Szimple", category: "Chiringuito", url: "https://..." } });
+// El selector solo aparece con >1 cámara; con una, el detalle no cambia.
+const CAMERAS = Object.fromEntries(BEACHES.map(b => [b.id, [{
+  id: `${b.id}-cam-1`, point: "", stream: STREAMS[b.id] || "",
+  principal: (SPONSORS[b.id] && SPONSORS[b.id].principal) || null,
+}]]));
+function validStreamUrl(url) {
+  if (!url || typeof url !== "string") return null;
+  try {
+    const u = new URL(url);
+    if (u.protocol !== "https:") return null;
+    if (!["www.youtube.com", "youtube.com", "www.youtube-nocookie.com", "youtube-nocookie.com"].includes(u.hostname)) return null;
+    if (!/^\/embed\/[\w-]+$/.test(u.pathname)) return null;
+    return url;
+  } catch { return null; }
+}
+const camerasFor = (id, cameras = CAMERAS) =>
+  (cameras && Array.isArray(cameras[id]) && cameras[id].length) ? cameras[id]
+    : [{ id: `${id}-cam-1`, point: "", stream: "", principal: null }];
+const cameraAt = (id, idx = 0, cameras = CAMERAS) => {
+  const list = camerasFor(id, cameras);
+  const i = ((idx % list.length) + list.length) % list.length;
+  return { camera: list[i], index: i, total: list.length };
+};
+const streamForCamera = cam => validStreamUrl(cam && cam.stream);
+const principalForCamera = cam => (cam && cam.principal) || null;
+const youtubeThumb = stream => {
+  const m = String(stream || "").match(/\/embed\/([\w-]+)/);
+  return m ? `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` : null;
+};
 
 // Info visitante por playa, investigada 2026-12-13 (fuentes en DATOS-PLAYAS.md).
 // Solo datos que constan en fuente; lo dudoso va en `confirm` y se muestra
@@ -363,7 +405,7 @@ const T = {
   es: {
     tagline: "¿Cómo está la playa ahora?",
     pilot: "📷 Cámaras en instalación · sin directo falso.",
-    loading: "Mirando el mar…", camSoon: "Cámara en instalación", camPilot: "Piloto cámara", camLive: "🔴 En vivo",
+    loading: "Mirando el mar…", camSoon: "Cámara en instalación", camPilot: "Piloto cámara", camLive: "🔴 En vivo", camPrev: "Cámara anterior", camNext: "Cámara siguiente", camOf: (i,n)=>`Cámara ${i} de ${n}`,
     green: "Para bañarse", yellow: "Con cuidado", red: "Mejor no",
     wave: "Oleaje", wind: "Viento", water: "Agua", air: "Aire",
     updated: "Actualizado", demoTag: "Patrocinador demo", sponsorTitle: "Tu chiringuito aquí",
@@ -415,7 +457,7 @@ const T = {
   en: {
     tagline: "How is the beach right now?",
     pilot: "📷 Cameras being installed · no fake live feed.",
-    loading: "Checking the sea…", camSoon: "Camera coming", camPilot: "Camera pilot", camLive: "🔴 Live",
+    loading: "Checking the sea…", camSoon: "Camera coming", camPilot: "Camera pilot", camLive: "🔴 Live", camPrev: "Previous camera", camNext: "Next camera", camOf: (i,n)=>`Camera ${i} of ${n}`,
     green: "Good for a swim", yellow: "Take care", red: "Better not",
     wave: "Waves", wind: "Wind", water: "Water", air: "Air",
     updated: "Updated", demoTag: "Demo sponsor", sponsorTitle: "Your beach bar here",
@@ -467,7 +509,7 @@ const T = {
   de: {
     tagline: "Wie ist der Strand gerade?",
     pilot: "📷 Kameras in Installation · kein falscher Livestream.",
-    loading: "Wir schauen aufs Meer…", camSoon: "Kamera kommt", camPilot: "Kamera-Pilot", camLive: "🔴 Live",
+    loading: "Wir schauen aufs Meer…", camSoon: "Kamera kommt", camPilot: "Kamera-Pilot", camLive: "🔴 Live", camPrev: "Vorherige Kamera", camNext: "Nächste Kamera", camOf: (i,n)=>`Kamera ${i} von ${n}`,
     green: "Gut zum Baden", yellow: "Vorsicht", red: "Lieber nicht",
     wave: "Wellen", wind: "Wind", water: "Wasser", air: "Luft",
     updated: "Aktualisiert", demoTag: "Demo-Sponsor", sponsorTitle: "Ihre Strandbar hier",
@@ -841,7 +883,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
+if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -1155,7 +1197,8 @@ function moreBlock(b, t) {
   </details>`;
 }
 
-function openDetail(id, keepScroll = false) {
+const selectedCam = {};
+function openDetail(id, keepScroll = false, camIdx = null) {
   const t = T[lang], b = BEACHES.find(x => x.id === id), d = data[id];
   if (!b || !d) return;
   // Página propia por playa: /playa/<slug>. Sin modal sobre la home.
@@ -1169,11 +1212,18 @@ function openDetail(id, keepScroll = false) {
   // Dos huecos: principal bajo la cámara y secundario discreto (abajo en
   // móvil, lateral en escritorio ≥1280px). Sin patrocinador real no se
   // inventa ninguno: un único CTA discreto en la franja del principal.
-  const { principal, exclusivo } = sponsorsFor(b.id);
-  let { secundario } = sponsorsFor(b.id);
+  const beachSponsors = sponsorsFor(b.id);
+  const { exclusivo } = beachSponsors;
+  let { secundario } = beachSponsors;
+  // Cámara elegida: su Principal es el de la franja bajo el vídeo.
+  // Secundario y patrocinador de zona quedan fijos al cambiar de cámara.
+  if (camIdx != null) selectedCam[b.id] = camIdx;
+  const { camera, index: camIndex, total: camTotal } = cameraAt(b.id, selectedCam[b.id] || 0);
+  selectedCam[b.id] = camIndex;
+  const principal = principalForCamera(camera) || (camTotal === 1 ? beachSponsors.principal : null);
   // Patrocinador de zona: solo si la playa no tiene Principal propio y no
   // hay secundario; nunca compite con el dueño de la primera pantalla.
-  const zoneSponsor = !principal && !secundario ? zoneSponsorForBeach(b.id) : null;
+  const zoneSponsor = !beachSponsors.principal && !secundario ? zoneSponsorForBeach(b.id) : null;
   if (zoneSponsor) secundario = { ...zoneSponsor, zoneSlot: true };
   const sponsorImg = s => s.photo || s.logo
     ? `<img class="${s.photo ? "banner-photo-img" : "banner-logo-img"}" src="${esc(s.photo || s.logo)}" alt="" loading="lazy">` : "";
@@ -1186,14 +1236,22 @@ function openDetail(id, keepScroll = false) {
       ${sponsorSub(secundario) ? `<span>${esc(sponsorSub(secundario))}</span>` : ""}</span>
       ${secundario.url ? `<a href="${esc(secundario.url)}" target="_blank" rel="noopener">${t.sponsorSee}</a>` : ""}
     </aside>` : "";
-  const stream = streamFor(b.id);
+  const stream = streamForCamera(camera) || (camTotal === 1 ? streamFor(b.id) : null);
+  const camNav = camTotal > 1 ? `
+      <button class="cam-arrow prev" data-cam-step="-1" aria-label="${t.camPrev}">‹</button>
+      <button class="cam-arrow next" data-cam-step="1" aria-label="${t.camNext}">›</button>
+      <span class="cam-count">${camIndex + 1}/${camTotal}${camera.point ? ` · ${esc(camera.point)}` : ""}</span>` : "";
+  const camThumbs = camTotal > 1 ? `<div class="cam-thumbs" role="tablist" aria-label="${t.camOf(camIndex + 1, camTotal)}">${camerasFor(b.id).map((c, i) => {
+      const th = youtubeThumb(streamForCamera(c));
+      return `<button class="cam-thumb${i === camIndex ? " on" : ""}" data-cam-idx="${i}" role="tab" aria-selected="${i === camIndex}" aria-label="${t.camOf(i + 1, camTotal)}${c.point ? ` · ${esc(c.point)}` : ""}">${th ? `<img src="${esc(th)}" alt="" loading="lazy" onerror="this.remove()">` : `<span class="cam-thumb-scene">📷</span>`}<small>${i + 1}</small></button>`;
+    }).join("")}</div>` : "";
   const player = stream ? `
-    <div class="player"><span class="cam live">${t.camLive}</span>
-      <iframe src="${esc(stream)}" title="${esc(b.name)} — Vermar" loading="lazy"
+    <div class="player"><span class="cam live">${t.camLive}</span>${camNav}
+      <iframe src="${esc(stream)}" title="${esc(b.name)}${camera.point ? ` · ${esc(camera.point)}` : ""} — Vermar" loading="lazy"
         allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    </div>` : `
-    <div class="scene scene-empty"><span class="cam">📷 ${b.pilot ? t.camPilot : t.camSoon}</span></div>`;
+    </div>${camThumbs}` : `
+    <div class="scene scene-empty"><span class="cam">📷 ${b.pilot ? t.camPilot : t.camSoon}</span>${camNav}</div>${camThumbs}`;
   openDetailId = id;
   document.body.classList.toggle("detail-has-secondary", !!secundario);
   // Franja apaisada del principal justo bajo la cámara, sin taparla y sin
@@ -1238,6 +1296,10 @@ function openDetail(id, keepScroll = false) {
     document.querySelectorAll("#detailBody [data-fdate]").forEach(r => r.classList.toggle("on", r === row));
     showDayPopup(b, (d.forecast || []).find(f => f.date === row.dataset.fdate));
   });
+  document.querySelectorAll("#detailBody [data-cam-step]").forEach(btn => btn.onclick = () =>
+    openDetail(b.id, true, camIndex + Number(btn.dataset.camStep)));
+  document.querySelectorAll("#detailBody [data-cam-idx]").forEach(btn => btn.onclick = () =>
+    openDetail(b.id, true, Number(btn.dataset.camIdx)));
   const athletes = document.querySelector("#detailBody .athletes");
   if (athletes) athletes.addEventListener("toggle", () => { if (athletes.open) maybeShowAlertPopup(b); });
   document.getElementById("detail").hidden = false;
