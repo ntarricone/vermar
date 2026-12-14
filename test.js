@@ -65,8 +65,10 @@ for (const b of BEACHES) {
 assert.strictEqual(T.es.sponsorBeachTitle("La Herradura"), "Tu chiringuito frente a La Herradura aquí");
 assert.ok(T.en.sponsorBeachTitle("Burriana").includes("Burriana"));
 assert.ok(T.de.sponsorBeachTitle("Burriana").includes("Burriana"));
-assert.strictEqual(T.es.demoTag, "Patrocinador demo");
-assert.strictEqual(T.es.sponsorCard, "Patrocina esta playa");
+assert.strictEqual(T.es.demoTag, "Para negocios");
+assert.ok(!/patrocinador|sponsor/i.test([T.es.sponsorPrincipal,T.es.sponsorSecondary,T.es.sponsorZone("Nerja"),T.en.sponsorPrincipal,T.de.sponsorPrincipal].join(" ")), "sin etiqueta patrocinador para el usuario");
+assert.strictEqual(T.es.sponsorPrincipal, "En esta playa");
+assert.strictEqual(T.es.sponsorCard, "Tu negocio aquí");
 assert.ok(html.includes("sponsor-slot") && !html.includes("beach-sponsor"), "sin tarjeta demo de patrocinador en producción");
 // Carga de patrocinador real: nombre/texto/enlace/logo, texto por idioma con fallback.
 const real = { name: "Ejemplo", text: { es: "Hola", de: "Hallo" }, url: "https://example.com", logo: "https://example.com/logo.png" };

@@ -408,24 +408,24 @@ const T = {
     loading: "Mirando el mar…", camSoon: "Cámara en instalación", camPilot: "Piloto cámara", camLive: "🔴 En vivo", camPrev: "Cámara anterior", camNext: "Cámara siguiente", camOf: (i,n)=>`Cámara ${i} de ${n}`,
     green: "Para bañarse", yellow: "Con cuidado", red: "Mejor no",
     wave: "Oleaje", wind: "Viento", water: "Agua", air: "Aire",
-    updated: "Actualizado", demoTag: "Patrocinador demo", sponsorTitle: "Tu chiringuito aquí",
+    updated: "Actualizado", demoTag: "Para negocios", sponsorTitle: "Tu chiringuito aquí",
     sponsorText: "La gente mira Vermar antes de bajar a la playa. Ese es el momento de aparecer.",
     sponsorBeachTitle: b => `Tu chiringuito frente a ${b} aquí`,
     sponsorBeachText: b => `La gente mira cómo está ${b} antes de bajar. Tu negocio, justo en ese momento.`,
-    sponsorCta: "Quiero patrocinar esta playa", sponsorCard: "Patrocina esta playa",
+    sponsorCta: "Quiero patrocinar esta playa", sponsorCard: "Tu negocio aquí",
     sponsorMsg: b => `Hola, quiero patrocinar la playa ${b} en Vermar`,
     affiliateMsg: b => `Quiero ser afiliado Vermar en la zona de ${b}`,
-    sponsoredBy: "Patrocinado por", sponsorVisit: "Ver negocio",
+    sponsoredBy: "En esta playa", sponsorVisit: "Ver negocio",
     source: "Datos: Open-Meteo Marine y Weather, actualizados cada hora. El semáforo es orientativo, no sustituye la bandera del socorrista.",
     sunrise: "Amanecer", sunset: "Atardecer", share: "Compartir por WhatsApp",
     verdict: { green: "Mar tranquilo. Buen momento para bajar.", yellow: "Hay algo de mar o viento. Baño con cuidado.", red: "Mar movido. Hoy mejor paseo y chiringuito." },
     shareText: (b, s) => `🌊 ${b}: ${s}. Mira cómo está la playa ahora en Vermar`,
     error: "No pudimos mirar el mar ahora. Prueba en unos minutos.",
     cached: "Última lectura guardada",
-    sponsorLink: "Patrocina tu playa: desde 50 €/mes →",
+    sponsorLink: "Tu negocio en tu playa: desde 50 €/mes →",
     affiliateLink: "¿Conoces tu zona? Sé afiliado Vermar: 30% de lo cobrado →",
-    detailSponsor: b => `Patrocina ${b}: Principal ${SPONSOR_TIERS.principal} €/mes →`,
-    sponsorPrincipal: "Patrocinador principal", sponsorSecondary: "Patrocinador", sponsorZone: "Patrocinador de zona", sponsorReserve: "Reservar", sponsorSee: "Ver ›",
+    detailSponsor: b => `Tu negocio frente a ${b}: desde ${SPONSOR_TIERS.principal} €/mes →`,
+    sponsorPrincipal: "En esta playa", sponsorSecondary: "También aquí", sponsorZone: z => `En ${z}`, sponsorReserve: "Reservar", sponsorSee: "Ver ›",
     whereAreYou: "¿Dónde estás?", changeZone: "cambiar", filters: "Filtros", back: "Volver", searchPh: "Buscar playa o pueblo…", bestToday: "Mejores hoy",
     bestNote: "Según el semáforo de ahora mismo, sin ranking inventado.", comingSoon: "Este tramo aún no tiene playas en Vermar. Estamos empezando por la Costa Tropical.",
     noResults: "Ninguna playa encaja con ese filtro.", moreAbout: "Más sobre esta playa", parking: "Aparcamiento",
@@ -460,24 +460,24 @@ const T = {
     loading: "Checking the sea…", camSoon: "Camera coming", camPilot: "Camera pilot", camLive: "🔴 Live", camPrev: "Previous camera", camNext: "Next camera", camOf: (i,n)=>`Camera ${i} of ${n}`,
     green: "Good for a swim", yellow: "Take care", red: "Better not",
     wave: "Waves", wind: "Wind", water: "Water", air: "Air",
-    updated: "Updated", demoTag: "Demo sponsor", sponsorTitle: "Your beach bar here",
+    updated: "Updated", demoTag: "For businesses", sponsorTitle: "Your beach bar here",
     sponsorText: "People check Vermar before heading to the beach. That is the moment to show up.",
     sponsorBeachTitle: b => `Your beach bar by ${b} here`,
     sponsorBeachText: b => `People check how ${b} looks before heading down. Your business, right at that moment.`,
-    sponsorCta: "I want to sponsor this beach", sponsorCard: "Sponsor this beach",
+    sponsorCta: "I want to sponsor this beach", sponsorCard: "Your business here",
     sponsorMsg: b => `Hello, I want to sponsor ${b} beach on Vermar`,
     affiliateMsg: b => `I want to be a Vermar affiliate in the ${b} area`,
-    sponsoredBy: "Sponsored by", sponsorVisit: "Visit business",
+    sponsoredBy: "At this beach", sponsorVisit: "Visit business",
     source: "Data: Open-Meteo Marine and Weather, updated hourly. The traffic light is guidance only, it does not replace the lifeguard flag.",
     sunrise: "Sunrise", sunset: "Sunset", share: "Share on WhatsApp",
     verdict: { green: "Calm sea. Good time to go down.", yellow: "Some waves or wind. Swim with care.", red: "Rough sea. Today: a walk and the beach bar." },
     shareText: (b, s) => `🌊 ${b}: ${s}. See how the beach looks right now on Vermar`,
     error: "We could not check the sea right now. Try again in a few minutes.",
     cached: "Last saved reading",
-    sponsorLink: "Sponsor your beach: from €50/month →",
+    sponsorLink: "Your business at your beach: from €50/month →",
     affiliateLink: "Know your area? Be a Vermar affiliate: 30% of what is collected →",
-    detailSponsor: b => `Sponsor ${b}: Main €${SPONSOR_TIERS.principal}/month →`,
-    sponsorPrincipal: "Main sponsor", sponsorSecondary: "Sponsor", sponsorZone: "Area sponsor", sponsorReserve: "Book", sponsorSee: "View ›",
+    detailSponsor: b => `Your business by ${b}: from €${SPONSOR_TIERS.principal}/month →`,
+    sponsorPrincipal: "At this beach", sponsorSecondary: "Also here", sponsorZone: z => `In ${z}`, sponsorReserve: "Book", sponsorSee: "View ›",
     whereAreYou: "Where are you?", changeZone: "change", filters: "Filters", back: "Back", searchPh: "Search beach or town…", bestToday: "Best today",
     bestNote: "By the current traffic light, no invented ranking.", comingSoon: "This stretch has no beaches on Vermar yet. We are starting with the Costa Tropical.",
     noResults: "No beach matches that filter.", moreAbout: "More about this beach", parking: "Parking",
@@ -512,24 +512,24 @@ const T = {
     loading: "Wir schauen aufs Meer…", camSoon: "Kamera kommt", camPilot: "Kamera-Pilot", camLive: "🔴 Live", camPrev: "Vorherige Kamera", camNext: "Nächste Kamera", camOf: (i,n)=>`Kamera ${i} von ${n}`,
     green: "Gut zum Baden", yellow: "Vorsicht", red: "Lieber nicht",
     wave: "Wellen", wind: "Wind", water: "Wasser", air: "Luft",
-    updated: "Aktualisiert", demoTag: "Demo-Sponsor", sponsorTitle: "Ihre Strandbar hier",
+    updated: "Aktualisiert", demoTag: "Für Betriebe", sponsorTitle: "Ihre Strandbar hier",
     sponsorText: "Die Leute schauen auf Vermar, bevor sie an den Strand gehen. Genau dann müssen Sie sichtbar sein.",
     sponsorBeachTitle: b => `Ihre Strandbar bei ${b} hier`,
     sponsorBeachText: b => `Die Leute schauen, wie es in ${b} aussieht, bevor sie runtergehen. Ihr Geschäft, genau in diesem Moment.`,
-    sponsorCta: "Ich möchte diesen Strand sponsern", sponsorCard: "Diesen Strand sponsern",
+    sponsorCta: "Ich möchte diesen Strand sponsern", sponsorCard: "Ihr Betrieb hier",
     sponsorMsg: b => `Hallo, ich möchte den Strand ${b} auf Vermar sponsern`,
     affiliateMsg: b => `Ich möchte Vermar-Partner in der Zone ${b} werden`,
-    sponsoredBy: "Gesponsert von", sponsorVisit: "Geschäft ansehen",
+    sponsoredBy: "An diesem Strand", sponsorVisit: "Geschäft ansehen",
     source: "Daten: Open-Meteo Marine und Weather, stündlich aktualisiert. Die Ampel ist nur eine Orientierung und ersetzt nicht die Flagge der Rettungsschwimmer.",
     sunrise: "Sonnenaufgang", sunset: "Sonnenuntergang", share: "Per WhatsApp teilen",
     verdict: { green: "Ruhiges Meer. Gute Zeit, um runterzugehen.", yellow: "Etwas Wellengang oder Wind. Vorsichtig baden.", red: "Bewegtes Meer. Heute lieber Spaziergang und Strandbar." },
     shareText: (b, s) => `🌊 ${b}: ${s}. Schau dir an, wie der Strand gerade ist, auf Vermar`,
     error: "Wir konnten das Meer gerade nicht prüfen. Bitte in ein paar Minuten erneut versuchen.",
     cached: "Letzte gespeicherte Messung",
-    sponsorLink: "Sponsern Sie Ihren Strand: ab 50 €/Monat →",
+    sponsorLink: "Ihr Betrieb an Ihrem Strand: ab 50 €/Monat →",
     affiliateLink: "Kennen Sie Ihre Zone? Vermar-Partner werden: 30 % vom Eingezogenen →",
-    detailSponsor: b => `${b} sponsern: Haupt ${SPONSOR_TIERS.principal} €/Monat →`,
-    sponsorPrincipal: "Hauptsponsor", sponsorSecondary: "Sponsor", sponsorZone: "Zonen-Sponsor", sponsorReserve: "Reservieren", sponsorSee: "Ansehen ›",
+    detailSponsor: b => `Ihr Betrieb bei ${b}: ab ${SPONSOR_TIERS.principal} €/Monat →`,
+    sponsorPrincipal: "An diesem Strand", sponsorSecondary: "Auch hier", sponsorZone: z => `In ${z}`, sponsorReserve: "Reservieren", sponsorSee: "Ansehen ›",
     whereAreYou: "Wo sind Sie?", changeZone: "ändern", filters: "Filter", back: "Zurück", searchPh: "Strand oder Ort suchen…", bestToday: "Heute am besten",
     bestNote: "Nach der aktuellen Ampel, kein erfundenes Ranking.", comingSoon: "Dieser Abschnitt hat noch keine Strände auf Vermar. Wir starten mit der Costa Tropical.",
     noResults: "Kein Strand passt zu diesem Filter.", moreAbout: "Mehr über diesen Strand", parking: "Parken",
@@ -940,7 +940,7 @@ function render() {
   const zoneBox = document.getElementById("zoneSponsorBox");
   if (zoneBox) zoneBox.innerHTML = ZONES.filter(z => ZONE_SPONSORS[z.id]).map(z => {
     const sp = ZONE_SPONSORS[z.id];
-    const inner = `${sp.photo || sp.logo ? `<img class="zone-strip-img" src="${esc(sp.photo || sp.logo)}" alt="" loading="lazy">` : ""}<span class="zone-strip-txt"><small>${t.sponsorZone} · ${esc(z.name)}</small><strong>${esc(sp.name)}</strong>${sp.category ? `<span>${esc(sp.category)}</span>` : ""}</span>${sp.url ? `<span class="zone-strip-cta">${t.sponsorSee}</span>` : ""}`;
+    const inner = `${sp.photo || sp.logo ? `<img class="zone-strip-img" src="${esc(sp.photo || sp.logo)}" alt="" loading="lazy">` : ""}<span class="zone-strip-txt"><small>${esc(t.sponsorZone(z.name))}</small><strong>${esc(sp.name)}</strong>${sp.category ? `<span>${esc(sp.category)}</span>` : ""}</span>${sp.url ? `<span class="zone-strip-cta">${t.sponsorSee}</span>` : ""}`;
     return sp.url ? `<a class="zone-strip" href="${esc(sp.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="zone-strip">${inner}</div>`;
   }).join("");
   const visible = filterBeaches(BEACHES, { query, stretch, tags: [...activeTags] });
@@ -977,7 +977,7 @@ function render() {
         ${activeTags.has("nautica") ? athleteCardLine(d, t) : ""}
         <p class="updated">${staleIds.has(b.id) ? `${t.cached} · ` : ""}${t.updated} ${d.time.slice(11, 16)}</p>
         ${sponsorFor(b.id)
-          ? `<p class="sponsor-slot real">${t.sponsoredBy} ${esc(sponsorFor(b.id).name)}</p>`
+          ? `<p class="sponsor-slot real">${t.sponsoredBy} · ${esc(sponsorFor(b.id).name)}</p>`
           : `<p class="sponsor-slot">${t.sponsorCard}</p>`}
       </div></a>`;
   }).join("");
@@ -1231,7 +1231,7 @@ function openDetail(id, keepScroll = false, camIdx = null) {
   const secondaryBlock = secundario ? `
     <aside class="sponsor-secondary${exclusivo ? " exclusivo" : ""}" aria-label="${t.sponsorSecondary}">
       ${sponsorImg(secundario)}
-      <span class="sponsor-secondary-txt"><small>${exclusivo ? t.sponsorPrincipal : (secundario.zoneSlot ? `${t.sponsorZone} · ${esc(zoneForBeach(b.id).name)}` : t.sponsorSecondary)}</small>
+      <span class="sponsor-secondary-txt"><small>${exclusivo ? t.sponsorPrincipal : (secundario.zoneSlot ? esc(t.sponsorZone(zoneForBeach(b.id).name)) : t.sponsorSecondary)}</small>
       <strong>${esc(secundario.name)}</strong>
       ${sponsorSub(secundario) ? `<span>${esc(sponsorSub(secundario))}</span>` : ""}</span>
       ${secundario.url ? `<a href="${esc(secundario.url)}" target="_blank" rel="noopener">${t.sponsorSee}</a>` : ""}
