@@ -1,10 +1,8 @@
 # Acceso al panel admin (gestion.html)
 
 El panel es solo para Nahuel, con login de Google usando la cuenta
-**hola.vermar.live@gmail.com**. Falta un único paso que solo puede hacer
-Nahuel (crear la credencial en Google Cloud, ~2 minutos). Hasta entonces,
-gestion.html muestra la pantalla de acceso y una vista demo con datos
-ficticios; no hay ningún dato real detrás.
+**hola.vermar.live@gmail.com**. Client ID ya configurado en gestion.html (2026-12-14): solo entra
+hola.vermar.live@gmail.com; la vista demo automática desapareció.
 
 ## El paso único (Nahuel)
 
