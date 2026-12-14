@@ -172,6 +172,23 @@ nav button{font-size:11px}
   .detail-grid .card{margin:12px 0}.detail-grid .slots{grid-template-columns:1fr}
 }
 @media(min-width:1280px){.beach-grid{grid-template-columns:repeat(3,1fr)}.zone-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* Huecos / oportunidades / zonas */
+.opp-bar{height:10px;background:var(--bg);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.opp-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#12b76a);border-radius:999px}
+.potential{font-weight:800;color:var(--brand2)}
+.slot-row{display:grid;gap:8px}
+.slot-edit{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.slot-edit .head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.slot-edit input,.slot-edit select{min-height:46px;padding:10px 12px;font-size:15px}
+.slot-form{display:grid;gap:8px;margin-top:10px}
+.status-libre{background:var(--amberbg);color:var(--amber)}
+.status-vendido{background:var(--greenbg);color:var(--green)}
+.status-reservado{background:var(--bluebg);color:#175cd3}
+.status-bloqueado{background:#eef2f0;color:var(--muted)}
+nav .in{grid-template-columns:repeat(7,1fr)}
+nav button{font-size:10.5px;padding:8px 1px 6px}
+@media(min-width:760px){.slot-form{grid-template-columns:1.2fr 1fr 1fr auto;align-items:end}nav button{font-size:14.5px;padding:10px 14px}}
 </style>
 </head>
 <body>
@@ -214,6 +231,7 @@ nav button{font-size:11px}
 <nav aria-label="Secciones"><div class="in">
   <button data-tab="general" class="on"><span class="ic">☀️</span>General</button>
   <button data-tab="zonas"><span class="ic">🗺️</span>Zonas</button>
+  <button data-tab="huecos"><span class="ic">🎯</span>Huecos</button>
   <button data-tab="negocios"><span class="ic">🏖️</span>Negocios</button>
   <button data-tab="leads"><span class="ic">💬</span>Leads<span class="cnt" id="cntLeads" style="display:none"></span></button>
   <button data-tab="incidencias"><span class="ic">🛠️</span>Incidencias<span class="cnt" id="cntInc" style="display:none"></span></button>
@@ -235,7 +253,12 @@ nav button{font-size:11px}
   <h2 class="sec">Necesita tu atención</h2>
   <p class="sec-sub">Solo lo que requiere que hagas algo. Si está vacío, día tranquilo.</p>
   <div id="attnList"></div>
-  <h2 class="sec" style="margin-top:22px">Zonas de un vistazo</h2>
+  <h2 class="sec" style="margin-top:22px">Oportunidades</h2>
+  <p class="sec-sub">Huecos libres y dinero potencial por vender. Toca para gestionar cada hueco.</p>
+  <div class="kpis" id="oppKpis"></div>
+  <div id="oppTop"></div>
+  <h2 class="sec" style="margin-top:22px">Pantallazo por zona</h2>
+  <p class="sec-sub">Venta por zona: pack Principal de todas las playas de la zona con 20&nbsp;% de descuento frente a venderlas sueltas.</p>
   <p class="sec-sub">Toca una zona para ver sus playas, o una playa para abrir su ficha.</p>
   <div class="zone-grid" id="zoneGrid"></div>
   <div class="rule">📲 Regla de negocio: el WhatsApp del visitante <b>siempre cae en Nahuel</b>,
@@ -278,6 +301,37 @@ nav button{font-size:11px}
 <section id="detalle">
   <button class="backlink" onclick="go('zonas')">← Volver a zonas</button>
   <div id="detailBox"></div>
+</section>
+
+<!-- HUECOS / OPORTUNIDADES -->
+<section id="huecos">
+  <h2 class="sec">Huecos y oportunidades</h2>
+  <p class="sec-sub">Gestiona cada hueco directo: negocio, categoría, estado y texto del banner.
+  Demo: se guarda solo en este navegador (localStorage) hasta conectar la base de datos del servidor central.</p>
+  <div class="kpis" id="slotKpis"></div>
+  <div class="filters">
+    <input id="qSlot" type="search" placeholder="Buscar playa, negocio o zona…" aria-label="Buscar hueco">
+    <select id="fSlotStatus" aria-label="Estado del hueco">
+      <option value="">Todos los estados</option><option value="libre">Libre</option>
+      <option value="reservado">Reservado</option><option value="vendido">Vendido</option><option value="bloqueado">Bloqueado</option>
+    </select>
+    <select id="fSlotZone" aria-label="Zona del hueco"><option value="">Todas las zonas</option></select>
+  </div>
+  <div id="slotList"></div>
+  <div class="card">
+    <h3>🔎 Búsquedas sin resultado</h3>
+    <p class="sub">Lo que la gente busca en vermar.live y no encuentra: candidatas a agregar como playa o zona.
+    Hoy se registra solo en el navegador de cada visitante; al conectar la base de datos llegará aquí agregado.
+    Abajo ves lo registrado en <b>este</b> navegador, más ejemplos etiquetados.</p>
+    <div id="searchMissList"></div>
+  </div>
+  <div class="card">
+    <h3>🗄️ Base de datos</h3>
+    <p class="sub">Esquema mínimo listo para el servidor central en <b>servidor/schema.sql</b> y
+    <b>BASE-DE-DATOS.md</b>: zonas, playas, camaras, negocios, huecos, leads, busquedas e incidencias.
+    Hasta desplegarlo, esta demo persiste en localStorage y no contiene datos reales.</p>
+    <div class="actions"><button class="btn small danger-ghost" id="resetDemoBtn">Restablecer datos demo</button></div>
+  </div>
 </section>
 
 <!-- NEGOCIOS -->
@@ -429,6 +483,34 @@ const CAM = {
 };
 const byId = id => beaches.find(b=>b.id===id);
 
+/* Persistencia demo local: ediciones de huecos/cámaras en este navegador.
+   En producción esto será la base de datos del servidor central. */
+const DEMO_KEY="vermar-admin-demo-v1";
+function saveDemo(){try{localStorage.setItem(DEMO_KEY,JSON.stringify({beaches,leads,incidents}));}catch(e){}}
+function loadDemo(){try{const d=JSON.parse(localStorage.getItem(DEMO_KEY)||"null");
+  if(d&&Array.isArray(d.beaches)&&d.beaches.length){beaches=d.beaches;leads=d.leads||leads;incidents=d.incidents||incidents;}}catch(e){}}
+loadDemo();
+
+/* Huecos: principal+secundario por playa; exclusivo ocupa ambos (130 €). */
+function slotStatus(b,key){
+  if(b.sponsors.exclusivo) return key==="exclusivo"?"vendido":"bloqueado";
+  const sp=b.sponsors[key];
+  if(!sp) return "libre";
+  return sp.status||"vendido";
+}
+function allSlots(){
+  const out=[];
+  for(const b of beaches){
+    if(b.sponsors.exclusivo){out.push({b,key:"exclusivo",status:"vendido",price:130});continue;}
+    out.push({b,key:"principal",status:slotStatus(b,"principal"),price:90});
+    out.push({b,key:"secundario",status:slotStatus(b,"secundario"),price:50});
+  }
+  return out;
+}
+function potential(list){return allSlots().filter(x=>x.status==="libre"&&(!list||list.includes(x.b))).reduce((t,x)=>t+x.price,0);}
+function zonePack(z){const bs=beaches.filter(b=>b.zone===z);const full=bs.length*90;return {beaches:bs,full,pack:Math.round(full*0.8)};}
+
+
 /* ---------- Navegación ---------- */
 function go(tab){
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab||(tab==="detalle"&&b.dataset.tab==="zonas")));
@@ -497,13 +579,30 @@ function renderGeneral(){
       <div class="grow">${a.txt}</div>
       <button class="btn small ghost" onclick="${a.act}">${a.btn}</button></div></div>`).join("")
     : `<div class="card">✅ Nada pendiente. Cámaras en vivo y leads derivados.</div>`;
+  const free=allSlots().filter(x=>x.status==="libre");
+  const freeMain=free.filter(x=>x.key==="principal");
+  $("#oppKpis").innerHTML=`
+    <div class="kpi"><div class="n">${potential()} €</div><div class="l">potencial libre / mes</div></div>
+    <div class="kpi"><div class="n">${freeMain.length}</div><div class="l">huecos Principal libres</div></div>
+    <div class="kpi"><div class="n">${free.length}</div><div class="l">huecos libres en total</div></div>
+    <div class="kpi"><div class="n">${money()+potential()} €</div><div class="l">techo si se vende todo / mes</div></div>`;
+  const top=freeMain.slice().sort((a,b2)=>(b2.b.cam==="viva")-(a.b.cam==="viva")).slice(0,3);
+  $("#oppTop").innerHTML=top.length?top.map(x=>`<div class="card attn warn"><div class="row">
+    <div class="grow">🎯 <b>${esc(x.b.name)}</b> (${esc(x.b.zone)})${x.b.cam==="viva"?" emite en vivo":""}: Principal libre, <span class="potential">90 €/mes</span>.</div>
+    <button class="btn small ghost" onclick="openBeach('${x.b.id}')">Gestionar</button></div></div>`).join(""):"";
   $("#zoneGrid").innerHTML = ZONES.map(z=>{
     const bs=beaches.filter(b=>b.zone===z);if(!bs.length)return "";
     const v=bs.filter(b=>b.cam==="viva").length,c=bs.filter(b=>b.cam==="caida").length;
+    const pot=potential(bs), sold=money(bs), total=sold+pot, pct=total?Math.round(sold/total*100):0;
+    const pack=zonePack(z);
     return `<article class="card zone-card">
       <h3>${esc(z)}</h3>
-      <p class="sub">${v} en vivo${c?` · <b style="color:var(--red)">${c} caída${c===1?"":"s"}</b>`:""} · ${money(bs)} €/mes ejemplo</p>
+      <p class="sub">${bs.length} playas · ${v} en vivo${c?` · <b style="color:var(--red)">${c} caída${c===1?"":"s"}</b>`:""}</p>
+      <p class="sub">Vendido <b>${sold} €/mes</b> · Potencial libre <span class="potential">${pot} €/mes</span></p>
+      <div class="opp-bar" aria-label="Ocupación ${pct}%"><i style="width:${pct}%"></i></div>
+      <p class="sub">${pct}% vendido · Pack zona Principal: <b>${pack.pack} €/mes</b> <s>${pack.full} €</s> (−20%)</p>
       <div class="zone-beaches">${bs.map(b=>`<button class="chip" onclick="openBeach('${b.id}')"><span class="dot ${CAM[b.cam].dot}"></span>${esc(b.name)}</button>`).join("")}</div>
+      <div class="actions"><button class="btn small ghost" onclick="filterSlotsByZone('${esc(z)}')">Ver huecos de la zona</button></div>
     </article>`;
   }).join("");
 }
@@ -524,11 +623,11 @@ $("#fCam").addEventListener("change",renderZones);
 $("#fZone").addEventListener("change",renderZones);
 $("#fZone").innerHTML='<option value="">Todas las zonas</option>'+ZONES.map(z=>`<option>${esc(z)}</option>`).join("");
 
-function setCam(id,st){const b=byId(id);if(!b)return;b.cam=st;b.since=st==="viva"?"en vivo (demo)":"marcada caída (demo)";renderAll();renderDetail(id);}
+function setCam(id,st){const b=byId(id);if(!b)return;b.cam=st;saveDemo();b.since=st==="viva"?"en vivo (demo)":"marcada caída (demo)";renderAll();renderDetail(id);}
 function removeCam(id){
   const b=byId(id);if(!b)return;
   if(!confirm("¿Dar de baja la cámara de "+b.name+"? (demo, solo en este navegador)"))return;
-  beaches=beaches.filter(x=>x.id!==id);renderAll();go("zonas");
+  beaches=beaches.filter(x=>x.id!==id);saveDemo();renderAll();go("zonas");
 }
 $("#addCamBtn").addEventListener("click",()=>{
   const name=$("#newBeach").value.trim(), zone=$("#newZone").value, url=$("#newStream").value.trim();
@@ -580,7 +679,8 @@ function renderDetail(id){
           <span class="who2"><b>${esc(s.biz)}</b><br>${esc(s.cat)} · pago ${esc(s.pay||"—")}</span>
           <span class="price">${TIERS[k].price} €/mes</span></div>`).join("")
           :`<p class="sub">Ningún negocio todavía. Hueco Principal de 90 € libre.</p>`}
-        <div class="slots">${slotHtml(b,"principal")}${slotHtml(b,"secundario")}${slotHtml(b,"exclusivo")}</div>
+        <div class="slot-row" style="margin-top:10px">${(b.sponsors.exclusivo?["exclusivo"]:["principal","secundario"]).map(k=>slotEditHtml(b,k)).join("")}</div>
+        <p class="sub">Edita negocio, estado y banner directo aquí. Demo local hasta la base de datos.</p>
       </div>
       <div class="card">
         <h3>Incidencias de esta playa</h3>
@@ -597,6 +697,77 @@ function renderDetail(id){
     </div>
   </div>`;
 }
+
+/* ---------- Huecos ---------- */
+function filterSlotsByZone(z){$("#fSlotZone").value=z;location.hash="huecos";go("huecos");renderSlots();}
+function slotEditHtml(b,key){
+  const sp=b.sponsors[key]||{}, st=slotStatus(b,key), t=TIERS[key];
+  const uid=b.id+"-"+key;
+  if(st==="bloqueado")return `<div class="slot-edit"><div class="head"><b>${t.label} · ${t.price} €/mes</b>
+    <span class="badge status-bloqueado">Bloqueado por exclusivo</span></div></div>`;
+  return `<div class="slot-edit">
+    <div class="head"><b>${t.label} · ${t.price} €/mes</b><span class="badge status-${st}">${st}</span></div>
+    <div class="slot-form">
+      <div><label class="f" for="biz-${uid}">Negocio</label><input id="biz-${uid}" value="${esc(sp.biz||"")}" placeholder="Nombre del negocio"></div>
+      <div><label class="f" for="cat-${uid}">Categoría</label><input id="cat-${uid}" value="${esc(sp.cat||"")}" placeholder="Chiringuito, hotel…"></div>
+      <div><label class="f" for="st-${uid}">Estado</label><select id="st-${uid}">
+        ${["libre","reservado","vendido"].map(x=>`<option value="${x}"${x===st?" selected":""}>${x[0].toUpperCase()+x.slice(1)}</option>`).join("")}
+      </select></div>
+      <button class="btn small" onclick="saveSlot('${b.id}','${key}')">Guardar</button>
+    </div>
+    <label class="f" for="txt-${uid}">Texto del banner</label>
+    <input id="txt-${uid}" value="${esc(sp.text||"")}" placeholder="Ej.: Abierto ahora · a 40 m · Reservar">
+  </div>`;
+}
+function saveSlot(id,key){
+  const b=byId(id);if(!b)return;
+  const uid=id+"-"+key;
+  const biz=$("#biz-"+uid).value.trim(),cat=$("#cat-"+uid).value.trim(),
+        st=$("#st-"+uid).value,text=$("#txt-"+uid).value.trim();
+  if(key==="exclusivo"||st==="libre"&&!biz){ if(st==="libre")delete b.sponsors[key]; }
+  if(st!=="libre"||biz){
+    b.sponsors[key]={biz:biz||"(sin nombre)",cat:cat||"Negocio",status:st,text,pay:b.sponsors[key]?.pay||"—"};
+    if(key==="principal"&&st==="vendido"&&confirm("¿Marcar como EXCLUSIVO 130 €? Bloquea el hueco secundario.")){
+      b.sponsors.exclusivo={...b.sponsors.principal};delete b.sponsors.principal;delete b.sponsors.secundario;
+    }
+  }
+  saveDemo();renderAll();if(document.getElementById("detalle").classList.contains("on"))renderDetail(id);
+}
+function renderSlots(){
+  const free=allSlots().filter(x=>x.status==="libre");
+  $("#slotKpis").innerHTML=`
+    <div class="kpi"><div class="n">${potential()} €</div><div class="l">potencial libre / mes</div></div>
+    <div class="kpi"><div class="n">${free.length}</div><div class="l">huecos libres</div></div>
+    <div class="kpi"><div class="n">${money()} €</div><div class="l">vendido / mes (demo)</div></div>
+    <div class="kpi"><div class="n">${money()+potential()} €</div><div class="l">techo total / mes</div></div>`;
+  const q=$("#qSlot").value.toLowerCase(),fs=$("#fSlotStatus").value,fz=$("#fSlotZone").value;
+  const bs=beaches.filter(b=>(!fz||b.zone===fz)&&(!q||(b.name+" "+b.zone+" "+Object.values(b.sponsors).map(x=>x.biz).join(" ")).toLowerCase().includes(q)));
+  $("#slotList").innerHTML=bs.length?bs.map(b=>{
+    const keys=b.sponsors.exclusivo?["exclusivo"]:["principal","secundario"];
+    if(fs&&!keys.some(k=>slotStatus(b,k)===fs))return "";
+    return `<article class="card">
+      <div class="beach-head"><h3><button class="linklike" onclick="openBeach('${b.id}')">${esc(b.name)}</button></h3>${CAM[b.cam].badge}</div>
+      <p class="sub">${esc(b.zone)} · vendido ${money([b])} €/mes · potencial libre <span class="potential">${potential([b])} €/mes</span></p>
+      <div class="slot-row" style="margin-top:10px">${keys.map(k=>slotEditHtml(b,k)).join("")}</div>
+    </article>`;}).join("")||`<div class="card">Ningún hueco con ese filtro.</div>`
+    :`<div class="card">Ninguna playa con ese filtro.</div>`;
+  renderSearchMisses();
+}
+function renderSearchMisses(){
+  let local=[];try{local=JSON.parse(localStorage.getItem("vermar-search-misses")||"[]");}catch(e){}
+  const demo=[{term:"playa de los muertos",count:14},{term:"torrox",count:9},{term:"playa del carmen",count:5}];
+  const row=(x,tag)=>`<tr><td>“${esc(x.term)}”</td><td>${x.count}</td><td><span class="badge ${tag==="demo"?"warnb":"info"}">${tag}</span></td>
+    <td><button class="btn small ghost" onclick="prefillBeach('${esc(x.term)}')">Agregar playa</button></td></tr>`;
+  $("#searchMissList").innerHTML=`<table><thead><tr><th>Búsqueda</th><th>Veces</th><th>Origen</th><th></th></tr></thead><tbody>
+    ${local.map(x=>row(x,"este navegador")).join("")}${demo.map(x=>row(x,"ejemplo")).join("")}
+    </tbody></table>${local.length?"":'<p class="sub">Aún nada registrado en este navegador: busca en vermar.live algo que no exista y aparecerá aquí.</p>'}`;
+}
+function prefillBeach(term){go("zonas");$("#newBeach").value=term.replace(/\b\w/g,c=>c.toUpperCase());$("#newBeach").focus();}
+$("#qSlot").addEventListener("input",renderSlots);
+$("#fSlotStatus").addEventListener("change",renderSlots);
+$("#fSlotZone").addEventListener("change",renderSlots);
+$("#fSlotZone").innerHTML='<option value="">Todas las zonas</option>'+ZONES.map(z=>`<option>${esc(z)}</option>`).join("");
+$("#resetDemoBtn").addEventListener("click",()=>{localStorage.removeItem(DEMO_KEY);location.reload();});
 
 /* ---------- Negocios ---------- */
 function renderBiz(){
@@ -636,7 +807,7 @@ function renderLeads(){
     ${!l.done?`<div class="actions"><button class="btn small" onclick="derive(${l.id})">Derivar al chiringuito</button></div>`:""}
   </article>`).join("");
 }
-function derive(id){const l=leads.find(x=>x.id===id);if(l)l.done=true;renderAll();}
+function derive(id){const l=leads.find(x=>x.id===id);if(l)l.done=true;saveDemo();renderAll();}
 function renderInc(){
   $("#incList").innerHTML=incidents.map(i=>{const b=byId(i.beachId);return `<article class="card">
     <h3><button class="linklike" onclick="openBeach('${i.beachId}')">${esc(i.beach)}</button>
@@ -646,8 +817,8 @@ function renderInc(){
     ${!i.done?`<div class="actions"><button class="btn small ghost" onclick="resolveInc(${i.id})">Marcar resuelta</button></div>`:""}
   </article>`;}).join("");
 }
-function resolveInc(id){const i=incidents.find(x=>x.id===id);if(i)i.done=true;renderAll();}
-function renderAll(){renderGeneral();renderZones();renderBiz();renderLeads();renderInc();}
+function resolveInc(id){const i=incidents.find(x=>x.id===id);if(i)i.done=true;saveDemo();renderAll();}
+function renderAll(){renderGeneral();renderZones();renderSlots();renderBiz();renderLeads();renderInc();}
 $("#affBody").innerHTML=AFFILIATES.map(a=>`<tr>${a.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
 
 /* ---------- Acceso con Google ---------- */

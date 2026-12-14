@@ -316,6 +316,25 @@ function filterBeaches(beaches, { query = "", stretch = "costa-tropical", tags =
     tags.every(tag => tag === "nautica" ? !!nauticalFor(b.id) : infoFor(b.id).tags.includes(tag)));
 }
 
+// Búsquedas sin resultado: se registran para saber qué playas agregar.
+// Hoy solo en este navegador (localStorage); con servidor central irán a la
+// tabla busquedas. Solo término normalizado y conteo, sin datos personales.
+const SEARCH_MISS_KEY = "vermar-search-misses";
+function recordSearchMiss(storage, term, now = Date.now()) {
+  const q = normTxt(String(term || "").trim());
+  if (!storage || q.length < 3) return null;
+  let list = [];
+  try { list = JSON.parse(storage.getItem(SEARCH_MISS_KEY) || "[]"); } catch { list = []; }
+  if (!Array.isArray(list)) list = [];
+  const found = list.find(x => x && x.term === q);
+  if (found) { found.count = (found.count || 1) + 1; found.last = now; }
+  else list.push({ term: q, count: 1, last: now });
+  list.sort((a, b) => b.count - a.count || b.last - a.last);
+  list = list.slice(0, 100);
+  try { storage.setItem(SEARCH_MISS_KEY, JSON.stringify(list)); } catch {}
+  return list;
+}
+
 const T = {
   es: {
     tagline: "¿Cómo está la playa ahora?",
@@ -798,7 +817,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, sponsorsFor, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
+if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, sponsorsFor, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -857,7 +876,17 @@ function render() {
     <div class="best" title="${t.bestNote}"><strong>⭐ ${t.bestToday}</strong>
     <div class="bestrow">${best.map(id => { const b = BEACHES.find(x => x.id === id), d = data[id];
       return `<a class="bestchip" href="${beachPath(id)}"><span class="dot ${light(d.wave, d.wind)}"></span>${esc(b.name)} · ${fmt(d.wave, 2)} m</a>`; }).join("")}</div></div>` : "";
-  if (!visible.length) { grid.innerHTML = `<p class="loading">${t.noResults}</p>`; return; }
+  if (!visible.length) {
+    grid.innerHTML = `<p class="loading">${t.noResults}</p>`;
+    // Registrar búsqueda sin resultado (con pausa para no contar cada tecla).
+    clearTimeout(window.__vermarMissTimer);
+    const qMiss = query;
+    window.__vermarMissTimer = setTimeout(() => {
+      if (filterBeaches(BEACHES, { query: qMiss, stretch, tags: [] }).length === 0)
+        recordSearchMiss(localStorage, qMiss);
+    }, 900);
+    return;
+  }
   grid.innerHTML = visible.map(b => {
     const d = data[b.id]; if (!d) return "";
     const l = light(d.wave, d.wind);

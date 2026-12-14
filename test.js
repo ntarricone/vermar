@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, sponsorsFor, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
+const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, sponsorsFor, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -569,6 +569,25 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
     assert.ok(neg.includes(txt), "negocio incluye " + txt);
   for (const txt of ["Métricas Nahuel", "Visitas por playa", "Afiliados por zona", "Derivar al chiringuito", "Cola de Nahuel"])
     assert.ok(!neg.includes(txt), "negocio no incluye admin " + txt);
+
+  // Búsquedas sin resultado: registro local normalizado con conteo.
+  const mem = {}; const fakeStorage = { getItem:k=>mem[k]||null, setItem:(k,v)=>{mem[k]=v;} };
+  assert.strictEqual(recordSearchMiss(fakeStorage, "ab"), null, "término corto no se registra");
+  recordSearchMiss(fakeStorage, "Torrox", 1000);
+  const misses = recordSearchMiss(fakeStorage, "  TORROX ", 2000);
+  assert.deepStrictEqual(misses, [{ term:"torrox", count:2, last:2000 }], "miss normalizado y contado");
+  assert.ok(appSrc.includes("recordSearchMiss(localStorage"), "la web registra búsquedas sin resultado");
+
+  // Backoffice: zonas, huecos gestionables, oportunidades, búsquedas y BBDD.
+  for (const txt of ["Pantallazo por zona","Pack zona Principal","Huecos y oportunidades",
+    "potencial libre","Gestionar","Búsquedas sin resultado","vermar-search-misses",
+    "vermar-admin-demo-v1","Restablecer datos demo","slotEditHtml","saveSlot",
+    "servidor/schema.sql","BASE-DE-DATOS.md"])
+    assert.ok(gest.includes(txt), "gestion incluye " + txt);
+  const schema = fs.readFileSync("servidor/schema.sql","utf8");
+  for (const t of ["zonas","playas","camaras","negocios","huecos","leads","busquedas","incidencias"])
+    assert.ok(schema.includes("create table "+t), "schema tabla " + t);
+  assert.ok(fs.existsSync("BASE-DE-DATOS.md"), "BASE-DE-DATOS.md existe");
 
   console.log("vermar tests OK");
 })().catch(e => { console.error(e); process.exit(1); });
