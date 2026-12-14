@@ -341,7 +341,7 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
   <div class="kpis" id="oppKpis"></div>
   <div id="oppTop"></div>
   <h2 class="sec" style="margin-top:22px">Pantallazo por zona</h2>
-  <p class="sec-sub">Venta por zona: pack Principal de todas las playas de la zona con 20&nbsp;% de descuento frente a venderlas sueltas.</p>
+  <p class="sec-sub">Venta por zona: pack Principal lanzamiento: 40&nbsp;€/playa, −20&nbsp;% sobre los 50&nbsp;€ de lanzamiento (normal 72&nbsp;€/playa).</p>
   <p class="sec-sub">Toca una zona para ver sus playas, o una playa para abrir su ficha.</p>
   <div class="zone-grid" id="zoneGrid"></div>
   <div class="rule">📲 Regla de negocio: el WhatsApp del visitante <b>siempre cae en Nahuel</b>,
@@ -355,11 +355,11 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
   y no compiten entre sí:</p>
   <div class="legend">
     <div class="legend-item"><b>🗺️ 1 · Zona</b><span>El tramo entero (ej. La Herradura).
-      Lo compra un hotel: pack zona −20&nbsp;%, se ve en todo el tramo.</span></div>
+      Lo compra un hotel: pack zona 40&nbsp;€/playa lanzamiento, se ve en todo el tramo.</span></div>
     <div class="legend-item"><b>🏖️ 2 · Playa</b><span>Una playa de la zona.
-      Secundario 50&nbsp;€ (otra categoría) o Exclusivo 130&nbsp;€ que bloquea todo.</span></div>
+      Secundario 30&nbsp;€ lanzamiento (normal 50&nbsp;€) o Exclusivo 70&nbsp;€ lanzamiento (normal 130&nbsp;€) que bloquea todo.</span></div>
     <div class="legend-item"><b>📷 3 · Cámara</b><span>Un punto frente a un negocio.
-      Principal 90&nbsp;€: cambia al pasar de cámara con las flechas.</span></div>
+      Principal 50&nbsp;€ lanzamiento (normal 90&nbsp;€): cambia al pasar de cámara.</span></div>
   </div>
   <div class="add-row" aria-label="Dar de alta">
     <button class="btn ghost" onclick="openZone()">＋ Zona</button>
@@ -455,17 +455,17 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
   el patrocinador vive en la franja bajo el vídeo y en su botón de reservas.</p>
   <div class="tiers">
     <div class="tier-card"><span class="badge info">Principal</span>
-      <div class="p">90&nbsp;€<small>/mes temporada</small></div>
+      <div class="p">50&nbsp;€<small>/mes lanzamiento · normal 90&nbsp;€</small></div>
       <p class="sub">Franja protagonista bajo la cámara en móvil y desktop, botón de reservas
       por WhatsApp e informe de clics. Dueño de la primera pantalla.</p></div>
     <div class="tier-card"><span class="badge grey">Secundario</span>
-      <div class="p">50&nbsp;€<small>/mes temporada</small></div>
+      <div class="p">30&nbsp;€<small>/mes lanzamiento · normal 50&nbsp;€</small></div>
       <p class="sub">Franja discreta más abajo y lateral en desktop. Solo otra categoría:
       hotel, escuela, tienda. Nunca otro chiringuito.</p></div>
     <div class="tier-card"><span class="badge warnb">Exclusivo</span>
-      <div class="p">130&nbsp;€<small>/mes temporada</small></div>
+      <div class="p">70&nbsp;€<small>/mes lanzamiento · normal 130&nbsp;€</small></div>
       <p class="sub">Principal + bloquea al secundario. Nadie más en esa playa.
-      Descuento frente a comprar los dos huecos (140&nbsp;€).</p></div>
+      En lanzamiento: principal 50&nbsp;€ + 20&nbsp;€ de exclusividad.</p></div>
   </div>
   <div class="card">
     <h3>📊 Métricas Nahuel <span class="badge bad">solo Nahuel</span></h3>
@@ -520,9 +520,9 @@ nav button{font-size:10.5px;padding:8px 1px 6px}
         <div id="sellCamWrap"><label class="f" for="sellCam">Cámara (fijada)</label><select id="sellCam" disabled></select></div>
       </div>
       <label class="f" for="sellTier">Nivel (fijado)</label><select id="sellTier" disabled>
-        <option value="principal">Principal · 90 €/mes · bajo su cámara</option>
-        <option value="secundario">Secundario · 50 €/mes · otra categoría</option>
-        <option value="exclusivo">Exclusivo · 130 €/mes · nadie más en la playa</option></select>
+        <option value="principal">Principal · 50 €/mes lanzamiento (normal 90 €) · bajo su cámara</option>
+        <option value="secundario">Secundario · 30 €/mes lanzamiento (normal 50 €) · otra categoría</option>
+        <option value="exclusivo">Exclusivo · 70 €/mes lanzamiento (normal 130 €) · nadie más</option></select>
       <p class="sub" id="sellMsg" role="alert"></p>
       <div class="step-actions">
         <button class="btn" id="sellSaveBtn" onclick="saveSell()">Guardar venta</button>
@@ -650,7 +650,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* ---------- Datos de ejemplo (ficticios) ---------- */
-const TIERS = {principal:{label:"Principal",price:90},secundario:{label:"Secundario",price:50},exclusivo:{label:"Exclusivo",price:130}};
+const TIERS = {principal:{label:"Principal",price:50,normal:90},secundario:{label:"Secundario",price:30,normal:50},exclusivo:{label:"Exclusivo",price:70,normal:130}};
 let ZONES = ["Nerja","La Herradura","Almuñécar","Salobreña","Motril","Castell de Ferro · La Rábita"];
 let beaches = [
  {id:"la-herradura",camId:"CAM-LH-01",name:"La Herradura",town:"La Herradura",zone:"La Herradura",cam:"instalacion",since:"llega la cámara el martes",
@@ -746,7 +746,7 @@ function assignmentsFor(bizId){
 const camList=b=>{ensureCameras();return b.cameras;};
 ensureBusinesses();
 
-/* Huecos: principal+secundario por playa; exclusivo ocupa ambos (130 €). */
+/* Huecos lanzamiento: principal 50 + secundario 30; exclusivo 70 (normal 90/50/130). */
 function slotStatus(b,key){
   if(b.sponsors.exclusivo) return key==="exclusivo"?"vendido":"bloqueado";
   const sp=b.sponsors[key];
@@ -756,18 +756,18 @@ function slotStatus(b,key){
 function allSlots(){
   const out=[];
   for(const b of beaches){
-    if(b.sponsors.exclusivo){out.push({b,key:"exclusivo",status:"vendido",price:130});continue;}
-    out.push({b,key:"principal",status:slotStatus(b,"principal"),price:90});
+    if(b.sponsors.exclusivo){out.push({b,key:"exclusivo",status:"vendido",price:TIERS.exclusivo.price});continue;}
+    out.push({b,key:"principal",status:slotStatus(b,"principal"),price:TIERS.principal.price});
     for(const c of camList(b).slice(1))
-      out.push({b,key:"principal",cam:c,status:c.principal?(c.principal.status||"vendido"):"libre",price:90});
-    out.push({b,key:"secundario",status:slotStatus(b,"secundario"),price:50});
+      out.push({b,key:"principal",cam:c,status:c.principal?(c.principal.status||"vendido"):"libre",price:TIERS.principal.price});
+    out.push({b,key:"secundario",status:slotStatus(b,"secundario"),price:TIERS.secundario.price});
   }
   return out;
 }
 function potential(list){return allSlots().filter(x=>x.status==="libre"&&(!list||list.includes(x.b))).reduce((t,x)=>t+x.price,0);}
 /* Hotel zonal de ejemplo: en producción sale de la base de datos. */
 const ZONE_SPONSORS={"Almuñécar":{biz:"Hotel",cat:"Hotel"}};
-function zonePack(z){const bs=beaches.filter(b=>b.zone===z);const n=ZONE_BEACH_COUNT[z]||bs.length;const full=n*90;return {beaches:bs,count:n,full,pack:Math.round(full*0.8)};}
+function zonePack(z){const bs=beaches.filter(b=>b.zone===z);const n=ZONE_BEACH_COUNT[z]||bs.length;const full=n*TIERS.principal.price;return {beaches:bs,count:n,full,pack:Math.round(full*0.8),normalPack:Math.round(n*TIERS.principal.normal*0.8)};}
 
 
 /* ---------- Navegación ---------- */
@@ -781,7 +781,7 @@ function openBeach(id){location.hash="playa/"+id;renderDetail(id);go("detalle");
 
 /* ---------- Piezas compartidas ---------- */
 function money(list){let t=0;for(const b of (list||beaches)){for(const k in b.sponsors)t+=TIERS[k].price;
-  for(const c of camList(b).slice(1))if(c.principal&&(c.principal.status||"vendido")==="vendido")t+=90;}return t;}
+  for(const c of camList(b).slice(1))if(c.principal&&(c.principal.status||"vendido")==="vendido")t+=TIERS.principal.price;}return t;}
 function slotHtml(b,key){
   const s=b.sponsors[key], t=TIERS[key];
   if(b.sponsors.exclusivo && key!=="exclusivo")
@@ -812,15 +812,15 @@ function camRow(b,c,i,total){
   const principal=ex
     ? `<div class="cam-principal"><span class="cp-label">Principal</span>
        <span class="cp-who">Bloqueado por el Exclusivo de playa: <b>${esc(ex.biz)}</b></span>
-       <span class="cp-price">130 €</span></div>`
+       <span class="cp-price">70 € lanzamiento</span></div>`
     : pr
     ? `<div class="cam-principal"><span class="cp-label">Principal</span>
        <span class="cp-who"><b>${esc(pr.biz)}</b> · ${esc(pr.cat)}${pr.status&&pr.status!=="vendido"?` · ${esc(pr.status)}`:""}</span>
-       <span class="cp-price">90 €/mes</span>
+       <span class="cp-price">50 €/mes lanzamiento</span>
        <button class="btn small ghost" onclick="openSell({beachId:'${b.id}',camIndex:${i},tier:'principal'})">Editar</button></div>`
     : `<div class="cam-principal free"><span class="cp-label">Principal</span>
        <span class="cp-who">Hueco libre para vender</span>
-       <span class="cp-price">90 €/mes</span>
+       <span class="cp-price">50 €/mes lanzamiento</span>
        <button class="btn small" onclick="openSell({beachId:'${b.id}',camIndex:${i},tier:'principal'})">Vender</button></div>`;
   return `<div class="cam-row">
     <div class="cam-main">
@@ -839,11 +839,11 @@ function beachBlock(b){
     ? `<div class="extra-row exclusivo"><span class="level-tag playa">Playa</span>
        <span class="ex-label">Exclusivo</span>
        <span class="ex-who"><b>${esc(ex.biz)}</b> · ${esc(ex.cat)} — nadie más en esta playa</span>
-       <span class="ex-price">130 €/mes</span></div>`
+       <span class="ex-price">70 €/mes lanzamiento</span></div>`
     : `<div class="extra-row"><span class="level-tag secundario">Playa</span>
        <span class="ex-label">Secundario</span>
        <span class="ex-who">${sec?`<b>${esc(sec.biz)}</b> · ${esc(sec.cat)}`:"Hueco libre · otra categoría, no cambia al pasar de cámara"}</span>
-       <span class="ex-price">50 €/mes</span>
+       <span class="ex-price">30 €/mes lanzamiento</span>
        <button class="btn small ${sec?"ghost":""}" onclick="openSell({beachId:'${b.id}',tier:'secundario'})">${sec?"Editar":"Vender"}</button></div>`;
   return `<article class="beach-block">
     <div class="beach-row-head">
@@ -879,7 +879,7 @@ function renderGeneral(){
     ...caidas.map(b=>({cls:"",txt:`🔴 <b>${esc(b.name)}</b> (${esc(b.camId)}) está caída — ${esc(b.since)}.`,act:`openBeach('${b.id}')`,btn:"Abrir ficha"})),
     ...pend.map(l=>({cls:"warn",txt:`💬 Lead en <b>${esc(l.beach)}</b> por derivar a ${esc(l.biz)} (${esc(l.when)}).`,act:"go('leads')",btn:"Derivar"})),
     ...beaches.filter(b=>b.cam==="viva"&&!Object.keys(b.sponsors).length)
-      .map(b=>({cls:"warn",txt:`💶 <b>${esc(b.name)}</b> emite en vivo sin patrocinador: hueco Principal de 90 € libre.`,act:`openSell({beachId:'${b.id}',tier:'principal'})`,btn:"Vender"}))
+      .map(b=>({cls:"warn",txt:`💶 <b>${esc(b.name)}</b> emite en vivo sin patrocinador: hueco Principal de 50 € lanzamiento libre.`,act:`openSell({beachId:'${b.id}',tier:'principal'})`,btn:"Vender"}))
   ];
   $("#attnList").innerHTML = items.length ? items.map(a=>`<div class="card attn ${a.cls}"><div class="row">
       <div class="grow">${a.txt}</div>
@@ -894,7 +894,7 @@ function renderGeneral(){
     <div class="kpi"><div class="n">${money()+potential()} €</div><div class="l">techo si se vende todo / mes</div></div>`;
   const top=freeMain.slice().sort((a,b2)=>(b2.b.cam==="viva")-(a.b.cam==="viva")).slice(0,3);
   $("#oppTop").innerHTML=top.length?top.map(x=>`<div class="card attn warn"><div class="row">
-    <div class="grow">🎯 <b>${esc(x.b.name)}</b> (${esc(x.b.zone)})${x.b.cam==="viva"?" emite en vivo":""}: Principal libre, <span class="potential">90 €/mes</span>.</div>
+    <div class="grow">🎯 <b>${esc(x.b.name)}</b> (${esc(x.b.zone)})${x.b.cam==="viva"?" emite en vivo":""}: Principal libre, <span class="potential">50 €/mes lanzamiento</span>.</div>
     <button class="btn small" onclick="openSell({beachId:'${x.b.id}',tier:'principal'})">Vender</button></div></div>`).join(""):"";
   $("#zoneGrid").innerHTML = ZONES.map((z,zi)=>{
     const bs=beaches.filter(b=>b.zone===z);
@@ -909,7 +909,7 @@ function renderGeneral(){
       <p class="sub">${bs.length} playas · ${v} en vivo${c?` · <b style="color:var(--red)">${c} caída${c===1?"":"s"}</b>`:""}</p>
       <p class="sub">Vendido <b>${sold} €/mes</b> · Potencial libre <span class="potential">${pot} €/mes</span></p>
       <div class="opp-bar" aria-label="Ocupación ${pct}%"><i style="width:${pct}%"></i></div>
-      <p class="sub">${pct}% vendido · Pack zona Principal: <b>${pack.pack} €/mes</b> <s>${pack.full} €</s> (−20%)</p>
+      <p class="sub">${pct}% vendido · Pack zona Principal lanzamiento: <b>${pack.pack} €/mes</b> <s>${pack.full} €</s> (−20% sobre 50 €/playa; normal ${pack.normalPack} €)</p>
       <p class="sub">El hotel zonal se ve en todo el tramo, sin tapar al negocio de cada cámara.</p>
       <div class="zone-beaches">${bs.map(b=>`<button class="chip" onclick="openBeach('${b.id}')"><span class="dot ${CAM[b.cam].dot}"></span>${esc(b.name)}</button>`).join("")}</div>
       <div class="actions"><button class="btn small ghost" onclick="filterSlotsByZone('${esc(z)}')">Ver huecos de la zona</button></div>
@@ -943,7 +943,7 @@ function renderZones(){
           <span class="zh-who">${hotel
             ? `<b>${esc(hotel.biz)}</b> · ${esc(hotel.cat)}`
             : "Hueco libre para vender"}
-            <small>Pack zona −20&nbsp;% · se ve en todo el tramo y en playas sin Principal propio</small></span>
+            <small>Pack zona lanzamiento 40&nbsp;€/playa (−20&nbsp;% sobre 50&nbsp;€; normal 72&nbsp;€) · se ve en todo el tramo y en playas sin Principal propio</small></span>
           <span class="zh-price">${pack.count?pack.pack+" €/mes":"—"}</span>
         </div>
       </div>
@@ -1006,7 +1006,7 @@ function renderDetail(id){
           <span class="tier">📷 ${i+1}/${camList(b).length}</span>
           <span class="ss-main"><b>${esc(c.point||b.name)}</b> · ${esc(c.id)}<br>
           Principal: ${b.sponsors.exclusivo?"bloqueado por el Exclusivo":c.principal?esc(c.principal.biz)+" · "+esc(c.principal.cat):"hueco libre"}</span>
-          <span class="price">90 €/mes</span>
+          <span class="price">50 €/mes lanzamiento</span>
           ${b.sponsors.exclusivo?"":`<button class="btn small ${c.principal?"ghost":""}" onclick="openSell({beachId:'${b.id}',camIndex:${i},tier:'principal'})">${c.principal?"Editar":"Vender"}</button>`}
           ${i>0?`<button class="btn small danger-ghost" onclick="removeCamera('${b.id}',${i})">Dar de baja</button>`:""}
         </div>`).join("")}
@@ -1024,7 +1024,7 @@ function renderDetail(id){
         ${biz.length?biz.map(([k,s])=>`<div class="slot filled"><span class="tier">${TIERS[k].label}</span>
           <span class="who2"><b>${esc(s.biz)}</b><br>${esc(s.cat)} · pago ${esc(s.pay||"—")}</span>
           <span class="price">${TIERS[k].price} €/mes</span></div>`).join("")
-          :`<p class="sub">Ningún negocio todavía. Hueco Principal de 90 € libre.</p>`}
+          :`<p class="sub">Ningún negocio todavía. Hueco Principal de 50 € lanzamiento libre.</p>`}
         <div class="slot-row" style="margin-top:10px">${(b.sponsors.exclusivo?["exclusivo"]:["principal","secundario","exclusivo"]).map(k=>slotSummaryHtml(b,k)).join("")}</div>
       </div>
       <div class="card">

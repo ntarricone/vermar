@@ -45,10 +45,10 @@ const beachIdFromHash = hash => {
 };
 
 // Patrocinadores por playa, por slug. Dos huecos que no compiten:
-//   principal  (90 €/mes): franja apaisada bajo la cámara, botón de reservas.
-//   secundario (50 €/mes): otra categoría; franja discreta abajo en móvil y
+//   principal  (lanzamiento 50 €/mes, normal 90 €): franja bajo la cámara.
+//   secundario (lanzamiento 30 €/mes, normal 50 €): otra categoría; franja discreta abajo en móvil y
 //                          lateral en escritorio ≥1280px.
-//   exclusivo  (130 €/mes, en vez de 140): el principal ocupa ambos huecos
+//   exclusivo  (lanzamiento 70 €/mes, normal 130 €): el principal ocupa ambos huecos
 //                          y nadie más entra en esa playa.
 // Sin logo sobre la cámara: el logo va en la franja, grande y clicable.
 // Hueco sin patrocinador real = null; en producción no se inventa ninguno,
@@ -59,11 +59,13 @@ const beachIdFromHash = hash => {
 //     secundario: { name: "Otro negocio", category: "Escuela de SUP", ... },
 //   };
 // Exclusivo: { principal: { ..., exclusivo: true, secondaryText: { es: "..." } } }
-const SPONSOR_TIERS = { principal: 90, secundario: 50, exclusivo: 130 };
+const SPONSOR_TIERS = { principal: 50, secundario: 30, exclusivo: 70 };
+const SPONSOR_TIERS_NORMAL = { principal: 90, secundario: 50, exclusivo: 130 };
 const SPONSORS = Object.fromEntries(BEACHES.map(b => [b.id, { principal: null, secundario: null }]));
 const SPONSOR_WHATSAPP = "34652238918";
 // Zonas de venta: pack Principal de todas las playas de la zona con −20%
-// frente a venderlas sueltas (90 €/playa). Se vende en patrocinio.html.
+// frente a venderlas sueltas en lanzamiento (50 €/playa; pack 40 €/playa,
+// normal 72 €/playa). Se vende en patrocinio.html.
 // Dónde se ve el patrocinador de zona: franja discreta en la home del tramo
 // y, en el detalle de cada playa de la zona sin Principal propio, como
 // bloque secundario «Patrocinador de zona». Nunca tapa a un Principal.
@@ -883,7 +885,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
+if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 

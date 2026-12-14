@@ -3,7 +3,7 @@
 // Uso: node generate-ai.js   (regenera playas.json, llms.txt y el JSON-LD de index.html)
 const fs = require("fs");
 const path = require("path");
-const { BEACHES, BEACH_INFO, infoFor, nauticalFor, SPONSORS, SPONSOR_TIERS, sponsorsFor, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, affiliateWhatsAppUrl, ZONES, ZONE_SPONSORS, zonePackPrice } = require("./app.js");
+const { BEACHES, BEACH_INFO, infoFor, nauticalFor, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, STREAMS, streamFor, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, affiliateWhatsAppUrl, ZONES, ZONE_SPONSORS, zonePackPrice } = require("./app.js");
 
 const SITE = "https://vermar.live";
 const dir = __dirname;
@@ -23,13 +23,18 @@ const beaches = BEACHES.map(b => ({
     disponible: !sponsorsFor(b.id).principal,
     patrocinadorActual: sponsorsFor(b.id).principal ? sponsorsFor(b.id).principal.name : null,
     precioEurMesTemporada: 50,
-    precioNormalEurMesTemporada: SPONSOR_TIERS.principal,
+    precioNormalEurMesTemporada: SPONSOR_TIERS_NORMAL.principal,
     ofertaLanzamiento: true,
     primerMesGratis: true,
     noPagaHastaDirecto: true,
     segundoEspacioEurMesTemporada: SPONSOR_TIERS.secundario,
+    segundoEspacioNormalEurMesTemporada: SPONSOR_TIERS_NORMAL.secundario,
     zonaDescuentoPorPlayaPorcentaje: 20,
     exclusividadTotalExtraEurMesTemporada: SPONSOR_TIERS.exclusivo - SPONSOR_TIERS.principal,
+    exclusividadTotalEurMesTemporada: SPONSOR_TIERS.exclusivo,
+    exclusividadTotalNormalEurMesTemporada: SPONSOR_TIERS_NORMAL.exclusivo,
+    zonaEurPorPlayaMesTemporada: Math.round(SPONSOR_TIERS.principal * 0.8),
+    zonaNormalEurPorPlayaMesTemporada: Math.round(SPONSOR_TIERS_NORMAL.principal * 0.8),
     url: `${SITE}/patrocinio.html`,
     whatsapp: `https://wa.me/${SPONSOR_WHATSAPP}?text=${encodeURIComponent(`Hola, quiero patrocinar la playa ${b.name} en Vermar`)}`,
   },
@@ -79,16 +84,21 @@ const index = {
     url: `${SITE}/patrocinio.html`,
     producto: "Tu negocio bajo la cámara de tu playa",
     precioEurMesTemporada: 50,
-    precioNormalEurMesTemporada: SPONSOR_TIERS.principal,
+    precioNormalEurMesTemporada: SPONSOR_TIERS_NORMAL.principal,
     ofertaLanzamiento: true,
     incluye: "franja con foto o logo bajo la cámara en móvil y escritorio, botón de reservas por WhatsApp, exclusividad de categoría e informe de clics; sin logo sobre la cámara",
     exclusividadTotalExtraEurMesTemporada: SPONSOR_TIERS.exclusivo - SPONSOR_TIERS.principal,
+    exclusividadTotalEurMesTemporada: SPONSOR_TIERS.exclusivo,
+    exclusividadTotalNormalEurMesTemporada: SPONSOR_TIERS_NORMAL.exclusivo,
+    zonaEurPorPlayaMesTemporada: Math.round(SPONSOR_TIERS.principal * 0.8),
+    zonaNormalEurPorPlayaMesTemporada: Math.round(SPONSOR_TIERS_NORMAL.principal * 0.8),
     segundoEspacioEurMesTemporada: SPONSOR_TIERS.secundario,
+    segundoEspacioNormalEurMesTemporada: SPONSOR_TIERS_NORMAL.secundario,
     zonaDescuentoPorPlayaPorcentaje: 20,
     primerMesGratis: true,
     noPagaHastaDirecto: true,
     permanencia: "sin permanencia",
-    nota: "Oferta de lanzamiento 50 €/mes de temporada en vez de 90 €. Upsells: segundo espacio 50 €/mes, exclusividad total +40 €/mes, varias playas o zona -20 % por playa.",
+    nota: "Hoy 0 €: primer mes gratis y nada hasta el directo. Después principal 50 €/mes lanzamiento (normal 90 €). Opcionales: segundo espacio 30 € (normal 50 €), exclusividad total +20 €, total 70 € (normal 130 €), zona 40 € por playa (normal 72 €).",
     whatsapp: `https://wa.me/${SPONSOR_WHATSAPP}`,
   },
   afiliados: {
@@ -174,13 +184,15 @@ ${beaches.some(b => b.camara.enVivo)
   en directo. Incluye franja con foto o logo bajo la cámara en móvil y
   escritorio, botón de reservas por WhatsApp, exclusividad de categoría e
   informe de clics; sin logo sobre la cámara. También puedes sumar:
-  segundo espacio 50 €/mes, exclusividad total +40 €/mes y varias playas
-  o zona con -20 % por playa. En el piloto la cámara se instala gratis a
+  segundo espacio 30 €/mes lanzamiento (normal 50 €), exclusividad
+  total +20 €/mes lanzamiento, total 70 € (normal 130 €), y varias playas
+  o zona 40 € por playa lanzamiento (normal 72 €). En el piloto la cámara se instala gratis a
   cambio de tejado, wifi y electricidad.
 
 - [Afiliados](${SITE}/afiliados.html): representantes locales por zona con
-  30 % recurrente del patrocinio efectivamente cobrado (ejemplo: un
-  Principal de 90 €/mes cobrado genera 27 €/mes de comisión), exclusividad
+  30 % recurrente del patrocinio efectivamente cobrado (ejemplo en
+  lanzamiento: un Principal de 50 €/mes cobrado genera 15 €/mes; al precio
+  normal de 90 € serían 27 €/mes), exclusividad
   de zona condicionada a objetivos con prueba de 60 días, instaladores con
   tarifa fija por instalación verificada y recompensa por recomendación
   entre negocios (1 mes gratis o 50 € cuando el recomendado paga su primer
