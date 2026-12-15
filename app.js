@@ -131,7 +131,7 @@ const STREAMS = Object.fromEntries(BEACHES.map(b => [b.id, ""]));
 // la repetición vieja como si fuera en vivo.
 STREAMS["la-herradura"] = "https://www.youtube.com/embed/live_stream?channel=UCk_oscCflWT1CwcPzZAyt0w&autoplay=1&mute=1&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3";
 // Captura para el listado: última emisión conocida de cada playa con cámara.
-const STREAM_THUMB_IDS = { "la-herradura": "xAeKGt1eN00" };
+const STREAM_THUMB_IDS = { "la-herradura": "ooh4xTy3cfU" };
 const thumbForBeach = id => STREAM_THUMB_IDS[id]
   ? `https://i.ytimg.com/vi/${STREAM_THUMB_IDS[id]}/maxresdefault.jpg` : null;
 
