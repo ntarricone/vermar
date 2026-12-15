@@ -109,12 +109,13 @@ for (const [i, b] of BEACHES.entries()) {
   assert.strictEqual(p.municipio, b.town);
   assert.deepStrictEqual(p.coordenadas, { latitud: b.lat, longitud: b.lon });
   assert.strictEqual(p.url, `https://vermar.live/playa/${b.id}`);
-  assert.strictEqual(p.camara.enVivo, false, "ninguna cámara en vivo inventada");
+  assert.strictEqual(p.camara.enVivo, b.id === "la-herradura",
+    "solo La Herradura en vivo, ninguna inventada");
   assert.strictEqual(p.patrocinio.precioEurMesTemporada, 50);
   assert.strictEqual(p.patrocinio.precioNormalEurMesTemporada, 90);
   assert.strictEqual(p.patrocinio.disponible, true);
 }
-assert.ok(playas.camaras.includes("no hay cámaras en vivo"));
+assert.ok(playas.camaras.includes("Cámaras en vivo en: La Herradura"));
 assert.strictEqual(playas.patrocinio.precioEurMesTemporada, 50);
 assert.strictEqual(playas.patrocinio.precioNormalEurMesTemporada, 90);
 assert.strictEqual(playas.patrocinio.segundoEspacioEurMesTemporada, 30);
@@ -131,7 +132,7 @@ for (const p of playas.playas) {
 }
 const llms = fs.readFileSync("llms.txt", "utf8");
 assert.ok(llms.startsWith("# Vermar"));
-assert.ok(llms.includes("NO hay cámaras en vivo"));
+assert.ok(llms.includes("Cámaras en vivo en: La Herradura"));
 assert.ok(llms.includes("https://vermar.live/playas.json"));
 for (const txt of ["lanzamiento 50 €/mes", "en vez de 90 €", "primer mes", "segundo espacio 30 €/mes lanzamiento (normal 50 €)", "+20 €/mes lanzamiento, total 70 € (normal 130 €)", "40 € por playa lanzamiento (normal 72 €)", "50 €/mes cobrado genera 15 €/mes", "sin logo sobre la cámara"])
   assert.ok(llms.includes(txt), "llms incluye " + txt);
@@ -174,10 +175,15 @@ assert.strictEqual(beachIdFromHash(""), null);
 const sitemap = fs.readFileSync("sitemap.xml", "utf8");
 for (const b of BEACHES) assert.ok(sitemap.includes(`https://vermar.live/playa/${b.id}`), "sitemap " + b.id);
 
-// Directo real por playa: vacío por defecto (sin directo falso), solo embeds de YouTube.
+// Directo real por playa: solo La Herradura en vivo (cámara piloto en casa de Nahuel,
+// 2026-12-15); el resto vacío, sin directo falso. Solo embeds de YouTube.
 assert.deepStrictEqual(Object.keys(STREAMS).sort(), BEACHES.map(b => b.id).sort());
-assert.ok(Object.values(STREAMS).every(v => v === ""), "sin directos hasta enchufar la cámara");
-for (const b of BEACHES) assert.strictEqual(streamFor(b.id), null);
+assert.strictEqual(STREAMS["la-herradura"],
+  "https://www.youtube.com/embed/xAeKGt1eN00?autoplay=1&mute=1&playsinline=1&rel=0");
+assert.ok(Object.entries(STREAMS).every(([id, v]) => id === "la-herradura" || v === ""),
+  "solo La Herradura tiene directo");
+for (const b of BEACHES)
+  assert.strictEqual(streamFor(b.id), b.id === "la-herradura" ? STREAMS[b.id] : null);
 assert.strictEqual(streamFor("la-herradura", { "la-herradura": "https://www.youtube.com/embed/abc123_-X?autoplay=1&mute=1" }),
   "https://www.youtube.com/embed/abc123_-X?autoplay=1&mute=1");
 assert.strictEqual(streamFor("x", { x: "https://www.youtube-nocookie.com/embed/abc123" }),
@@ -187,11 +193,12 @@ for (const bad of ["https://evil.example/embed/abc", "http://www.youtube.com/emb
   assert.strictEqual(streamFor("x", { x: bad }), null, "rechaza " + bad);
 assert.ok(T.es.camLive.includes("En vivo") && T.en.camLive.includes("Live") && T.de.camLive.includes("Live"));
 assert.ok(html.includes("streamFor") && html.includes('class="player"'), "reproductor en el detalle");
-// Varias cámaras por playa: estructura lista, hoy una por playa sin directo.
+// Varias cámaras por playa: estructura lista, hoy una por playa; solo La Herradura en vivo.
 assert.deepStrictEqual(Object.keys(CAMERAS).sort(), BEACHES.map(b => b.id).sort());
 for (const b of BEACHES) {
   assert.strictEqual(camerasFor(b.id).length, 1);
-  assert.strictEqual(streamForCamera(camerasFor(b.id)[0]), null);
+  assert.strictEqual(streamForCamera(camerasFor(b.id)[0]),
+    b.id === "la-herradura" ? STREAMS[b.id] : null);
   assert.strictEqual(principalForCamera(camerasFor(b.id)[0]), null);
 }
 const tres = { "la-herradura": [

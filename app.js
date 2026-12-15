@@ -127,7 +127,7 @@ function affiliateZones(beaches = BEACHES, zones = AFFILIATE_ZONES) {
 // Para activar una playa, descomentar su línea con la URL de embed de YouTube:
 // Solo se aceptan embeds de youtube.com / youtube-nocookie.com (ver streamFor).
 const STREAMS = Object.fromEntries(BEACHES.map(b => [b.id, ""]));
-// STREAMS["la-herradura"] = "https://www.youtube.com/embed/VIDEO_ID?autoplay=1&mute=1&playsinline=1&rel=0";
+STREAMS["la-herradura"] = "https://www.youtube.com/embed/xAeKGt1eN00?autoplay=1&mute=1&playsinline=1&rel=0";
 
 // Devuelve la URL de embed si es un embed de YouTube válido; si no, null.
 function streamFor(id, streams = STREAMS) {

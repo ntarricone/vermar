@@ -7,8 +7,7 @@
 
 ## Hechos clave (no inventar más allá de esto)
 
-- Todavía NO hay cámaras en vivo. Están en instalación, con piloto en
-  La Herradura. Vermar nunca muestra un vídeo de relleno como directo.
+- Cámaras en vivo en: La Herradura. El resto está en instalación. Vermar nunca muestra un vídeo de relleno como directo.
 - Datos reales de Open-Meteo Marine (oleaje, agua) y Open-Meteo Weather
   (viento, aire), actualizados cada hora.
 - Semáforo: verde si oleaje < 0,5 m y viento < 20 km/h; amarillo si
@@ -87,7 +86,7 @@
 - [Maro (Nerja)](https://vermar.live/playa/maro): 36.75369, -3.83432; etiquetas chiringuito; cámara en instalación; patrocinio disponible lanzamiento 50 €/mes (normal 90 €), primer mes gratis; zona de afiliado libre
 - [Cala del Cañuelo (Nerja)](https://vermar.live/playa/canuelo): 36.74484, -3.78994; etiquetas chiringuito, tranquila, nudista; cámara en instalación; patrocinio disponible lanzamiento 50 €/mes (normal 90 €), primer mes gratis; zona de afiliado libre
 - [Cantarriján (Almuñécar)](https://vermar.live/playa/cantarrijan): 36.73722, -3.77583; etiquetas chiringuito, nudista, tranquila; cámara en instalación; patrocinio disponible lanzamiento 50 €/mes (normal 90 €), primer mes gratis; zona de afiliado libre
-- [La Herradura (La Herradura)](https://vermar.live/playa/la-herradura): 36.732, -3.743; etiquetas chiringuito, accesible, familiar, aparcamiento; cámara piloto en instalación; patrocinio disponible lanzamiento 50 €/mes (normal 90 €), primer mes gratis; zona de afiliado libre
+- [La Herradura (La Herradura)](https://vermar.live/playa/la-herradura): 36.732, -3.743; etiquetas chiringuito, accesible, familiar, aparcamiento; cámara en vivo; patrocinio disponible lanzamiento 50 €/mes (normal 90 €), primer mes gratis; zona de afiliado libre
 - [Cotobro (Almuñécar)](https://vermar.live/playa/cotobro): 36.73327, -3.71525; etiquetas accesible, familiar, tranquila; cámara en instalación; patrocinio disponible lanzamiento 50 €/mes (normal 90 €), primer mes gratis; zona de afiliado libre
 - [San Cristóbal (Almuñécar)](https://vermar.live/playa/san-cristobal): 36.728, -3.694; etiquetas chiringuito, accesible, tranquila; cámara en instalación; patrocinio disponible lanzamiento 50 €/mes (normal 90 €), primer mes gratis; zona de afiliado libre
 - [Puerta del Mar (Almuñécar)](https://vermar.live/playa/puerta-del-mar): 36.729, -3.687; etiquetas accesible, familiar, tranquila; cámara en instalación; patrocinio disponible lanzamiento 50 €/mes (normal 90 €), primer mes gratis; zona de afiliado libre

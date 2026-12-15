@@ -8,7 +8,7 @@
     "de"
   ],
   "proyectoDe": "GNPT Solutions",
-  "camaras": "Todavía no hay cámaras en vivo: están en instalación, con piloto en La Herradura. Vermar nunca muestra un directo falso.",
+  "camaras": "Cámaras en vivo en: La Herradura. El resto está en instalación. Vermar nunca muestra un directo falso.",
   "datos": "Oleaje y temperatura del agua de Open-Meteo Marine; viento y temperatura del aire de Open-Meteo Weather. Actualización horaria. El semáforo es orientativo y no sustituye la bandera del socorrista.",
   "semaforo": {
     "verde": "oleaje < 0,5 m y viento < 20 km/h: para bañarse",
@@ -515,8 +515,9 @@
       },
       "url": "https://vermar.live/playa/la-herradura",
       "camara": {
-        "enVivo": false,
-        "estado": "piloto en instalación"
+        "enVivo": true,
+        "estado": "en vivo",
+        "embedUrl": "https://www.youtube.com/embed/xAeKGt1eN00?autoplay=1&mute=1&playsinline=1&rel=0"
       },
       "patrocinio": {
         "disponible": true,
