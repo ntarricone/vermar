@@ -180,7 +180,7 @@ const streamForCamera = cam => validStreamUrl(cam && cam.stream);
 const principalForCamera = cam => (cam && cam.principal) || null;
 const youtubeThumb = stream => {
   const m = String(stream || "").match(/\/embed\/([\w-]+)/);
-  return m ? `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` : null;
+  return m ? `https://i.ytimg.com/vi/${m[1]}/maxresdefault.jpg` : null;
 };
 
 // Info visitante por playa, investigada 2026-12-13 (fuentes en DATOS-PLAYAS.md).
@@ -966,7 +966,7 @@ function render() {
     const d = data[b.id]; if (!d) return "";
     const l = light(d.wave, d.wind);
     return `<a class="card" href="${beachPath(b.id)}" aria-label="${b.name}">
-      <div class="scene"><span class="cam${streamFor(b.id) ? " live" : ""}">${streamFor(b.id) ? t.camLive : `📷 ${b.pilot ? t.camPilot : t.camSoon}`}</span></div>
+      <div class="scene${streamFor(b.id) ? " has-thumb" : ""}">${streamFor(b.id) ? `<img class="scene-thumb" src="${esc(youtubeThumb(streamFor(b.id)))}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="cam${streamFor(b.id) ? " live" : ""}">${streamFor(b.id) ? t.camLive : `📷 ${b.pilot ? t.camPilot : t.camSoon}`}</span></div>
       <div class="body">
         <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town}</p></div>
         <span class="light ${l}"><span class="dot"></span>${t[l]}</span></div>
