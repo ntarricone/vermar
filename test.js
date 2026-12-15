@@ -11,7 +11,9 @@ assert.strictEqual(new Set(BEACHES.map(b=>b.id)).size, BEACHES.length, "ids úni
 for (const b of BEACHES) assert.ok(b.lat>36.6 && b.lat<36.8 && b.lon>-4 && b.lon<-3.1, "coords Costa Tropical "+b.id);
 const html = fs.readFileSync("index.html", "utf8") + fs.readFileSync("app.js", "utf8");
 assert.ok(!html.includes("jfKfPfyJRdk"), "no lo-fi fake live");
-assert.ok(html.includes("sin directo falso"));
+assert.ok(html.includes("La Herradura ya emite en vivo"));
+assert.ok(html.includes("og:image"));
+assert.ok(!html.includes("sin directo falso"));
 assert.ok(html.includes("gnpt-solutions.onrender.com"));
 assert.ok(html.includes("wa.me"));
 const pat = fs.readFileSync("patrocinio.html", "utf8");
@@ -179,7 +181,7 @@ for (const b of BEACHES) assert.ok(sitemap.includes(`https://vermar.live/playa/$
 // 2026-12-15); el resto vacío, sin directo falso. Solo embeds de YouTube.
 assert.deepStrictEqual(Object.keys(STREAMS).sort(), BEACHES.map(b => b.id).sort());
 assert.strictEqual(STREAMS["la-herradura"],
-  "https://www.youtube.com/embed/xAeKGt1eN00?autoplay=1&mute=1&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3");
+  "https://www.youtube.com/embed/live_stream?channel=UCk_oscCflWT1CwcPzZAyt0w&autoplay=1&mute=1&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3");
 assert.ok(Object.entries(STREAMS).every(([id, v]) => id === "la-herradura" || v === ""),
   "solo La Herradura tiene directo");
 for (const b of BEACHES)
@@ -213,7 +215,7 @@ assert.strictEqual(cameraAt("la-herradura", 1, tres).total, 3);
 assert.strictEqual(streamForCamera(tres["la-herradura"][0]), "https://www.youtube.com/embed/aaa111");
 assert.strictEqual(streamForCamera(tres["la-herradura"][2]), null);
 assert.strictEqual(youtubeThumb("https://www.youtube.com/embed/aaa111"), "https://i.ytimg.com/vi/aaa111/maxresdefault.jpg");
-assert.ok(html.includes("scene-thumb") && html.includes("youtubeThumb(streamFor(b.id))"),
+assert.ok(html.includes("scene-thumb") && html.includes("thumbForBeach(b.id)"),
   "captura real de la cámara en el listado");
 assert.ok(html.includes("Playas con cámara en vivo primero"),
   "playas con cámara primero en el listado");

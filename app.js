@@ -127,7 +127,13 @@ function affiliateZones(beaches = BEACHES, zones = AFFILIATE_ZONES) {
 // Para activar una playa, descomentar su línea con la URL de embed de YouTube:
 // Solo se aceptan embeds de youtube.com / youtube-nocookie.com (ver streamFor).
 const STREAMS = Object.fromEntries(BEACHES.map(b => [b.id, ""]));
-STREAMS["la-herradura"] = "https://www.youtube.com/embed/xAeKGt1eN00?autoplay=1&mute=1&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3";
+// Directo actual del canal, no una emisión concreta: si no emite, no muestra
+// la repetición vieja como si fuera en vivo.
+STREAMS["la-herradura"] = "https://www.youtube.com/embed/live_stream?channel=UCk_oscCflWT1CwcPzZAyt0w&autoplay=1&mute=1&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3";
+// Captura para el listado: última emisión conocida de cada playa con cámara.
+const STREAM_THUMB_IDS = { "la-herradura": "xAeKGt1eN00" };
+const thumbForBeach = id => STREAM_THUMB_IDS[id]
+  ? `https://i.ytimg.com/vi/${STREAM_THUMB_IDS[id]}/maxresdefault.jpg` : null;
 
 // Devuelve la URL de embed si es un embed de YouTube válido; si no, null.
 function streamFor(id, streams = STREAMS) {
@@ -406,7 +412,7 @@ function recordSearchMiss(storage, term, now = Date.now()) {
 const T = {
   es: {
     tagline: "¿Cómo está la playa ahora?",
-    pilot: "📷 Cámaras en instalación · sin directo falso.",
+    pilot: "🔴 La Herradura en vivo · resto de cámaras en instalación",
     loading: "Mirando el mar…", camSoon: "Cámara en instalación", camPilot: "Piloto cámara", camLive: "🔴 En vivo", camPrev: "Cámara anterior", camNext: "Cámara siguiente", camOf: (i,n)=>`Cámara ${i} de ${n}`,
     green: "Para bañarse", yellow: "Con cuidado", red: "Mejor no",
     wave: "Oleaje", wind: "Viento", water: "Agua", air: "Aire",
@@ -458,7 +464,7 @@ const T = {
   },
   en: {
     tagline: "How is the beach right now?",
-    pilot: "📷 Cameras being installed · no fake live feed.",
+    pilot: "🔴 La Herradura live now · more cameras being installed",
     loading: "Checking the sea…", camSoon: "Camera coming", camPilot: "Camera pilot", camLive: "🔴 Live", camPrev: "Previous camera", camNext: "Next camera", camOf: (i,n)=>`Camera ${i} of ${n}`,
     green: "Good for a swim", yellow: "Take care", red: "Better not",
     wave: "Waves", wind: "Wind", water: "Water", air: "Air",
@@ -510,7 +516,7 @@ const T = {
   },
   de: {
     tagline: "Wie ist der Strand gerade?",
-    pilot: "📷 Kameras in Installation · kein falscher Livestream.",
+    pilot: "🔴 La Herradura jetzt live · weitere Kameras in Installation",
     loading: "Wir schauen aufs Meer…", camSoon: "Kamera kommt", camPilot: "Kamera-Pilot", camLive: "🔴 Live", camPrev: "Vorherige Kamera", camNext: "Nächste Kamera", camOf: (i,n)=>`Kamera ${i} von ${n}`,
     green: "Gut zum Baden", yellow: "Vorsicht", red: "Lieber nicht",
     wave: "Wellen", wind: "Wind", water: "Wasser", air: "Luft",
@@ -885,7 +891,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
+if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, STREAM_THUMB_IDS, thumbForBeach, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -968,7 +974,7 @@ function render() {
     const d = data[b.id]; if (!d) return "";
     const l = light(d.wave, d.wind);
     return `<a class="card" href="${beachPath(b.id)}" aria-label="${b.name}">
-      <div class="scene${streamFor(b.id) ? " has-thumb" : ""}">${streamFor(b.id) ? `<img class="scene-thumb" src="${esc(youtubeThumb(streamFor(b.id)))}?t=${Math.floor(Date.now() / 300000)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="cam${streamFor(b.id) ? " live" : ""}">${streamFor(b.id) ? t.camLive : `📷 ${b.pilot ? t.camPilot : t.camSoon}`}</span></div>
+      <div class="scene${streamFor(b.id) ? " has-thumb" : ""}">${thumbForBeach(b.id) ? `<img class="scene-thumb" src="${esc(thumbForBeach(b.id))}?t=${Math.floor(Date.now() / 300000)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="cam${streamFor(b.id) ? " live" : ""}">${streamFor(b.id) ? t.camLive : `📷 ${b.pilot ? t.camPilot : t.camSoon}`}</span></div>
       <div class="body">
         <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town}</p></div>
         <span class="light ${l}"><span class="dot"></span>${t[l]}</span></div>

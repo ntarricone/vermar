@@ -10,12 +10,14 @@
 (function(){var m=location.hash.match(/^#playa-(.+)$/);if(m){try{location.replace("/playa/"+encodeURIComponent(decodeURIComponent(m[1]))+location.search);}catch(e){location.replace("/playa/"+m[1]+location.search);}}})();
 </script>
 <title>Vermar — ¿Cómo está la playa ahora? Costa Tropical</title>
-<meta name="description" content="¿Cómo está la playa ahora? Estado del mar de 23 playas de la Costa Tropical, de Nerja a La Rábita: oleaje, viento y temperatura del agua con semáforo orientativo. Cámaras en instalación, sin directo falso.">
+<meta name="description" content="¿Cómo está la playa ahora? Estado del mar de 23 playas de la Costa Tropical, de Nerja a La Rábita: oleaje, viento y temperatura del agua con semáforo orientativo. La Herradura ya emite en vivo; el resto, en instalación.">
 <link rel="canonical" href="https://vermar.live/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vermar — ¿Cómo está la playa ahora? Costa Tropical">
-<meta property="og:description" content="Estado del mar de 23 playas de la Costa Tropical, de Nerja a La Rábita. Oleaje, viento y agua, sin registro y sin directo falso.">
+<meta property="og:description" content="Estado del mar de 23 playas de la Costa Tropical, de Nerja a La Rábita. La Herradura ya emite en vivo. Oleaje, viento y agua de 23 playas, sin registro.">
 <meta property="og:url" content="https://vermar.live/">
+<meta property="og:image" content="https://vermar.live/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/json" href="playas.json" title="Índice JSON de playas de Vermar">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Vermar para asistentes de IA">
 <script type="application/ld+json">
@@ -25,7 +27,7 @@
   "name": "Vermar",
   "url": "https://vermar.live/",
   "inLanguage": ["es", "en", "de"],
-  "description": "Estado del mar de 23 playas de la Costa Tropical, de Nerja a La Rábita: oleaje, viento y temperatura del agua con semáforo orientativo. Cámaras en instalación, todavía sin directo en vivo.",
+  "description": "Estado del mar de 23 playas de la Costa Tropical, de Nerja a La Rábita: oleaje, viento y temperatura del agua con semáforo orientativo. La Herradura ya emite en vivo; el resto está en instalación.",
   "publisher": { "@type": "Organization", "name": "GNPT Solutions", "url": "https://gnpt-solutions.onrender.com" }
 }
 </script>
@@ -474,7 +476,7 @@ if(/^\/playa\/[^/]+\/?$/.test(location.pathname))document.body.classList.add("de
   </nav>
 </header>
 
-<p class="pilot" id="pilot">📷 Cámaras en instalación · sin directo falso.</p>
+<p class="pilot" id="pilot">🔴 La Herradura en vivo · resto de cámaras en instalación</p>
 
 <section class="controls" aria-label="Buscar playas">
   <div id="zoneBar"></div>
