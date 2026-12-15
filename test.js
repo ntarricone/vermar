@@ -215,6 +215,8 @@ assert.strictEqual(streamForCamera(tres["la-herradura"][2]), null);
 assert.strictEqual(youtubeThumb("https://www.youtube.com/embed/aaa111"), "https://i.ytimg.com/vi/aaa111/maxresdefault.jpg");
 assert.ok(html.includes("scene-thumb") && html.includes("youtubeThumb(streamFor(b.id))"),
   "captura real de la cámara en el listado");
+assert.ok(html.includes("Playas con cámara en vivo primero"),
+  "playas con cámara primero en el listado");
 assert.ok(html.includes("cam-thumbs") && html.includes("data-cam-step"), "selector de cámaras en el detalle");
 // Kit de instalación: guía + script de emisión sin secretos.
 const guia = fs.readFileSync("INSTALACION-CAMARA.md", "utf8");

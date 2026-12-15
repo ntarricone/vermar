@@ -945,7 +945,9 @@ function render() {
     const inner = `${sp.photo || sp.logo ? `<img class="zone-strip-img" src="${esc(sp.photo || sp.logo)}" alt="" loading="lazy">` : ""}<span class="zone-strip-txt"><small>${esc(t.sponsorZone(z.name))}</small><strong>${esc(sp.name)}</strong>${sp.category ? `<span>${esc(sp.category)}</span>` : ""}</span>${sp.url ? `<span class="zone-strip-cta">${t.sponsorSee}</span>` : ""}`;
     return sp.url ? `<a class="zone-strip" href="${esc(sp.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="zone-strip">${inner}</div>`;
   }).join("");
-  const visible = filterBeaches(BEACHES, { query, stretch, tags: [...activeTags] });
+  // Playas con cámara en vivo primero; el resto en su orden habitual.
+  const visible = filterBeaches(BEACHES, { query, stretch, tags: [...activeTags] })
+    .slice().sort((a, b) => (streamFor(b.id) ? 1 : 0) - (streamFor(a.id) ? 1 : 0));
   const best = bestToday(visible, data);
   document.getElementById("bestBox").innerHTML = best.length ? `
     <div class="best" title="${t.bestNote}"><strong>⭐ ${t.bestToday}</strong>
@@ -966,7 +968,7 @@ function render() {
     const d = data[b.id]; if (!d) return "";
     const l = light(d.wave, d.wind);
     return `<a class="card" href="${beachPath(b.id)}" aria-label="${b.name}">
-      <div class="scene${streamFor(b.id) ? " has-thumb" : ""}">${streamFor(b.id) ? `<img class="scene-thumb" src="${esc(youtubeThumb(streamFor(b.id)))}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="cam${streamFor(b.id) ? " live" : ""}">${streamFor(b.id) ? t.camLive : `📷 ${b.pilot ? t.camPilot : t.camSoon}`}</span></div>
+      <div class="scene${streamFor(b.id) ? " has-thumb" : ""}">${streamFor(b.id) ? `<img class="scene-thumb" src="${esc(youtubeThumb(streamFor(b.id)))}?t=${Math.floor(Date.now() / 300000)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="cam${streamFor(b.id) ? " live" : ""}">${streamFor(b.id) ? t.camLive : `📷 ${b.pilot ? t.camPilot : t.camSoon}`}</span></div>
       <div class="body">
         <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town}</p></div>
         <span class="light ${l}"><span class="dot"></span>${t[l]}</span></div>
