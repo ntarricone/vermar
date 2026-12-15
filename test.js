@@ -226,7 +226,7 @@ for (const txt of ["C320WS", "rtsp://", ":554/stream1", "stream2", "ffmpeg", "Yo
   "sin audio", "plano general", "DHCP", "emitir.sh"])
   assert.ok(guia.includes(txt), "guía incluye " + txt);
 const emitir = fs.readFileSync("emitir.sh", "utf8");
-for (const txt of ["RTSP_URL", "YOUTUBE_STREAM_KEY", "ffmpeg", "rtmp://a.rtmp.youtube.com/live2"])
+for (const txt of ["RTSP_URL", "YOUTUBE_STREAM_KEY", "ffmpeg", "x.rtmp.youtube.com", ".env.local", "3500k"])
   assert.ok(emitir.includes(txt), "emitir.sh incluye " + txt);
 assert.ok(!/rtsp:\/\/[^\s"']+:[^\s"'@]+@/.test((emitir + guia).replace(/USUARIO:CLAVE/g, "")),
   "sin credenciales RTSP reales en el repo");
