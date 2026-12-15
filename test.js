@@ -179,7 +179,7 @@ for (const b of BEACHES) assert.ok(sitemap.includes(`https://vermar.live/playa/$
 // 2026-12-15); el resto vacío, sin directo falso. Solo embeds de YouTube.
 assert.deepStrictEqual(Object.keys(STREAMS).sort(), BEACHES.map(b => b.id).sort());
 assert.strictEqual(STREAMS["la-herradura"],
-  "https://www.youtube.com/embed/xAeKGt1eN00?autoplay=1&mute=1&playsinline=1&rel=0");
+  "https://www.youtube.com/embed/xAeKGt1eN00?autoplay=1&mute=1&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3");
 assert.ok(Object.entries(STREAMS).every(([id, v]) => id === "la-herradura" || v === ""),
   "solo La Herradura tiene directo");
 for (const b of BEACHES)
