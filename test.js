@@ -230,6 +230,9 @@ for (const txt of ["RTSP_URL", "YOUTUBE_STREAM_KEY", "ffmpeg", "x.rtmp.youtube.c
   assert.ok(emitir.includes(txt), "emitir.sh incluye " + txt);
 assert.ok(!/rtsp:\/\/[^\s"']+:[^\s"'@]+@/.test((emitir + guia).replace(/USUARIO:CLAVE/g, "")),
   "sin credenciales RTSP reales en el repo");
+const vigilar = fs.readFileSync("vigilar.sh", "utf8");
+for (const txt of ["HEARTBEAT_URL", "ALERT_WEBHOOK", "ffprobe", "Cámara caída", "Cámara viva"])
+  assert.ok(vigilar.includes(txt), "vigilar.sh incluye " + txt);
 // Servidor central: scripts listos, systemd por cámara, sin secretos.
 const servidor = ["servidor/README.md", "servidor/instalar-servidor.sh",
   "servidor/anadir-camara.sh", "servidor/vermar-emitir.sh", "servidor/vermar-cam@.service"]
