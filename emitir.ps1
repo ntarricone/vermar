@@ -17,6 +17,9 @@ if (Test-Path .env.local) {
   }
 }
 if (-not $env:RTSP_URL) { throw "Falta RTSP_URL en .env.local" }
+if ($env:RTSP_URL -notmatch '^rtsp://[^/@]+:[^/@]+@[^/]+/') {
+  throw "RTSP_URL no tiene el formato rtsp://USUARIO:CLAVE@IP:554/stream1 (revisa .env.local: una sola linea, entre comillas, sin espacios)"
+}
 if (-not $env:YOUTUBE_STREAM_KEY) { throw "Falta YOUTUBE_STREAM_KEY en .env.local" }
 if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
   throw "Instala ffmpeg primero: winget install Gyan.FFmpeg (y reabre la terminal)"
