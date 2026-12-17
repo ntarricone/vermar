@@ -1,4 +1,5 @@
-// Backend mínimo de push web de Vermar. Sin framework: http + web-push.
+// Backend mínimo de Vermar: push web + caché generalizada de playas
+// (GET /api/beaches, ver beaches-cache.js). Sin framework: http + web-push.
 // Secretos solo por entorno: VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY,
 // VAPID_SUBJECT, METRICS_TOKEN. Sin claves VAPID en el entorno genera unas
 // efímeras al arrancar (piloto): las suscripciones mueren al reiniciar.
@@ -10,6 +11,7 @@ const fs = require("fs");
 const crypto = require("crypto");
 const webpush = require("web-push");
 const { bestWindow, alertText } = require("./evaluator");
+const { createBeachCache } = require("./beaches-cache");
 const BEACHES = require("./beaches.json");
 
 const PORT = process.env.PORT || 8787;
@@ -17,6 +19,10 @@ const DATA_FILE = process.env.DATA_FILE || __dirname + "/data.json";
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "https://vermar.live";
 const METRICS_TOKEN = process.env.METRICS_TOKEN || "";
 const SPORTS = ["windsurf", "kitesurf", "surf", "sup", "buceo"];
+// Caché de playas en memoria: TTL 30 min, single-flight, stale-on-error.
+// En Render Free se pierde al dormir/reiniciar; la primera visita tras el
+// cold start la recalienta (2 llamadas) y el frontend cae a directo si tarda.
+const beachCache = createBeachCache({ beaches: BEACHES });
 
 let vapidPublic = process.env.VAPID_PUBLIC_KEY;
 let vapidPrivate = process.env.VAPID_PRIVATE_KEY;
@@ -139,14 +145,30 @@ const authed = req => METRICS_TOKEN &&
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://x");
   const origin = req.headers.origin || "";
-  if (origin === ALLOWED_ORIGIN || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+  if (origin === ALLOWED_ORIGIN || origin === "https://www.vermar.live" || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization");
   }
   if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
 
-  if (url.pathname === "/health") return json(res, 200, { ok: true, subs: Object.keys(store.subs).length, vapidEfimero: vapidEphemeral });
+  if (url.pathname === "/health") return json(res, 200, { ok: true, subs: Object.keys(store.subs).length, vapidEfimero: vapidEphemeral, beachesCache: beachCache.status() });
+  if (req.method === "GET" && url.pathname === "/api/beaches") {
+    try {
+      const payload = await beachCache.getBeaches();
+      const ageSec = Math.max(0, Math.floor((Date.now() - Date.parse(payload.fetchedAt)) / 1000));
+      const ttlSec = Math.floor(payload.ttlMs / 1000);
+      const maxAge = payload.stale ? 60 : Math.max(0, ttlSec - ageSec);
+      res.setHeader("Cache-Control", `public, max-age=${maxAge}, s-maxage=${maxAge}, stale-while-revalidate=1800, stale-if-error=86400`);
+      res.setHeader("Age", String(ageSec));
+      return json(res, 200, payload);
+    } catch (e) {
+      // Sin dato bueno y Open-Meteo caído: 502 honesto, el frontend cae a
+      // su método directo por playa y a la caché local.
+      res.setHeader("Cache-Control", "no-store");
+      return json(res, 502, { error: "sin datos de playas todavía", detail: e.message });
+    }
+  }
   if (url.pathname === "/api/vapid-public-key") return json(res, 200, { publicKey: vapidPublic });
 
   if (req.method === "POST" && url.pathname === "/api/subscribe") {
@@ -210,4 +232,4 @@ if (require.main === module) {
   setInterval(() => evaluate().catch(e => console.error("evaluate", e.message)), 3600 * 1000);
   setTimeout(() => evaluate().catch(e => console.error("evaluate", e.message)), 60 * 1000);
 }
-module.exports = { server, evaluate, metricsSummary, store };
+module.exports = { server, evaluate, metricsSummary, store, beachCache };

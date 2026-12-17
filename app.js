@@ -958,10 +958,29 @@ function loadCache(storage) {
   } catch { return null; }
 }
 
-function saveCache(storage, beachData) {
+function saveCache(storage, beachData, savedAt = new Date().toISOString()) {
   try {
-    if (storage) storage.setItem(CACHE_KEY, JSON.stringify({ savedAt: new Date().toISOString(), data: beachData }));
+    if (storage) storage.setItem(CACHE_KEY, JSON.stringify({ savedAt, data: beachData }));
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
+}
+
+// Caché backend generalizada: una llamada a nuestra API (vermar-push)
+// en vez de 46 a Open-Meteo por cliente. Timeout corto a propósito: si el
+// backend está frío (Render Free duerme), no se bloquea la web; se cae al
+// método directo por playa y la petición abortada igual recalienta la
+// caché del servidor para el siguiente visitante.
+const validBeachData = d => !!(d && Number.isFinite(d.wave) && Number.isFinite(d.wind)
+  && d.time && d.sky && typeof d.sky === "object");
+async function fetchCachedBeaches(opts = {}) {
+  const payload = await fetchJson(`${PUSH_API}/api/beaches`, {
+    fetchImpl: opts.fetchImpl, sleepImpl: opts.sleepImpl,
+    retries: 0, timeout: opts.timeout ?? 3500,
+  });
+  if (!payload || typeof payload !== "object" || !payload.beaches) throw new Error("respuesta sin playas");
+  const data = {};
+  for (const b of BEACHES) if (validBeachData(payload.beaches[b.id])) data[b.id] = payload.beaches[b.id];
+  if (!Object.keys(data).length) throw new Error("respuesta sin playas válidas");
+  return { data, fetchedAt: payload.fetchedAt || null, stale: !!payload.stale };
 }
 // El modelo se actualiza cada hora: una caché de menos de 30 min con todas
 // las playas pedidas no se vuelve a pedir (46 llamadas menos por visita).
@@ -972,7 +991,7 @@ function cacheFresh(cached, ids, now = Date.now()) {
   return age >= 0 && age < CACHE_TTL_MS && ids.every(id => cached.data[id]);
 }
 
-if (typeof module !== "undefined") module.exports = { light, skyFor, rainLevel, coldLevel, SKY_ICON, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, STREAM_THUMB_IDS, thumbForBeach, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, cacheFresh, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
+if (typeof module !== "undefined") module.exports = { light, skyFor, rainLevel, coldLevel, SKY_ICON, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, STREAM_THUMB_IDS, thumbForBeach, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, fetchCachedBeaches, validBeachData, loadCache, saveCache, cacheFresh, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -1436,12 +1455,12 @@ if (typeof document !== "undefined") {
   showRouteDetail(false);
   // ?alertas=1: volver a ver el popup aunque esté descartado, sin tocar la preferencia.
   if (alertPopupForced(location.search)) maybeShowAlertPopup(null, true);
-  // 2) Refrescar playa a playa: un fallo no tumba al resto ni borra la caché de esa playa.
+  // 2) Refrescar: primero la caché backend generalizada (1 llamada a
+  // nuestra API); si falla o tarda (cold start), directo a Open-Meteo
+  // playa a playa como antes. Un fallo no borra la caché local pintada.
   let fresh = 0;
   const toFetch = routeId ? BEACHES.filter(b => b.id === routeId) : BEACHES;
-  if (cacheFresh(cached, toFetch.map(b => b.id))) {
-    staleIds.clear(); render(); showRouteDetail(true);
-  } else Promise.all(toFetch.map(async b => {
+  const fetchDirect = beaches => Promise.all(beaches.map(async b => {
     try {
       data[b.id] = await fetchBeach(b);
       staleIds.delete(b.id);
@@ -1450,7 +1469,28 @@ if (typeof document !== "undefined") {
       render();
       if (routeId && b.id === routeId) showRouteDetail(true);
     } catch { /* se queda la lectura en caché de esta playa, si la había */ }
-  })).then(() => {
+  }));
+  const refresh = async () => {
+    try {
+      const cachedApi = await fetchCachedBeaches();
+      const missing = toFetch.filter(b => !cachedApi.data[b.id]);
+      for (const b of toFetch) {
+        if (!cachedApi.data[b.id]) continue;
+        data[b.id] = cachedApi.data[b.id];
+        if (cachedApi.stale) staleIds.add(b.id); else { staleIds.delete(b.id); fresh++; }
+      }
+      // Guardar con la hora real del dato: un stale del backend no debe
+      // parecer caché local fresca y frenar el próximo refresco.
+      saveCache(localStorage, data, cachedApi.fetchedAt || new Date().toISOString());
+      render(); showRouteDetail(true);
+      if (missing.length) await fetchDirect(missing);
+    } catch {
+      await fetchDirect(toFetch);
+    }
+  };
+  if (cacheFresh(cached, toFetch.map(b => b.id))) {
+    staleIds.clear(); render(); showRouteDetail(true);
+  } else refresh().then(() => {
     if (fresh > 0) { render(); showRouteDetail(true); }
     else if (!Object.keys(data).length && !routeId)
       document.getElementById("grid").innerHTML = `<p class="loading">${T[lang].error}</p>`;

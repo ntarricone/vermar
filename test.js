@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, skyFor, rainLevel, coldLevel, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, cacheFresh, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
+const { light, skyFor, rainLevel, coldLevel, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, fetchCachedBeaches, validBeachData, loadCache, saveCache, cacheFresh, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -587,6 +587,32 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   assert.strictEqual(cacheFresh({ savedAt: "2026-12-17T09:00:00Z", data: recent.data }, ["la-herradura"], now), false, "vieja se refresca");
   assert.strictEqual(cacheFresh(null, ["la-herradura"], now), false);
   assert.strictEqual(cacheFresh({ savedAt: "basura", data: recent.data }, ["la-herradura"], now), false);
+
+  // Caché backend generalizada: 1 llamada a nuestra API, shape validado,
+  // entradas rotas fuera, stale y fetchedAt se propagan.
+  assert.strictEqual(validBeachData(good), true);
+  assert.strictEqual(validBeachData({ wave: 0.2, wind: 8, time: "x" }), false, "sin sky no vale");
+  let apiUrl = null;
+  const apiOk = async url => { apiUrl = url; return { ok: true, status: 200, json: async () => ({
+    fetchedAt: "2026-12-17T09:00:00.000Z", stale: true,
+    beaches: { "la-herradura": good, velilla: { wave: "x" }, inventada: good } }) }; };
+  const fromApi = await fetchCachedBeaches({ fetchImpl: apiOk, sleepImpl: async () => {} });
+  assert.strictEqual(apiUrl, "https://vermar-push.onrender.com/api/beaches");
+  assert.deepStrictEqual(Object.keys(fromApi.data), ["la-herradura"], "solo playas válidas conocidas");
+  assert.strictEqual(fromApi.stale, true);
+  assert.strictEqual(fromApi.fetchedAt, "2026-12-17T09:00:00.000Z");
+  // Guardar con fetchedAt viejo no finge frescura local.
+  saveCache(store, fromApi.data, fromApi.fetchedAt);
+  assert.strictEqual(loadCache(store).savedAt, "2026-12-17T09:00:00.000Z");
+  assert.strictEqual(cacheFresh(loadCache(store), ["la-herradura"], now), false, "stale backend no frena refresco");
+  await assert.rejects(fetchCachedBeaches({ sleepImpl: async () => {},
+    fetchImpl: async () => ({ ok: false, status: 502, json: async () => ({}) }) }), /502/);
+  await assert.rejects(fetchCachedBeaches({ sleepImpl: async () => {},
+    fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ beaches: {} }) }) }),
+    /sin playas válidas/);
+  // El arranque pide primero la API cacheada y solo cae a directo si falla.
+  assert.ok(appJs.includes("fetchCachedBeaches()") && appJs.includes("fetchDirect(toFetch)"),
+    "frontend: API cacheada primero, directo como fallback");
 
   // Alertas náuticas: popup único con push web real, sin WhatsApp ni ruido inline.
   assert.deepStrictEqual(ALERT_SPORTS, ["windsurf", "kitesurf", "surf", "sup", "buceo"]);
