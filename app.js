@@ -997,6 +997,24 @@ async function seedBackendCache(beachData, opts = {}) {
     return !!r.ok;
   } catch { return false; }
 }
+// ¿La caché backend ya tiene dato fresco? Chequeo barato vía /health para
+// no sembrar (payload grande) ni pedir las 22 playas restantes en un
+// detalle cuando otro visitante ya la calentó. Si /health falla o tarda
+// (cold start de Render), se asume que hace falta sembrar: el servidor
+// igual rechaza la siembra si ya hay dato fresco.
+async function backendCacheFresh(opts = {}) {
+  try {
+    const fetchImpl = opts.fetchImpl || fetch;
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), opts.timeout ?? 3500) : null;
+    try {
+      const r = await fetchImpl(`${PUSH_API}/health`, ctrl ? { signal: ctrl.signal } : undefined);
+      if (!r.ok) return false;
+      const h = await r.json();
+      return !!(h && h.beachesCache && h.beachesCache.fresh);
+    } finally { if (timer) clearTimeout(timer); }
+  } catch { return false; }
+}
 // El modelo se actualiza cada hora: una caché de menos de 30 min con todas
 // las playas pedidas no se vuelve a pedir (46 llamadas menos por visita).
 const CACHE_TTL_MS = 30 * 60 * 1000;
@@ -1006,7 +1024,7 @@ function cacheFresh(cached, ids, now = Date.now()) {
   return age >= 0 && age < CACHE_TTL_MS && ids.every(id => cached.data[id]);
 }
 
-if (typeof module !== "undefined") module.exports = { light, skyFor, rainLevel, coldLevel, SKY_ICON, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, STREAM_THUMB_IDS, thumbForBeach, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, fetchCachedBeaches, seedBackendCache, validBeachData, loadCache, saveCache, cacheFresh, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
+if (typeof module !== "undefined") module.exports = { light, skyFor, rainLevel, coldLevel, SKY_ICON, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, STREAM_THUMB_IDS, thumbForBeach, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, fetchCachedBeaches, seedBackendCache, backendCacheFresh, validBeachData, loadCache, saveCache, cacheFresh, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -1502,17 +1520,28 @@ if (typeof document !== "undefined") {
       // Stale viejo del backend: ya se pintó al instante; refrescar
       // directo en fondo y sembrar para el siguiente visitante.
       const ageMs = cachedApi.fetchedAt ? Date.now() - Date.parse(cachedApi.fetchedAt) : Infinity;
-      if (cachedApi.stale && ageMs > 45 * 60 * 1000 && !routeId) {
-        await fetchDirect(BEACHES);
+      if (cachedApi.stale && ageMs > 45 * 60 * 1000) {
+        // En un detalle solo se pidió 1 playa: el resto va en fondo,
+        // sin bloquear lo que el visitante vino a ver, para poder sembrar.
+        await fetchDirect(BEACHES.filter(b => !validBeachData(data[b.id])));
         seedBackendCache(data);
       }
     } catch {
       await fetchDirect(toFetch);
       if (!routeId) seedBackendCache(data);
+      else if (!(await backendCacheFresh())) {
+        await fetchDirect(BEACHES.filter(b => b.id !== routeId));
+        seedBackendCache(data);
+      }
     }
   };
   if (cacheFresh(cached, toFetch.map(b => b.id))) {
     staleIds.clear(); render(); showRouteDetail(true);
+    // Caché local fresca no refresca, pero si la backend está vacía o
+    // vencida (Render duerme a los 15 min y pierde la memoria), este
+    // visitante puede sembrarla con lo que ya tiene, sin pedir nada más.
+    if (BEACHES.every(b => validBeachData(data[b.id])))
+      backendCacheFresh().then(freshBackend => { if (!freshBackend) seedBackendCache(data); });
   } else refresh().then(() => {
     if (fresh > 0) { render(); showRouteDetail(true); }
     else if (!Object.keys(data).length && !routeId)

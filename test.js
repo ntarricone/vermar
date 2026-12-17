@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, skyFor, rainLevel, coldLevel, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, fetchCachedBeaches, seedBackendCache, validBeachData, loadCache, saveCache, cacheFresh, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
+const { light, skyFor, rainLevel, coldLevel, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, fetchCachedBeaches, seedBackendCache, backendCacheFresh, validBeachData, loadCache, saveCache, cacheFresh, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -626,6 +626,14 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   assert.strictEqual(seedCall, null, "parcial no siembra");
   assert.strictEqual(await seedBackendCache(fullData, {
     fetchImpl: async () => { throw new Error("down"); } }), false, "siembra fallida no rompe");
+  // Chequeo barato de frescura backend: solo true con fresh explícito.
+  assert.strictEqual(await backendCacheFresh({
+    fetchImpl: async () => ({ ok: true, json: async () => ({ beachesCache: { fresh: true } }) }) }), true);
+  assert.strictEqual(await backendCacheFresh({
+    fetchImpl: async () => ({ ok: true, json: async () => ({ beachesCache: { fresh: false } }) }) }), false);
+  assert.strictEqual(await backendCacheFresh({
+    fetchImpl: async () => { throw new Error("cold"); } }), false, "cold start: asumir que falta sembrar");
+  assert.ok(appJs.includes("backendCacheFresh().then"), "caché local fresca también siembra backend vacía");
 
   // Alertas náuticas: popup único con push web real, sin WhatsApp ni ruido inline.
   assert.deepStrictEqual(ALERT_SPORTS, ["windsurf", "kitesurf", "surf", "sup", "buceo"]);
