@@ -375,7 +375,7 @@ const nauticalFor = id => NAUTICAL[id] || null;
 function bestToday(beaches, beachData, limit = 3) {
   const rank = { green: 0, yellow: 1, red: 2 };
   return beaches.filter(b => beachData[b.id])
-    .map(b => ({ b, d: beachData[b.id], l: light(beachData[b.id].wave, beachData[b.id].wind) }))
+    .map(b => ({ b, d: beachData[b.id], l: light(beachData[b.id].wave, beachData[b.id].wind, beachData[b.id].sky) }))
     .sort((x, y) => rank[x.l] - rank[y.l] || x.d.wave - y.d.wave || x.d.wind - y.d.wind)
     .slice(0, limit).map(x => x.b.id);
 }
@@ -427,6 +427,10 @@ const T = {
     source: "Datos: Open-Meteo Marine y Weather, actualizados cada hora. El semáforo es orientativo, no sustituye la bandera del socorrista.",
     sunrise: "Amanecer", sunset: "Atardecer", share: "Compartir por WhatsApp",
     verdict: { green: "Mar tranquilo. Buen momento para bajar.", yellow: "Hay algo de mar o viento. Baño con cuidado.", red: "Mar movido. Hoy mejor paseo y chiringuito." },
+    verdictRain: { yellow: "El mar está tranquilo, pero llueve o va a llover. Baño con cuidado.", red: "Lluvia fuerte o tormenta. Hoy mejor paseo y chiringuito." },
+    sky: { clear: "Despejado", cloudy: "Nublado", fog: "Niebla", drizzle: "Llovizna", rain: "Lluvia", storm: "Tormenta", snow: "Nieve" },
+    rainNext: p => `lluvia ${p}% próximas horas`,
+    verdictCold: { yellow: "El mar está tranquilo, pero hace frío para bañarse.", red: "Hace demasiado frío para bañarse hoy." },
     shareText: (b, s) => `🌊 ${b}: ${s}. Mira cómo está la playa ahora en Vermar`,
     error: "No pudimos mirar el mar ahora. Prueba en unos minutos.",
     cached: "Última lectura guardada",
@@ -479,6 +483,10 @@ const T = {
     source: "Data: Open-Meteo Marine and Weather, updated hourly. The traffic light is guidance only, it does not replace the lifeguard flag.",
     sunrise: "Sunrise", sunset: "Sunset", share: "Share on WhatsApp",
     verdict: { green: "Calm sea. Good time to go down.", yellow: "Some waves or wind. Swim with care.", red: "Rough sea. Today: a walk and the beach bar." },
+    verdictRain: { yellow: "The sea is calm, but it is raining or about to rain. Swim with care.", red: "Heavy rain or storm. Today: a walk and the beach bar." },
+    sky: { clear: "Clear", cloudy: "Cloudy", fog: "Fog", drizzle: "Drizzle", rain: "Rain", storm: "Storm", snow: "Snow" },
+    rainNext: p => `rain ${p}% in the next hours`,
+    verdictCold: { yellow: "The sea is calm, but it is cold for a swim.", red: "It is too cold for a swim today." },
     shareText: (b, s) => `🌊 ${b}: ${s}. See how the beach looks right now on Vermar`,
     error: "We could not check the sea right now. Try again in a few minutes.",
     cached: "Last saved reading",
@@ -531,6 +539,10 @@ const T = {
     source: "Daten: Open-Meteo Marine und Weather, stündlich aktualisiert. Die Ampel ist nur eine Orientierung und ersetzt nicht die Flagge der Rettungsschwimmer.",
     sunrise: "Sonnenaufgang", sunset: "Sonnenuntergang", share: "Per WhatsApp teilen",
     verdict: { green: "Ruhiges Meer. Gute Zeit, um runterzugehen.", yellow: "Etwas Wellengang oder Wind. Vorsichtig baden.", red: "Bewegtes Meer. Heute lieber Spaziergang und Strandbar." },
+    verdictRain: { yellow: "Das Meer ist ruhig, aber es regnet oder wird regnen. Vorsichtig baden.", red: "Starker Regen oder Gewitter. Heute lieber Spaziergang und Strandbar." },
+    sky: { clear: "Klar", cloudy: "Bewölkt", fog: "Nebel", drizzle: "Nieselregen", rain: "Regen", storm: "Gewitter", snow: "Schnee" },
+    rainNext: p => `Regen ${p}% in den nächsten Stunden`,
+    verdictCold: { yellow: "Das Meer ist ruhig, aber es ist kalt zum Baden.", red: "Heute ist es zu kalt zum Baden." },
     shareText: (b, s) => `🌊 ${b}: ${s}. Schau dir an, wie der Strand gerade ist, auf Vermar`,
     error: "Wir konnten das Meer gerade nicht prüfen. Bitte in ein paar Minuten erneut versuchen.",
     cached: "Letzte gespeicherte Messung",
@@ -579,10 +591,58 @@ let data = {};
 const staleIds = new Set(); // playas que se ven desde caché, aún sin refrescar
 const CACHE_KEY = "vermar-cache-v1";
 
-function light(wave, wind) {
-  if (wave < 0.5 && wind < 20) return "green";
-  if (wave < 1.0 && wind < 35) return "yellow";
-  return "red";
+// Cielo Open-Meteo (weather_code WMO) en categorías de bañista.
+function skyFor(code) {
+  if (!Number.isFinite(code)) return null;
+  if (code === 0 || code === 1) return "clear";
+  if (code === 2 || code === 3) return "cloudy";
+  if (code === 45 || code === 48) return "fog";
+  if ([51, 53, 55, 56, 57].includes(code)) return "drizzle";
+  if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return "rain";
+  if ([71, 73, 75, 77, 85, 86].includes(code)) return "snow";
+  if ([95, 96, 99].includes(code)) return "storm";
+  return null;
+}
+const SKY_ICON = { clear: "☀️", cloudy: "☁️", fog: "🌫️", drizzle: "🌦️", rain: "🌧️", storm: "⛈️", snow: "🌨️" };
+// ¿La lluvia es la que degrada? skyInfo: {kind, code, precip (mm), rainProb (%)}
+// o el kind suelto. Sin datos de cielo, el semáforo de mar/viento manda solo.
+function rainLevel(skyInfo) {
+  if (!skyInfo) return 0;
+  const info = typeof skyInfo === "string" ? { kind: skyInfo } : skyInfo;
+  const kind = info.kind || skyFor(info.code);
+  const precip = Number.isFinite(info.precip) ? info.precip : null;
+  const prob = Number.isFinite(info.rainProb) ? info.rainProb : null;
+  if (kind === "storm" || info.code === 65 || info.code === 82 || (precip != null && precip >= 2.5)) return 2;
+  if (kind === "rain" || kind === "drizzle" || kind === "snow" || (precip != null && precip > 0) || (prob != null && prob >= 60)) return 1;
+  return 0;
+}
+// Aire frío también manda: <16 °C máximo amarillo, <12 °C rojo, aunque el
+// mar esté perfecto. Sol despejado y cálido (>=22 °C) solo compensa una
+// probabilidad de lluvia sin lluvia real; nunca tapa mar peligroso,
+// tormenta, lluvia real ni frío.
+function coldLevel(skyInfo) {
+  const air = skyInfo && typeof skyInfo === "object" ? skyInfo.air : null;
+  if (!Number.isFinite(air)) return 0;
+  if (air < 12) return 2;
+  if (air < 16) return 1;
+  return 0;
+}
+function light(wave, wind, skyInfo) {
+  let base = "red";
+  if (wave < 0.5 && wind < 20) base = "green";
+  else if (wave < 1.0 && wind < 35) base = "yellow";
+  const rain = rainLevel(skyInfo);
+  const cold = coldLevel(skyInfo);
+  if (rain === 2 || cold === 2) return "red";
+  if (base === "green" && (rain === 1 || cold === 1)) {
+    const info = skyInfo && typeof skyInfo === "object" ? skyInfo : {};
+    const sunnyWarm = (info.kind || skyFor(info.code)) === "clear"
+      && Number.isFinite(info.air) && info.air >= 22
+      && !(info.precip > 0);
+    if (rain === 1 && cold === 0 && sunnyWarm) return "green";
+    return "yellow";
+  }
+  return base;
 }
 
 // Viento para náutica: nudos y rumbo cardinal (dirección de donde viene).
@@ -690,14 +750,17 @@ function buildForecast(marineDaily, weatherDaily, todayIso, hourly) {
       windy: dayWindow(hourly, date, sunrise, sunset, "windy"),
       wavy: dayWindow(hourly, date, sunrise, sunset, "wavy"),
     };
+    const skyCode = weatherDaily?.weather_code?.[i];
+    const rainProb = weatherDaily?.precipitation_probability_max?.[i];
     out.push({ date, wave, wind,
+      sky: skyFor(skyCode), skyCode, rainProb,
       gust: weatherDaily?.wind_gusts_10m_max?.[i],
       dir: weatherDaily?.wind_direction_10m_dominant?.[i],
       tMax: weatherDaily?.temperature_2m_max?.[i],
       tMin: weatherDaily?.temperature_2m_min?.[i],
       sunrise: sunrise?.slice(11, 16), sunset: sunset?.slice(11, 16),
       windows, best: windows.calm,
-      light: light(wave, wind) });
+      light: light(wave, wind, { code: skyCode, rainProb, air: weatherDaily?.temperature_2m_max?.[i] }) });
   });
   return out;
 }
@@ -837,7 +900,7 @@ async function fetchJson(url, opts = {}) {
 async function fetchBeach(b, opts = {}) {
   const [marine, weather] = await Promise.all([
     fetchJson(`https://marine-api.open-meteo.com/v1/marine?latitude=${b.lat}&longitude=${b.lon}&current=wave_height,wave_direction,wave_period,sea_surface_temperature,swell_wave_height,swell_wave_direction,swell_wave_period&hourly=wave_height&daily=wave_height_max&forecast_days=6&timezone=Europe%2FMadrid`, opts),
-    fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${b.lat}&longitude=${b.lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&forecast_days=6&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant&timezone=Europe%2FMadrid`, opts),
+    fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${b.lat}&longitude=${b.lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code,precipitation,rain&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability,precipitation&forecast_days=6&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,weather_code,precipitation_probability_max&timezone=Europe%2FMadrid`, opts),
   ]);
   const waveByTime = {};
   (marine?.hourly?.time || []).forEach((time, i) => { waveByTime[time] = marine.hourly.wave_height?.[i]; });
@@ -845,8 +908,18 @@ async function fetchBeach(b, opts = {}) {
       time, wind: weather.hourly.wind_speed_10m?.[i],
       gust: weather.hourly.wind_gusts_10m?.[i], dir: weather.hourly.wind_direction_10m?.[i],
       wave: waveByTime[time],
+      rainProb: weather.hourly.precipitation_probability?.[i],
+      precip: weather.hourly.precipitation?.[i],
     })).filter(h => Number.isFinite(h.wind));
+  const nowIso = weather?.current?.time || marine?.current?.time || "";
+  const nextProbs = hourlyAll.filter(h => h.time >= nowIso.slice(0, 13) + ":00")
+    .slice(0, 6).map(h => h.rainProb).filter(Number.isFinite);
+  const skyCode = weather?.current?.weather_code;
+  const precip = weather?.current?.precipitation;
+  const rainProb = nextProbs.length ? Math.max(...nextProbs) : null;
   const d = {
+    sky: { code: skyCode, kind: skyFor(skyCode), precip, rain: weather?.current?.rain, rainProb, air: weather?.current?.temperature_2m },
+    skyCode, precip, rainProb,
     wave: marine?.current?.wave_height,
     period: marine?.current?.wave_period,
     waveDir: marine?.current?.wave_direction,
@@ -891,7 +964,7 @@ function saveCache(storage, beachData) {
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
 
-if (typeof module !== "undefined") module.exports = { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, STREAM_THUMB_IDS, thumbForBeach, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
+if (typeof module !== "undefined") module.exports = { light, skyFor, rainLevel, coldLevel, SKY_ICON, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, STREAM_THUMB_IDS, thumbForBeach, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -958,7 +1031,7 @@ function render() {
   document.getElementById("bestBox").innerHTML = best.length ? `
     <div class="best" title="${t.bestNote}"><strong>⭐ ${t.bestToday}</strong>
     <div class="bestrow">${best.map(id => { const b = BEACHES.find(x => x.id === id), d = data[id];
-      return `<a class="bestchip" href="${beachPath(id)}"><span class="dot ${light(d.wave, d.wind)}"></span>${esc(b.name)} · ${fmt(d.wave, 2)} m</a>`; }).join("")}</div></div>` : "";
+      return `<a class="bestchip" href="${beachPath(id)}"><span class="dot ${light(d.wave, d.wind, d.sky)}"></span>${esc(b.name)} · ${fmt(d.wave, 2)} m</a>`; }).join("")}</div></div>` : "";
   if (!visible.length) {
     grid.innerHTML = `<p class="loading">${t.noResults}</p>`;
     // Registrar búsqueda sin resultado (con pausa para no contar cada tecla).
@@ -972,7 +1045,7 @@ function render() {
   }
   grid.innerHTML = visible.map(b => {
     const d = data[b.id]; if (!d) return "";
-    const l = light(d.wave, d.wind);
+    const l = light(d.wave, d.wind, d.sky);
     return `<a class="card" href="${beachPath(b.id)}" aria-label="${b.name}">
       <div class="scene${streamFor(b.id) ? " has-thumb" : ""}">${thumbForBeach(b.id) ? `<img class="scene-thumb" src="${esc(thumbForBeach(b.id))}?t=${Math.floor(Date.now() / 300000)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="cam${streamFor(b.id) ? " live" : ""}">${streamFor(b.id) ? t.camLive : `📷 ${b.pilot ? t.camPilot : t.camSoon}`}</span></div>
       <div class="body">
@@ -985,7 +1058,7 @@ function render() {
           <div><b>${fmt(d.air)}°</b><span>${t.air}</span></div>
         </div>
         ${activeTags.has("nautica") ? athleteCardLine(d, t) : ""}
-        <p class="updated">${t.updated} ${d.time.slice(11, 16)}</p>
+        <p class="updated">${t.updated} ${d.time.slice(11, 16)}${rainLevel(d.sky) ? ` · <span class="rainicon" title="${esc(t.sky[d.sky.kind] || "")}">${d.sky.kind === "storm" ? "⛈️" : "🌧️"}</span>` : ""}</p>
         ${sponsorFor(b.id) ? `<p class="sponsor-slot real">${t.sponsoredBy} · ${esc(sponsorFor(b.id).name)}</p>` : ""}
       </div></a>`;
   }).join("");
@@ -1113,7 +1186,7 @@ function forecastBlock(d, t) {
       <span class="fday"><span class="fdot ${f.light}"></span>${forecastDayShort(f.date)}</span>
       <span>🌊 ${fmt(f.wave, 2)} m</span>
       <span>💨 ${fmt(f.wind, 0)} km/h${compass(f.dir, lang) ? ` ${compass(f.dir, lang)}` : ""}</span>
-      <span>🌡️ ${fmt(f.tMax, 0)}°${Number.isFinite(f.tMin) ? `/${fmt(f.tMin, 0)}°` : ""}</span>
+      <span>🌡️ ${fmt(f.tMax, 0)}°${Number.isFinite(f.tMin) ? `/${fmt(f.tMin, 0)}°` : ""}${rainLevel({ kind: f.sky, code: f.skyCode, rainProb: f.rainProb }) ? ` ${f.sky === "storm" ? "⛈️" : "🌧️"}` : ""}</span>
     </button>`).join("");
   return `<details class="more forecast"><summary><span>${t.nextDays}</span><span class="fdots" aria-hidden="true">${dots}</span></summary>
     <p class="fhint">${t.forecastTap}</p>
@@ -1215,7 +1288,7 @@ function openDetail(id, keepScroll = false, camIdx = null) {
   if (canonical) canonical.href = location.origin + beachPath(id);
   const ogUrl = document.querySelector('meta[property="og:url"]');
   if (ogUrl) ogUrl.content = location.origin + beachPath(id);
-  const l = light(d.wave, d.wind);
+  const l = light(d.wave, d.wind, d.sky);
   const share = encodeURIComponent(t.shareText(b.name, t[l]) + " " + location.href);
   // Dos huecos: principal bajo la cámara y secundario discreto (abajo en
   // móvil, lateral en escritorio ≥1280px). Sin patrocinador real no se
@@ -1280,7 +1353,8 @@ function openDetail(id, keepScroll = false, camIdx = null) {
     <div class="detail-content">
     <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town} · ${t.updated} ${d.time.slice(11, 16)}</p></div>
     <span class="light ${l}"><span class="dot"></span>${t[l]}</span></div>
-    <p class="verdict">${t.verdict[l]}</p>
+    <p class="verdict">${l !== light(d.wave, d.wind) ? (rainLevel(d.sky) ? t.verdictRain[l] : t.verdictCold[l]) : t.verdict[l]}</p>
+    ${d.sky && d.sky.kind ? `<p class="skyline">${SKY_ICON[d.sky.kind] || ""} ${t.sky[d.sky.kind]} · ${fmt(d.air, 0)}°${Number.isFinite(d.sky.rainProb) ? ` · ${t.rainNext(Math.round(d.sky.rainProb))}` : ""}</p>` : ""}
     <div class="bigmetrics">
       <div><b>${fmt(d.wave, 2)} m</b><span>${t.wave}</span></div>
       <div><b>${fmt(d.wind, 0)} km/h · ${fmt(knots(d.wind), 0)} ${t.knots}</b><span>${t.wind}${compass(d.windDir, lang) ? ` ${compass(d.windDir, lang)}` : ""}${Number.isFinite(d.gust) ? ` · ${t.gusts} ${fmt(knots(d.gust), 0)} ${t.knots}` : ""}</span></div>

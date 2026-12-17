@@ -1,11 +1,33 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
+const { light, skyFor, rainLevel, coldLevel, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
 assert.strictEqual(light(1.4, 10), "red");
 assert.strictEqual(light(0.2, 50), "red");
+// Cielo/lluvia/frío/sol en el semáforo.
+assert.strictEqual(skyFor(0), "clear"); assert.strictEqual(skyFor(3), "cloudy");
+assert.strictEqual(skyFor(45), "fog"); assert.strictEqual(skyFor(53), "drizzle");
+assert.strictEqual(skyFor(61), "rain"); assert.strictEqual(skyFor(95), "storm");
+assert.strictEqual(skyFor(71), "snow"); assert.strictEqual(skyFor(null), null);
+assert.strictEqual(light(0.2, 8, { kind: "rain", code: 61, air: 20 }), "yellow", "lluvia degrada verde");
+assert.strictEqual(light(0.2, 8, { kind: "drizzle", code: 53, air: 20 }), "yellow");
+assert.strictEqual(light(0.2, 8, { kind: "storm", code: 95, air: 20 }), "red", "tormenta rojo");
+assert.strictEqual(light(0.2, 8, { kind: "rain", code: 65, air: 20 }), "red", "lluvia fuerte rojo");
+assert.strictEqual(light(0.2, 8, { kind: "cloudy", precip: 3, air: 20 }), "red", "precipitación fuerte rojo");
+assert.strictEqual(light(0.2, 8, { kind: "cloudy", rainProb: 80, air: 20 }), "yellow", "probabilidad alta máximo amarillo");
+assert.strictEqual(light(0.2, 8, { kind: "cloudy", rainProb: 40, air: 20 }), "green");
+assert.strictEqual(light(0.2, 8, null), "green", "sin cielo, comportamiento actual");
+assert.strictEqual(light(0.2, 8, { kind: "clear", air: 14 }), "yellow", "frío <16 máximo amarillo");
+assert.strictEqual(light(0.2, 8, { kind: "clear", air: 10 }), "red", "frío serio <12 rojo");
+assert.strictEqual(light(0.2, 8, { kind: "clear", air: 18 }), "green");
+assert.strictEqual(light(0.2, 8, { kind: "clear", air: 25, rainProb: 80 }), "green", "sol cálido compensa probabilidad");
+assert.strictEqual(light(0.2, 8, { kind: "clear", air: 25, precip: 0.4 }), "yellow", "sol no tapa lluvia real");
+assert.strictEqual(light(1.4, 8, { kind: "clear", air: 28 }), "red", "sol no tapa mar peligroso");
+assert.strictEqual(light(0.2, 8, { kind: "storm", air: 28 }), "red", "sol/calor no tapa tormenta");
+assert.strictEqual(coldLevel({ air: 15.9 }), 1); assert.strictEqual(coldLevel({}), 0);
+assert.strictEqual(rainLevel({ rainProb: 60 }), 1); assert.strictEqual(rainLevel(null), 0);
 assert.strictEqual(BEACHES.length, 23);
 assert.strictEqual(new Set(BEACHES.map(b=>b.id)).size, BEACHES.length, "ids únicos");
 for (const b of BEACHES) assert.ok(b.lat>36.6 && b.lat<36.8 && b.lon>-4 && b.lon<-3.1, "coords Costa Tropical "+b.id);
@@ -411,6 +433,15 @@ assert.strictEqual(fc.length, 5, "cinco próximos días, sin hoy");
 assert.strictEqual(fc[0].date, "2026-12-14");
 assert.strictEqual(fc[0].light, "green"); assert.strictEqual(fc[4].light, "red");
 assert.deepStrictEqual(buildForecast(null, null, "2026-12-13"), []);
+const fcRain = buildForecast(
+  { time: ["2026-12-13","2026-12-14","2026-12-15","2026-12-16"], wave_height_max: [0.2,0.2,0.2,0.2] },
+  { time: ["2026-12-13","2026-12-14","2026-12-15","2026-12-16"], wind_speed_10m_max: [8,8,8,8],
+    temperature_2m_max: [20,20,20,11], temperature_2m_min: [12,12,12,5],
+    weather_code: [0,61,95,0], precipitation_probability_max: [0,80,90,0] },
+  "2026-12-13T10:00");
+assert.strictEqual(fcRain[0].light, "yellow", "forecast lluvia degrada");
+assert.strictEqual(fcRain[1].light, "red", "forecast tormenta rojo");
+assert.strictEqual(fcRain[2].light, "red", "forecast frío serio rojo");
 for (const [l, txt] of [["es","Próximos días"],["en","Next days"],["de","Nächste Tage"]])
   assert.strictEqual(T[l].nextDays, txt);
 for (const txt of ["wave_height_max", "wind_speed_10m_max", "temperature_2m_max", "forecast_days=6", "forecastBlock", "Próximos días"])
