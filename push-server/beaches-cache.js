@@ -251,6 +251,15 @@ function sanitizeSeedBeach(d, nowMs) {
       rainProb: optNumIn(h.rainProb, 0, 100) ? h.rainProb : null,
       precip: optNumIn(h.precip, 0, 100) ? h.precip : null });
   }
+  const sanitizeWindow = w => {
+    if (!w || typeof w !== "object") return null;
+    if (!hhmm(w.start) || !hhmm(w.end) || !numIn(w.wind, 0, 200)) return null;
+    return { date: typeof w.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(w.date) ? w.date : null,
+      start: w.start, end: w.end, wind: w.wind,
+      wave: optNumIn(w.wave, 0, 15) ? w.wave : null,
+      dir: optNumIn(w.dir, 0, 360) ? w.dir : null,
+      gust: optNumIn(w.gust, 0, 250) ? w.gust : null };
+  };
   const forecast = [];
   for (const f of d.forecast) {
     if (!f || typeof f.date !== "string" || !numIn(f.wave, 0, 15) || !numIn(f.wind, 0, 200)) return null;
@@ -263,8 +272,9 @@ function sanitizeSeedBeach(d, nowMs) {
       tMin: optNumIn(f.tMin, -20, 50) ? f.tMin : null,
       sunrise: hhmm(f.sunrise) ? f.sunrise : null,
       sunset: hhmm(f.sunset) ? f.sunset : null,
-      windows: f.windows && typeof f.windows === "object" ? f.windows : {},
-      best: f.best && typeof f.best === "object" ? f.best : null,
+      windows: { calm: sanitizeWindow(f.windows?.calm),
+        windy: sanitizeWindow(f.windows?.windy), wavy: sanitizeWindow(f.windows?.wavy) },
+      best: sanitizeWindow(f.best),
       light: ["green", "yellow", "red"].includes(f.light) ? f.light : light(f.wave, f.wind, { code: f.skyCode, rainProb: f.rainProb, air: f.tMax }) });
   }
   return {

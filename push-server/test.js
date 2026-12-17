@@ -6,7 +6,7 @@ const path = require("path");
 process.env.DATA_FILE = path.join(os.tmpdir(), `vermar-push-test-${process.pid}.json`);
 process.env.METRICS_TOKEN = "test-token";
 const { bestWindow, hourOk, alertText } = require("./evaluator");
-const { createBeachCache, openMeteoUrls, normalizeBeach } = require("./beaches-cache");
+const { createBeachCache, openMeteoUrls, normalizeBeach, sanitizeSeedBeach } = require("./beaches-cache");
 const BEACHES = require("./beaches.json");
 
 // Open-Meteo simulado: lista por ubicación, como con coordenadas múltiples.
@@ -142,6 +142,12 @@ assert.ok(alertText("windsurf", "La Herradura", win, "es").body.includes("según
   assert.strictEqual(seeded.source, "cliente");
   assert.strictEqual(upstreamCalls, callsBeforeSeedRead, "leer sembrado no llama a Open-Meteo");
   assert.strictEqual(coldCache.seed(seedData, clock).accepted, false, "con dato fresco no se siembra");
+  const xss = JSON.parse(JSON.stringify(normalized));
+  xss.forecast[0].windows = { calm: { start: "<img src=x onerror=alert(1)>", end: "12:00", wind: 5 } };
+  xss.extra = "<script>alert(1)</script>";
+  const cleaned = sanitizeSeedBeach(xss, clock);
+  assert.strictEqual(cleaned.forecast[0].windows.calm, null, "ventana con HTML fuera");
+  assert.strictEqual(cleaned.extra, undefined, "campos desconocidos fuera");
 
   await new Promise(r => server.listen(0, r));
   const base = `http://127.0.0.1:${server.address().port}`;
