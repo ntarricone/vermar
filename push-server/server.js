@@ -134,10 +134,12 @@ const json = (res, code, obj) => {
   res.writeHead(code, { "Content-Type": "application/json" });
   res.end(JSON.stringify(obj));
 };
-const readBody = req => new Promise(resolve => {
-  let raw = ""; req.on("data", c => { raw += c; if (raw.length > 65536) req.destroy(); });
+const readBody = (req, maxBytes = 65536) => new Promise(resolve => {
+  let raw = ""; req.on("data", c => { raw += c; if (raw.length > maxBytes) req.destroy(); });
   req.on("end", () => { try { resolve(JSON.parse(raw || "{}")); } catch { resolve(null); } });
 });
+// Freno de siembras por IP: una cada 5 min alcanza de sobra (TTL 30 min).
+const seedAttempts = new Map();
 const authed = req => METRICS_TOKEN &&
   (req.headers.authorization === `Bearer ${METRICS_TOKEN}` ||
    new URL(req.url, "http://x").searchParams.get("token") === METRICS_TOKEN);
@@ -168,6 +170,21 @@ const server = http.createServer(async (req, res) => {
       res.setHeader("Cache-Control", "no-store");
       return json(res, 502, { error: "sin datos de playas todavía", detail: e.message });
     }
+  }
+  if (req.method === "POST" && url.pathname === "/api/beaches/seed") {
+    // Solo desde la web (Origin permitido/localhost) y con freno por IP.
+    // La validación fuerte de contenido vive en beaches-cache.seed().
+    const allowed = origin === ALLOWED_ORIGIN || origin === "https://www.vermar.live"
+      || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+    if (!allowed) return json(res, 403, { error: "origen no permitido" });
+    const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
+    const last = seedAttempts.get(ip) || 0;
+    if (Date.now() - last < 5 * 60 * 1000) return json(res, 429, { error: "siembra demasiado frecuente" });
+    seedAttempts.set(ip, Date.now());
+    const b = await readBody(req, 1024 * 1024);
+    if (!b?.beaches) return json(res, 400, { error: "sin playas" });
+    const result = beachCache.seed(b.beaches, Date.parse(b.fetchedAt));
+    return json(res, result.accepted ? 201 : 200, result);
   }
   if (url.pathname === "/api/vapid-public-key") return json(res, 200, { publicKey: vapidPublic });
 

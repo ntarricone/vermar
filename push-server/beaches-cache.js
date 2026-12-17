@@ -18,6 +18,15 @@
 //   una API que ya cortó.
 // - Sin ningún dato bueno todavía, el error se propaga y el frontend cae a
 //   su método directo por playa + caché local, como antes de esta caché.
+// - Siembra de cliente: la cuota gratuita de Open-Meteo es por IP y la IP
+//   saliente de Render es compartida con otros tenants (verificado
+//   2026-12-17: 429 diario también desde producción). Por eso, cuando un
+//   cliente tuvo que caer a directo, puede sembrar el resultado completo
+//   y validado en esta caché; los siguientes clientes leen de aquí. Solo
+//   se acepta si no hay dato fresco, con rangos/tiempos plausibles y
+//   campos saneados. Es dato meteorológico público de bajo riesgo; aun
+//   así, un cliente malicioso podría sembrar valores plausibles pero
+//   falsos durante un TTL si gana la carrera tras un cold start.
 //
 // El shape por playa es el mismo que consume app.js (fetchBeach), incluido
 // sky/clima y forecast con ventanas. La normalización vive duplicada aquí
@@ -210,6 +219,67 @@ async function fetchAllBeaches(beaches, fetchImpl, timeoutMs = DEFAULT_TIMEOUT_M
   return data;
 }
 
+const numIn = (v, min, max) => Number.isFinite(v) && v >= min && v <= max;
+const optNumIn = (v, min, max) => v == null || numIn(v, min, max);
+const hhmm = v => typeof v === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+
+// Valida y sanea una siembra de cliente: solo campos conocidos, rangos
+// plausibles, cielo coherente con su código y hora reciente.
+function sanitizeSeedBeach(d, nowMs) {
+  if (!d || typeof d !== "object") return null;
+  const timeMs = Date.parse(d.time);
+  if (!numIn(d.wave, 0, 15) || !numIn(d.wind, 0, 200) || !Number.isFinite(timeMs)
+      || Math.abs(nowMs - timeMs) > 3 * 3600 * 1000) return null;
+  if (!optNumIn(d.air, -20, 50) || !optNumIn(d.water, 0, 40) || !optNumIn(d.gust, 0, 250)
+      || !optNumIn(d.precip, 0, 100) || !optNumIn(d.rainProb, 0, 100)
+      || !optNumIn(d.period, 0, 30) || !optNumIn(d.swell, 0, 15)) return null;
+  const sky = d.sky;
+  if (!sky || typeof sky !== "object" || sky.kind !== skyFor(sky.code)) return null;
+  if (!optNumIn(sky.precip, 0, 100) || !optNumIn(sky.rain, 0, 100)
+      || !optNumIn(sky.rainProb, 0, 100) || !optNumIn(sky.air, -20, 50)) return null;
+  if (d.sunrise != null && !hhmm(d.sunrise)) return null;
+  if (d.sunset != null && !hhmm(d.sunset)) return null;
+  if (!Array.isArray(d.hourlyWind) || d.hourlyWind.length > 48) return null;
+  if (!Array.isArray(d.forecast) || d.forecast.length > 5) return null;
+  const hourlyWind = [];
+  for (const h of d.hourlyWind) {
+    if (!h || typeof h.time !== "string" || !numIn(h.wind, 0, 200)) return null;
+    hourlyWind.push({ time: h.time, wind: h.wind,
+      gust: optNumIn(h.gust, 0, 250) ? h.gust : null,
+      dir: optNumIn(h.dir, 0, 360) ? h.dir : null,
+      wave: optNumIn(h.wave, 0, 15) ? h.wave : null,
+      rainProb: optNumIn(h.rainProb, 0, 100) ? h.rainProb : null,
+      precip: optNumIn(h.precip, 0, 100) ? h.precip : null });
+  }
+  const forecast = [];
+  for (const f of d.forecast) {
+    if (!f || typeof f.date !== "string" || !numIn(f.wave, 0, 15) || !numIn(f.wind, 0, 200)) return null;
+    if (f.sky !== skyFor(f.skyCode)) return null;
+    forecast.push({ date: f.date, wave: f.wave, wind: f.wind, sky: f.sky, skyCode: f.skyCode,
+      rainProb: optNumIn(f.rainProb, 0, 100) ? f.rainProb : null,
+      gust: optNumIn(f.gust, 0, 250) ? f.gust : null,
+      dir: optNumIn(f.dir, 0, 360) ? f.dir : null,
+      tMax: optNumIn(f.tMax, -20, 50) ? f.tMax : null,
+      tMin: optNumIn(f.tMin, -20, 50) ? f.tMin : null,
+      sunrise: hhmm(f.sunrise) ? f.sunrise : null,
+      sunset: hhmm(f.sunset) ? f.sunset : null,
+      windows: f.windows && typeof f.windows === "object" ? f.windows : {},
+      best: f.best && typeof f.best === "object" ? f.best : null,
+      light: ["green", "yellow", "red"].includes(f.light) ? f.light : light(f.wave, f.wind, { code: f.skyCode, rainProb: f.rainProb, air: f.tMax }) });
+  }
+  return {
+    sky: { code: sky.code, kind: sky.kind, precip: sky.precip ?? null,
+      rain: sky.rain ?? null, rainProb: sky.rainProb ?? null, air: sky.air ?? null },
+    skyCode: d.skyCode ?? sky.code, precip: d.precip ?? null, rainProb: d.rainProb ?? null,
+    wave: d.wave, period: d.period ?? null, waveDir: optNumIn(d.waveDir, 0, 360) ? d.waveDir : null,
+    swell: d.swell ?? null, swellPeriod: optNumIn(d.swellPeriod, 0, 30) ? d.swellPeriod : null,
+    swellDir: optNumIn(d.swellDir, 0, 360) ? d.swellDir : null,
+    water: d.water ?? null, air: d.air ?? null, wind: d.wind, gust: d.gust ?? null,
+    windDir: optNumIn(d.windDir, 0, 360) ? d.windDir : null, time: d.time,
+    sunrise: d.sunrise ?? null, sunset: d.sunset ?? null, hourlyWind, forecast,
+  };
+}
+
 function createBeachCache({
   beaches,
   fetchImpl = fetch,
@@ -233,7 +303,7 @@ function createBeachCache({
     upstreamCalls += 2;
     inflight = fetchAllBeaches(beaches, fetchImpl, timeoutMs)
       .then(data => {
-        entry = { fetchedAtMs: now(), data };
+        entry = { fetchedAtMs: now(), data, source: "open-meteo" };
         lastError = null; lastErrorAtMs = null;
         logger.log(`[vermar-cache] recarga OK: ${Object.keys(data).length} playas, 2 llamadas a Open-Meteo`);
         return entry;
@@ -257,6 +327,9 @@ function createBeachCache({
       if (retryDue) refresh().catch(() => { /* stale-on-error ya logueado */ });
       return payload(true);
     }
+    // En frío tras un fallo reciente no se martilla la API: error rápido
+    // y el frontend cae a directo (y siembra el resultado).
+    if (lastError && lastErrorAtMs != null && now() - lastErrorAtMs < retryMs) throw lastError;
     await refresh(); // primera carga: si falla, el frontend cae a directo
     return payload(false);
   }
@@ -266,8 +339,29 @@ function createBeachCache({
       fetchedAt: new Date(entry.fetchedAtMs).toISOString(),
       stale,
       ttlMs,
+      source: entry.source || "open-meteo",
       beaches: entry.data,
     };
+  }
+
+  // Siembra de un cliente que cayó a directo. Solo completa y sin dato
+  // fresco; devuelve {accepted, reason?}.
+  function seed(data, fetchedAtMs) {
+    if (isFresh()) return { accepted: false, reason: "ya hay dato fresco" };
+    if (!data || typeof data !== "object") return { accepted: false, reason: "sin datos" };
+    const when = Number.isFinite(fetchedAtMs) ? fetchedAtMs : now();
+    if (when < now() - 2 * 3600 * 1000 || when > now() + 5 * 60 * 1000)
+      return { accepted: false, reason: "hora de siembra fuera de rango" };
+    const clean = {};
+    for (const b of beaches) {
+      const d = sanitizeSeedBeach(data[b.id], now());
+      if (!d) return { accepted: false, reason: `playa inválida: ${b.id}` };
+      clean[b.id] = d;
+    }
+    entry = { fetchedAtMs: when, data: clean, source: "cliente" };
+    lastError = null; lastErrorAtMs = null;
+    logger.log(`[vermar-cache] siembra de cliente aceptada: ${beaches.length} playas`);
+    return { accepted: true };
   }
 
   function status() {
@@ -279,6 +373,7 @@ function createBeachCache({
       refreshing: !!inflight,
       lastError: lastError ? lastError.message : null,
       upstreamCalls,
+      source: entry ? entry.source || "open-meteo" : null,
       ttlMs,
     };
   }
@@ -286,11 +381,11 @@ function createBeachCache({
   // Para tests/validación: espera a que termine una recarga en fondo.
   const settled = () => inflight ? inflight.catch(() => {}) : Promise.resolve();
 
-  return { getBeaches, refresh, status, settled };
+  return { getBeaches, refresh, seed, status, settled };
 }
 
 module.exports = {
-  createBeachCache, fetchAllBeaches, normalizeBeach, openMeteoUrls,
+  createBeachCache, fetchAllBeaches, normalizeBeach, sanitizeSeedBeach, openMeteoUrls,
   skyFor, rainLevel, coldLevel, light, buildForecast,
   DEFAULT_TTL_MS, DEFAULT_RETRY_MS,
 };

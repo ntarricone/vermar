@@ -121,8 +121,27 @@ assert.ok(alertText("windsurf", "La Herradura", win, "es").body.includes("según
   // Sin dato bueno y API caída: error propagado (frontend cae a directo).
   const coldCache = createBeachCache({ beaches: BEACHES, now: () => clock, logger: quiet });
   upstreamFails = true;
+  const callsBeforeCold = upstreamCalls;
   await assert.rejects(coldCache.getBeaches(), /429/);
+  await assert.rejects(coldCache.getBeaches(), /429/);
+  assert.strictEqual(upstreamCalls, callsBeforeCold + 2, "en frío no se martilla la API cortada");
   upstreamFails = false;
+
+  // Siembra de cliente: completa y plausible entra; envenenada o con dato
+  // fresco, fuera. Tras sembrar, getBeaches no llama a Open-Meteo.
+  const seedData = Object.fromEntries(BEACHES.map(b => [b.id, normalized]));
+  const poisoned = { ...seedData, "la-herradura": { ...normalized, wave: 999 } };
+  assert.strictEqual(coldCache.seed(poisoned, clock).accepted, false, "oleaje imposible fuera");
+  const incoherent = { ...seedData, velilla: { ...normalized, sky: { ...normalized.sky, kind: "clear" } } };
+  assert.strictEqual(coldCache.seed(incoherent, clock).accepted, false, "cielo incoherente fuera");
+  assert.strictEqual(coldCache.seed(seedData, clock - 3 * 3600 * 1000).accepted, false, "siembra vieja fuera");
+  assert.strictEqual(coldCache.seed(seedData, clock).accepted, true);
+  const callsBeforeSeedRead = upstreamCalls;
+  const seeded = await coldCache.getBeaches();
+  assert.strictEqual(seeded.stale, false);
+  assert.strictEqual(seeded.source, "cliente");
+  assert.strictEqual(upstreamCalls, callsBeforeSeedRead, "leer sembrado no llama a Open-Meteo");
+  assert.strictEqual(coldCache.seed(seedData, clock).accepted, false, "con dato fresco no se siembra");
 
   await new Promise(r => server.listen(0, r));
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -153,6 +172,17 @@ assert.ok(alertText("windsurf", "La Herradura", win, "es").body.includes("según
   await rb.json();
   assert.strictEqual(upstreamCalls, 2, "segunda respuesta desde caché, sin Open-Meteo");
   assert.strictEqual(beachCache.status().upstreamCalls, 2);
+  // Siembra por HTTP: origen ajeno fuera; con dato fresco no acepta;
+  // segunda siembra seguida de la misma IP, frenada.
+  let rs = await post("/api/beaches/seed", { beaches: {} }, { Origin: "https://evil.example" });
+  assert.strictEqual(rs.status, 403);
+  rs = await post("/api/beaches/seed",
+    { fetchedAt: new Date().toISOString(), beaches: beachesPayload.beaches },
+    { Origin: "https://vermar.live" });
+  assert.strictEqual(rs.status, 200);
+  assert.strictEqual((await rs.json()).accepted, false, "ya hay dato fresco");
+  rs = await post("/api/beaches/seed", { beaches: {} }, { Origin: "https://vermar.live" });
+  assert.strictEqual(rs.status, 429, "freno de siembras por IP");
 
   const sub = { subscription: { endpoint: "https://push.example/abc", keys: { p256dh: "x", auth: "y" } },
     sport: "windsurf", beachId: "la-herradura", lang: "es" };
