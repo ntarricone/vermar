@@ -1,6 +1,6 @@
 const assert = require("assert");
 const fs = require("fs");
-const { light, skyFor, rainLevel, coldLevel, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
+const { light, skyFor, rainLevel, coldLevel, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, ALERT_SPORTS, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, cacheFresh, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash } = require("./app.js");
 assert.strictEqual(light(0.2, 8), "green");
 assert.strictEqual(light(0.7, 10), "yellow");
 assert.strictEqual(light(0.2, 28), "yellow");
@@ -568,7 +568,7 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
 
   // Caché: guardar última lectura buena y recuperarla con su hora; basura se descarta.
   const store = { v: null, getItem() { return this.v; }, setItem(k, v) { this.v = v; } };
-  const good = { wave: 0.2, wind: 8, water: 16.6, air: 19, time: "2026-12-13T13:00", sunrise: "08:10", sunset: "17:55" };
+  const good = { wave: 0.2, wind: 8, water: 16.6, air: 19, time: "2026-12-13T13:00", sunrise: "08:10", sunset: "17:55", sky: { kind: "rain", code: 61, rainProb: 80, air: 14 } };
   saveCache(store, { "la-herradura": good, rota: { wave: "x" } });
   const loaded = loadCache(store);
   assert.ok(loaded.savedAt, "caché con hora de guardado");
@@ -576,6 +576,17 @@ for (const txt of ['id="zoneBar"', 'id="filtersBtn"', 'id="tagRow" hidden', "zon
   assert.strictEqual(loaded.data.rota, undefined, "entradas inválidas fuera");
   store.v = "{no-json";
   assert.strictEqual(loadCache(store), null);
+  // Caché anterior al clima (sin sky): fuera, no puede dar verde lloviendo.
+  saveCache(store, { "la-herradura": { wave: 0.2, wind: 8, time: "2026-12-13T13:00" } });
+  assert.strictEqual(loadCache(store), null, "caché sin cielo descartada");
+  // TTL: caché reciente y completa no se vuelve a pedir; vieja o parcial sí.
+  const now = Date.parse("2026-12-17T10:00:00Z");
+  const recent = { savedAt: "2026-12-17T09:45:00Z", data: { "la-herradura": good } };
+  assert.strictEqual(cacheFresh(recent, ["la-herradura"], now), true);
+  assert.strictEqual(cacheFresh(recent, ["la-herradura", "velilla"], now), false, "parcial no alcanza");
+  assert.strictEqual(cacheFresh({ savedAt: "2026-12-17T09:00:00Z", data: recent.data }, ["la-herradura"], now), false, "vieja se refresca");
+  assert.strictEqual(cacheFresh(null, ["la-herradura"], now), false);
+  assert.strictEqual(cacheFresh({ savedAt: "basura", data: recent.data }, ["la-herradura"], now), false);
 
   // Alertas náuticas: popup único con push web real, sin WhatsApp ni ruido inline.
   assert.deepStrictEqual(ALERT_SPORTS, ["windsurf", "kitesurf", "surf", "sup", "buceo"]);

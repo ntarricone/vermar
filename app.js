@@ -416,7 +416,7 @@ const T = {
     loading: "Mirando el mar…", camSoon: "Cámara en instalación", camPilot: "Piloto cámara", camLive: "🔴 En vivo", camPrev: "Cámara anterior", camNext: "Cámara siguiente", camOf: (i,n)=>`Cámara ${i} de ${n}`,
     green: "Para bañarse", yellow: "Con cuidado", red: "Mejor no",
     wave: "Oleaje", wind: "Viento", water: "Agua", air: "Aire",
-    updated: "Actualizado", demoTag: "Para negocios", sponsorTitle: "Tu chiringuito aquí",
+    updated: "Actualizado", stale: "sin refrescar", demoTag: "Para negocios", sponsorTitle: "Tu chiringuito aquí",
     sponsorText: "La gente mira Vermar antes de bajar a la playa. Ese es el momento de aparecer.",
     sponsorBeachTitle: b => `Tu chiringuito frente a ${b} aquí`,
     sponsorBeachText: b => `La gente mira cómo está ${b} antes de bajar. Tu negocio, justo en ese momento.`,
@@ -472,7 +472,7 @@ const T = {
     loading: "Checking the sea…", camSoon: "Camera coming", camPilot: "Camera pilot", camLive: "🔴 Live", camPrev: "Previous camera", camNext: "Next camera", camOf: (i,n)=>`Camera ${i} of ${n}`,
     green: "Good for a swim", yellow: "Take care", red: "Better not",
     wave: "Waves", wind: "Wind", water: "Water", air: "Air",
-    updated: "Updated", demoTag: "For businesses", sponsorTitle: "Your beach bar here",
+    updated: "Updated", stale: "not refreshed", demoTag: "For businesses", sponsorTitle: "Your beach bar here",
     sponsorText: "People check Vermar before heading to the beach. That is the moment to show up.",
     sponsorBeachTitle: b => `Your beach bar by ${b} here`,
     sponsorBeachText: b => `People check how ${b} looks before heading down. Your business, right at that moment.`,
@@ -528,7 +528,7 @@ const T = {
     loading: "Wir schauen aufs Meer…", camSoon: "Kamera kommt", camPilot: "Kamera-Pilot", camLive: "🔴 Live", camPrev: "Vorherige Kamera", camNext: "Nächste Kamera", camOf: (i,n)=>`Kamera ${i} von ${n}`,
     green: "Gut zum Baden", yellow: "Vorsicht", red: "Lieber nicht",
     wave: "Wellen", wind: "Wind", water: "Wasser", air: "Luft",
-    updated: "Aktualisiert", demoTag: "Für Betriebe", sponsorTitle: "Ihre Strandbar hier",
+    updated: "Aktualisiert", stale: "nicht aktualisiert", demoTag: "Für Betriebe", sponsorTitle: "Ihre Strandbar hier",
     sponsorText: "Die Leute schauen auf Vermar, bevor sie an den Strand gehen. Genau dann müssen Sie sichtbar sein.",
     sponsorBeachTitle: b => `Ihre Strandbar bei ${b} hier`,
     sponsorBeachText: b => `Die Leute schauen, wie es in ${b} aussieht, bevor sie runtergehen. Ihr Geschäft, genau in diesem Moment.`,
@@ -952,7 +952,7 @@ function loadCache(storage) {
     const clean = {};
     for (const b of BEACHES) {
       const d = parsed.data[b.id];
-      if (d && Number.isFinite(d.wave) && Number.isFinite(d.wind) && d.time) clean[b.id] = d;
+      if (d && Number.isFinite(d.wave) && Number.isFinite(d.wind) && d.time && d.sky && typeof d.sky === "object") clean[b.id] = d;
     }
     return Object.keys(clean).length ? { savedAt: parsed.savedAt || null, data: clean } : null;
   } catch { return null; }
@@ -963,8 +963,16 @@ function saveCache(storage, beachData) {
     if (storage) storage.setItem(CACHE_KEY, JSON.stringify({ savedAt: new Date().toISOString(), data: beachData }));
   } catch { /* almacenamiento lleno o bloqueado: la web sigue sin caché */ }
 }
+// El modelo se actualiza cada hora: una caché de menos de 30 min con todas
+// las playas pedidas no se vuelve a pedir (46 llamadas menos por visita).
+const CACHE_TTL_MS = 30 * 60 * 1000;
+function cacheFresh(cached, ids, now = Date.now()) {
+  if (!cached || !cached.savedAt || !ids.length) return false;
+  const age = now - Date.parse(cached.savedAt);
+  return age >= 0 && age < CACHE_TTL_MS && ids.every(id => cached.data[id]);
+}
 
-if (typeof module !== "undefined") module.exports = { light, skyFor, rainLevel, coldLevel, SKY_ICON, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, STREAM_THUMB_IDS, thumbForBeach, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
+if (typeof module !== "undefined") module.exports = { light, skyFor, rainLevel, coldLevel, SKY_ICON, knots, compass, BEACHES, BEACH_INFO, infoFor, NAUTICAL, nauticalFor, bestToday, windTrend, bestWindWindow, wetsuitFor, buildForecast, calmWindow, dayWindow, sportWindowMode, filterBeaches, normTxt, SPONSORS, SPONSOR_TIERS, SPONSOR_TIERS_NORMAL, sponsorsFor, ZONES, ZONE_SPONSORS, ZONE_PACK_DISCOUNT, zonePackPrice, zoneForBeach, zoneSponsorForBeach, STREAMS, streamFor, STREAM_THUMB_IDS, thumbForBeach, CAMERAS, camerasFor, cameraAt, streamForCamera, principalForCamera, youtubeThumb, SPONSOR_WHATSAPP, COAST_STRETCHES, AFFILIATE_ZONES, affiliateZones, sponsorFor, sponsorWhatsAppUrl, affiliateWhatsAppUrl, recordSearchMiss, SEARCH_MISS_KEY, ALERT_SPORTS, ALERT_KEY, PUSH_API, urlBase64ToUint8Array, loadAlertPref, saveAlertPref, shouldShowAlertPopup, alertPopupForced, sponsorTextFor, T, fetchJson, fetchBeach, loadCache, saveCache, cacheFresh, CACHE_KEY, beachPath, beachRouteSlug, beachIdFromPath, beachIdFromHash };
 
 const fmt = (n, d = 1) => n == null ? "—" : n.toFixed(d).replace(".", lang === "en" ? "." : ",");
 
@@ -1058,7 +1066,7 @@ function render() {
           <div><b>${fmt(d.air)}°</b><span>${t.air}</span></div>
         </div>
         ${activeTags.has("nautica") ? athleteCardLine(d, t) : ""}
-        <p class="updated">${t.updated} ${d.time.slice(11, 16)}${rainLevel(d.sky) ? ` · <span class="rainicon" title="${esc(t.sky[d.sky.kind] || "")}">${d.sky.kind === "storm" ? "⛈️" : "🌧️"}</span>` : ""}</p>
+        <p class="updated">${t.updated} ${d.time.slice(11, 16)}${staleIds.has(b.id) ? ` · ${t.stale}` : ""}${rainLevel(d.sky) ? ` · <span class="rainicon" title="${esc(t.sky[d.sky.kind] || "")}">${d.sky.kind === "storm" ? "⛈️" : "🌧️"}</span>` : ""}</p>
         ${sponsorFor(b.id) ? `<p class="sponsor-slot real">${t.sponsoredBy} · ${esc(sponsorFor(b.id).name)}</p>` : ""}
       </div></a>`;
   }).join("");
@@ -1351,7 +1359,7 @@ function openDetail(id, keepScroll = false, camIdx = null) {
   document.getElementById("detailBody").innerHTML = `
     ${player}
     <div class="detail-content">
-    <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town} · ${t.updated} ${d.time.slice(11, 16)}</p></div>
+    <div class="row"><div><h2>${b.name}</h2><p class="town">${b.town} · ${t.updated} ${d.time.slice(11, 16)}${staleIds.has(b.id) ? ` · ${t.stale}` : ""}</p></div>
     <span class="light ${l}"><span class="dot"></span>${t[l]}</span></div>
     <p class="verdict">${l !== light(d.wave, d.wind) ? (rainLevel(d.sky) ? t.verdictRain[l] : t.verdictCold[l]) : t.verdict[l]}</p>
     ${d.sky && d.sky.kind ? `<p class="skyline">${SKY_ICON[d.sky.kind] || ""} ${t.sky[d.sky.kind]} · ${fmt(d.air, 0)}°${Number.isFinite(d.sky.rainProb) ? ` · ${t.rainNext(Math.round(d.sky.rainProb))}` : ""}</p>` : ""}
@@ -1431,7 +1439,9 @@ if (typeof document !== "undefined") {
   // 2) Refrescar playa a playa: un fallo no tumba al resto ni borra la caché de esa playa.
   let fresh = 0;
   const toFetch = routeId ? BEACHES.filter(b => b.id === routeId) : BEACHES;
-  Promise.all(toFetch.map(async b => {
+  if (cacheFresh(cached, toFetch.map(b => b.id))) {
+    staleIds.clear(); render(); showRouteDetail(true);
+  } else Promise.all(toFetch.map(async b => {
     try {
       data[b.id] = await fetchBeach(b);
       staleIds.delete(b.id);
